@@ -20,12 +20,22 @@ PXE → Ansible → Kubernetes → Storage → Monitoring → GitLab → Recover
 
 ---
 
-### ⚙️ 2. Automation Architecture
-Ansible Playbook 구조  
-Control / Worker 자동 구성 전략  
-Minor 버전 통일 방식  
-재현성 및 복구 자동화 로직 설명
+### ⚙️ 2. Automation Architecture  
 
+- Inventory 설계 및 역할 기반 그룹 구조 정의  
+  👉 [[Automation-Inventory]]
+
+- Ansible Playbook 구조  
+  👉 [[Automation-Playbook-Structure]]
+
+- Control / Worker 자동 구성 전략  
+  👉 [[Automation-Control-Worker-Strategy]]
+
+- Minor 버전 통일 방식  
+  👉 [[Automation-Version-Management]]
+
+- 재현성 및 복구 자동화 로직 설명  
+  👉 [[Automation-Recovery-Strategy]]
 ---
 
 ### 🌐 3. Infrastructure Architecture
