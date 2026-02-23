@@ -12,7 +12,7 @@ Ansible 기반 Kubernetes 멀티 노드 클러스터 자동화를 중심으로
 
 ## 📌 Wiki Documents Overview
 
-### 🖥️ 1. System Flow
+### 🖥️ [1. System Flow](./System-Flow)
 PXE → Ansible → Kubernetes → Storage → Monitoring → GitLab → Recovery  
 까지의 전체 인프라 생명주기 흐름 및 단계별 자동화 구조 설명
 
