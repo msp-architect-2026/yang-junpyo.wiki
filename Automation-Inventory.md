@@ -16,10 +16,10 @@ Ansible Inventory는 단순한 서버 목록이 아니라
 파일명: inventory.ini
 
 [provisioning]
-pxe-ansible ansible_host=192.168.0.100 ansible_user=root
+- pxe-ansible ansible_host=192.168.0.100 ansible_user=root
 
 [k8s_control]
-k8s-control-1 ansible_host=192.168.0.120 ansible_user=root
+- k8s-control-1 ansible_host=192.168.0.120 ansible_user=root
 
 [k8s_workers]
 - k8s-worker-1 ansible_host=192.168.0.118 ansible_user=yangpyo
@@ -27,7 +27,7 @@ k8s-control-1 ansible_host=192.168.0.120 ansible_user=root
 - k8s-worker-3 ansible_host=192.168.0.166 ansible_user=yangpyo
 
 [k8s_storage]
-k8s-storage-1 ansible_host=192.168.0.130 ansible_user=root
+- k8s-storage-1 ansible_host=192.168.0.130 ansible_user=root
 
 ---
 
