@@ -109,7 +109,6 @@ User / Admin
 - [PXE 기반 OS 자동 프로비저닝 아키텍처](PXE-Architecture)
 - [Ansible 기반 구성 자동화 아키텍처](Ansible-Architecture)
 - [Kubernetes & Platform 통합 아키텍처](Kubernetes-Platform-Architecture)
-- [네트워크 영역 분리 아키텍처](Network-Topology-Architecture)
 
 ---
 
