@@ -56,16 +56,45 @@ Ansible 기반 자동화 설계 구조 및 재현성 확보 전략
 
 ---
 
-## 🌐 3. Infrastructure Architecture
+<h1>🌐 Infrastructure Architecture</h1>
+<h2>운영 확장을 고려한 계층형 인프라 설계 구조</h2>
 
-운영 확장을 고려한 인프라 설계 구조
+<hr>
 
-- 네트워크 영역 분리 (Management / Cluster / External)
-- 서버 역할 분리 (Control / Worker / Storage / Management)
-- CRI-O 기반 컨테이너 런타임 통일 전략
-- 확장 가능한 클러스터 설계 방향
+<h2>1️⃣ 설계 개요</h2>
 
-👉 [[Infrastructure-Architecture]]
+<p>
+본 인프라는 PXE 기반 자동 OS 설치부터 Ansible 구성 자동화,
+Kubernetes 멀티 노드 클러스터 운영까지를 포함하는 계층형 구조로 설계되었다.
+각 계층은 명확한 책임을 가지며, 상호 의존 관계를 최소화하도록 구성된다.
+</p>
+
+<hr>
+
+<h2>2️⃣ 전체 인프라 계층 구조</h2>
+
+<pre>
+[ User / Admin ]
+        ↓
+[ PXE Provisioning Layer ]
+        ↓
+[ Ansible Configuration Layer ]
+        ↓
+[ Kubernetes Cluster Layer ]
+        ↓
+[ Network Topology Layer ]
+</pre>
+
+<p>
+각 계층의 세부 아키텍처는 아래 페이지에서 상세히 설명한다.
+</p>
+
+<ul>
+  <li><a href="PXE-Architecture">PXE 기반 OS 자동 프로비저닝 아키텍처</a></li>
+  <li><a href="Ansible-Architecture">Ansible 기반 구성 자동화 아키텍처</a></li>
+  <li><a href="Kubernetes-Cluster-Architecture">Kubernetes 클러스터 아키텍처</a></li>
+  <li><a href="Network-Topology-Architecture">네트워크 영역 분리 아키텍처</a></li>
+</ul>
 
 ---
 
