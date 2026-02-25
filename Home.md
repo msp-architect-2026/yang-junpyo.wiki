@@ -88,7 +88,7 @@ Kubernetes 클러스터를 구축하고,
 
 ---
 
-### 전체 인프라 계층 구조
+전체 인프라 계층 구조
 
 User / Admin  
 &nbsp;&nbsp;&nbsp;&nbsp;↓  
