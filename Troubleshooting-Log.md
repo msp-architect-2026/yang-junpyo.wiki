@@ -236,12 +236,75 @@ kubelet이 의도하지 않은 NIC를 선택.
 <hr>
 
 <h2>9️⃣ kubeadm 중복 실행으로 인한 Control Plane 꼬임</h2>
-(이전과 동일)
+
+<p><strong>문제</strong>: kubeadm init 재실행 시 다수 preflight 오류 발생</p>
+
+<ul>
+  <li>Port 6443 already in use</li>
+  <li>/etc/kubernetes/manifests 존재</li>
+  <li>/var/lib/etcd 데이터 잔존</li>
+</ul>
+
+<p><strong>원인 분석</strong>:</p>
+
+<p>
+Control Plane 일부가 이미 생성된 상태에서 init을 재실행하여
+포트 점유 및 etcd 데이터 충돌이 발생한 구조적 문제였다.
+</p>
+
+<p><strong>해결</strong>:</p>
+
+<ul>
+  <li>kubeadm reset 수행</li>
+  <li>etcd 및 manifests 정리</li>
+  <li>정상 상태에서 재-init</li>
+</ul>
+
+<p><strong>운영 교훈</strong>:</p>
+
+<ul>
+  <li>kubeadm init은 멱등(idempotent)하지 않다</li>
+  <li>중복 실행 시 클러스터 상태가 쉽게 꼬일 수 있다</li>
+  <li>Reset 전략 또는 스냅샷 복구 전략이 필수</li>
+</ul>
 
 <hr>
 
 <h2>🔟 CNI 완료 기준 오판 사례 (apply ≠ Running)</h2>
-(이전과 동일)
+
+<p><strong>문제</strong>: calico apply 성공 이후에도 kube-controllers가 ErrImagePull 상태</p>
+
+<p><strong>원인</strong>:</p>
+
+<ul>
+  <li>외부 레지스트리 접근 불가</li>
+  <li>HTTPS 통신 불안정</li>
+</ul>
+
+<p><strong>진단 과정</strong>:</p>
+
+<ol>
+  <li>ip route 확인</li>
+  <li>ping 8.8.8.8 (L3 확인)</li>
+  <li>curl -I https://registry-1.docker.io/v2/ (HTTPS 확인)</li>
+  <li>crictl pull 직접 수행</li>
+</ol>
+
+<p><strong>해결</strong>:</p>
+
+<ul>
+  <li>외부 통신 정상화</li>
+  <li>이미지 수동 pull 후 Pod 재생성</li>
+  <li>calico 관련 Pod 모두 Running 확인</li>
+</ul>
+
+<p><strong>운영 교훈</strong>:</p>
+
+<ul>
+  <li>kubectl apply 성공은 완료 기준이 아니다</li>
+  <li>CNI는 모든 관련 Pod가 Running/Ready일 때 완료</li>
+  <li>네트워크 문제는 쿠버 문제로 오인하기 쉽다</li>
+</ul>
 
 <hr>
 
