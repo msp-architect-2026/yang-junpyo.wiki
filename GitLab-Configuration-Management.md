@@ -55,8 +55,8 @@ CI/CD 자동화를 수행하는 중앙 제어 서버로 동작한다.
 </ul>
 
 <p>
-main 브랜치는 운영 안정성을 위해 보호되며,
-dev 브랜치에서 충분한 검증 후 병합하는 구조로 설계하였다.
+main 브랜치는 보호(Protected Branch) 정책을 적용하여
+직접 Push를 제한하고 Merge Request를 통해서만 변경 가능하도록 설계하였다.
 </p>
 
 <hr>
@@ -86,7 +86,7 @@ dev 브랜치에서 충분한 검증 후 병합하는 구조로 설계하였다.
 
 <p>
 모든 인프라 변경은 이슈 기반으로 관리되며,
-코드 리뷰 후 병합하는 운영형 협업 구조를 따른다.
+코드 리뷰 승인 후 병합하는 운영형 협업 구조를 따른다.
 </p>
 
 <hr>
@@ -105,11 +105,6 @@ Runner는 Kubernetes와 연동되어
 Job 실행 시 동적으로 Pod를 생성하고 작업 완료 후 자동 정리된다.
 </p>
 
-<p>
-코드 변경 → CI 실행 → 빌드 Pod 생성 → 작업 수행 → 자동 종료
-구조로 동작한다.
-</p>
-
 <hr>
 
 <h2>7️⃣ Container Registry 연동 및 보안 배포 구조</h2>
@@ -123,7 +118,7 @@ Job 실행 시 동적으로 Pod를 생성하고 작업 완료 후 자동 정리�
 
 <p>
 Private Registry 기반 이미지 배포 구조를 구성하여
-보안성을 확보하였다.
+보안성과 접근 제어를 강화하였다.
 </p>
 
 <hr>
@@ -142,23 +137,37 @@ CI 성공 시 자동으로 Kubernetes에 배포되는
 Full CI/CD 파이프라인을 구성한다.
 </p>
 
+<hr>
+
+<h2>🔄 CI/CD 전체 실행 흐름</h2>
+
 <p>
-Build → Registry → Helm → Deployment 업데이트
-흐름으로 동작한다.
+코드 Push<br>
+→ GitLab CI 파이프라인 실행<br>
+→ Docker 이미지 Build<br>
+→ GitLab Registry 저장<br>
+→ Helm upgrade 실행<br>
+→ Kubernetes Deployment 업데이트<br>
+→ 새로운 Pod 생성 및 서비스 반영
 </p>
 
 <hr>
 
-<h2>✅ 전체 CI/CD 흐름 요약</h2>
+<h2>🔐 보안 및 운영 안정성 고려 사항</h2>
+
+<ul>
+  <li>main 브랜치 보호 정책 적용</li>
+  <li>Runner 최소 권한(RBAC) 설정</li>
+  <li>Registry 접근 제어</li>
+  <li>imagePullSecret 기반 인증</li>
+</ul>
+
+<hr>
+
+<h2>✅ 전체 CI/CD 구조 요약</h2>
 
 <p>
-개발자가 코드를 Push하면 GitLab CI가 이미지를 빌드하고
-Registry에 저장한다.
-이후 Helm을 통해 Kubernetes에 자동 배포되며,
-imagePullSecret을 통해 Private 이미지를 안전하게 가져온다.
-</p>
-
-<p>
-본 구조는 형상관리, 자동화, 보안, 배포까지 포함한
-운영형 DevOps 플랫폼 설계를 목표로 한다.
+GitLab은 형상관리, 자동 빌드, 보안 이미지 관리,
+Helm 기반 자동 배포까지 포함하는
+운영형 DevOps 플랫폼의 중심 역할을 수행한다.
 </p>
