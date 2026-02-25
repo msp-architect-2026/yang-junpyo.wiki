@@ -75,34 +75,42 @@ Ansible 기반 자동화 설계 구조 및 재현성 확보 전략
 
 ---
 
-###  설계 개요
+### 설계 개요
 
-본 인프라는 PXE 기반 자동 OS 설치부터 Ansible 구성 자동화,  
-Kubernetes 멀티 노드 클러스터 운영까지를 포함하는 계층형 구조로 설계되었다.  
+본 인프라는 PXE 기반 OS 자동 설치와 Ansible 구성 자동화를 통해
+Kubernetes 클러스터를 구축하고,
 
-각 계층은 명확한 책임을 가지며, 상호 의존 관계를 최소화하도록 구성된다.
+그 위에 네트워크, 스토리지, CI/CD, 모니터링을 포함한
+운영 플랫폼을 통합한 계층형 구조로 설계되었다.
 
+구축 계층과 운영 계층을 분리하여
+책임 범위를 명확히 하고 확장성과 재현성을 확보하였다.
 
+---
 
-###  전체 인프라 계층 구조
+### 전체 인프라 계층 구조
 
-```
 [ User / Admin ]
         ↓
-[ PXE Provisioning Layer ]
+===============================
+ Provisioning Layer
+===============================
+[ PXE Provisioning Architecture ]
         ↓
-[ Ansible Configuration Layer ]
+[ Ansible Automation Architecture ]
         ↓
-[ Kubernetes Cluster Layer ]
-        ↓
-[ Network Topology Layer ]
-```
+===============================
+ Operation Layer
+===============================
+[ Kubernetes & Platform Infrastructure ]
 
-각 계층의 세부 아키텍처는 아래 페이지에서 상세히 설명한다.
+---
+
+각 세부 아키텍처는 아래 페이지에서 상세히 설명한다.
 
 - [PXE 기반 OS 자동 프로비저닝 아키텍처](PXE-Architecture)
 - [Ansible 기반 구성 자동화 아키텍처](Ansible-Architecture)
-- [Kubernetes 클러스터 아키텍처](Kubernetes-Cluster-Architecture)
+- [Kubernetes & Platform 통합 아키텍처](Kubernetes-Platform-Architecture)
 - [네트워크 영역 분리 아키텍처](Network-Topology-Architecture)
 
 ---
