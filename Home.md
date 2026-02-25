@@ -29,7 +29,21 @@ PXE → Ansible → Kubernetes → Storage → Monitoring → GitLab → GitOps 
 
 ---
 
-## ⚙️ 2. Automation Architecture
+## 🖥️ 2. PXE Provisioning Architecture
+
+PXE 기반 OS 자동 프로비저닝 설계 구조
+
+- DHCP 기반 IP 자동 할당 구조  
+- TFTP 기반 PXE Boot 파일 제공  
+- FTP 기반 OS 이미지 제공  
+- Kickstart 기반 무인 자동 설치 전략  
+- OS 설치 완료 후 Ansible 자동화 단계 연계  
+
+👉 [[PXE-Architecture]]
+
+---
+
+## ⚙️ 3. Automation Architecture
 
 Ansible 기반 자동화 설계 구조 및 재현성 확보 전략
 
@@ -56,7 +70,7 @@ Ansible 기반 자동화 설계 구조 및 재현성 확보 전략
 
 ---
 
-<h1>🌐 Infrastructure Architecture</h1>
+<h1>🌐 4. Infrastructure Architecture</h1>
 <h2>운영 확장을 고려한 계층형 인프라 설계 구조</h2>
 
 <hr>
@@ -98,7 +112,7 @@ Kubernetes 멀티 노드 클러스터 운영까지를 포함하는 계층형 구
 
 ---
 
-## 🗂️ 4. Kubernetes Resource Architecture
+## 🗂️ 5. Kubernetes Resource Architecture
 
 클러스터 내부 리소스 상호작용 구조
 
@@ -112,7 +126,7 @@ Kubernetes 멀티 노드 클러스터 운영까지를 포함하는 계층형 구
 
 ---
 
-## 🧩 5. Cluster Internal Architecture
+## 🧩 6. Cluster Internal Architecture
 
 Kubernetes 내부 컴포넌트 및 네트워크 구조
 
@@ -131,7 +145,7 @@ Control Plane과 Worker 간 상호작용 구조를 설명합니다.
 
 ---
 
-## 🗃️ 6. Configuration & CI/CD Platform (GitLab)
+## 🗃️ 7. Configuration & CI/CD Platform (GitLab)
 
 GitLab 기반 인프라 형상관리 및 CI/CD 자동화 체계
 
@@ -145,7 +159,7 @@ GitLab 기반 인프라 형상관리 및 CI/CD 자동화 체계
 
 ---
 
-## 📊 7. Monitoring & Observability Architecture
+## 📊 8. Monitoring & Observability Architecture
 
 Prometheus + Grafana + Alertmanager 기반 운영 관측 체계
 
@@ -159,7 +173,7 @@ Prometheus + Grafana + Alertmanager 기반 운영 관측 체계
 
 ---
 
-## 💾 8. Storage Architecture
+## 💾 9. Storage Architecture
 
 NFS 기반 스토리지 자동 구성 및 Kubernetes 연동
 
@@ -173,7 +187,7 @@ NFS 기반 스토리지 자동 구성 및 Kubernetes 연동
 
 ---
 
-## 🛠️ 9. Troubleshooting & Recovery Log
+## 🛠️ 10. Troubleshooting & Recovery Log
 
 실제 트러블슈팅 사례 및 복구 전략 기록
 
@@ -190,7 +204,7 @@ NFS 기반 스토리지 자동 구성 및 Kubernetes 연동
 
 ---
 
-## 🚀 10. Improvement & Future Expansion
+## 🚀 11. Improvement & Future Expansion
 
 운영 고도화 및 확장 전략
 
