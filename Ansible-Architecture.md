@@ -1,5 +1,5 @@
 
-<img width="834" height="416" alt="image" src="https://github.com/user-attachments/assets/89d567e5-48d7-4ef7-b285-be79f5a2df2f" />
+<img width="955" height="473" alt="image" src="https://github.com/user-attachments/assets/1b6cf75d-209d-44b0-9a7f-602ead676f77" />
 
 <h1>Ansible 기반 구성 자동화 아키텍처</h1>
 
