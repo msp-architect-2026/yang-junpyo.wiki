@@ -1,4 +1,4 @@
-<img width="1034" height="643" alt="PXE Architecture" src="https://github.com/user-attachments/assets/d35b9d4e-074e-4b28-817e-1a3350275e41" />
+<img width="755" height="463" alt="image" src="https://github.com/user-attachments/assets/52106ea1-1379-4e1c-bede-a03743ec8246" />
 
 ## PXE 기반 OS 자동 프로비저닝 아키텍처 (구성 관점)
 
