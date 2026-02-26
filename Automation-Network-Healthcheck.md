@@ -119,4 +119,6 @@ kubectl get svc -A
 <p>
 이 구조를 통해 클러스터 네트워크의 기본 안정성을 자동 검증하고,
 재실행 및 Reset 이후에도 동일한 네트워크 정합성을 보장한다.
+<img width="553" height="378" alt="image" src="https://github.com/user-attachments/assets/2a217c3e-af90-4cc8-a57b-943a2fc5c22c" />
+
 </p>
