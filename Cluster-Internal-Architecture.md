@@ -44,6 +44,7 @@ Control Plane과 Worker 간 상호작용 흐름을 설명한다.
   <li>Node 상태 감시</li>
   <li>Endpoint 자동 관리</li>
 </ul>
+<img width="604" height="479" alt="image" src="https://github.com/user-attachments/assets/50bedaf7-0705-496a-b1ba-1843fd0afd9e" />
 
 <hr>
 
