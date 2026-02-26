@@ -41,6 +41,7 @@ Kubernetes 설치 Role에서는 변수 기반 버전 관리를 적용한다.
 <p>
 Control Plane은 항상 기준 버전(Source of Truth) 역할을 수행한다.
 </p>
+<img width="543" height="60" alt="image" src="https://github.com/user-attachments/assets/baacc8d6-2426-4ccf-8470-290f2ab62ab5" />
 
 <h3>5️⃣ 업그레이드 전략</h3>
 <ul>
