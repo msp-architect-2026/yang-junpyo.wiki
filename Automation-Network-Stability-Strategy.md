@@ -59,6 +59,7 @@ node-ip 자동 설정 전략을 설계 단계에 포함한다.
   <li>kubeadm reset 이후 자동 복구 가능 구조</li>
   <li>클러스터 내부 통신망(192.168.0.0/24) 기준 일관성 유지</li>
 </ul>
+<img width="545" height="157" alt="image" src="https://github.com/user-attachments/assets/e6c68a29-df8f-4966-a847-a2a886020749" />
 
 <hr>
 
