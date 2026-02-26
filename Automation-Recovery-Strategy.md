@@ -46,6 +46,7 @@ Worker Join 단계에서는 Ready 상태를 기준으로 복구 여부를 판단
 <li>kubelet 재시작으로 서비스 상태 동기화</li>
 <li>Join 명령 재생성 후 재등록 수행</li>
 </ul>
+<img width="487" height="106" alt="image" src="https://github.com/user-attachments/assets/72c453a0-d488-4379-a3c4-f06546588d82" />
 
 <p>
 Reset은 단순 초기화가 아닌,
