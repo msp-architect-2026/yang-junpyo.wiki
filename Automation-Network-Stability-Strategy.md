@@ -59,7 +59,6 @@ node-ip 자동 설정 전략을 설계 단계에 포함한다.
   <li>kubeadm reset 이후 자동 복구 가능 구조</li>
   <li>클러스터 내부 통신망(192.168.0.0/24) 기준 일관성 유지</li>
 </ul>
-<img width="545" height="157" alt="image" src="https://github.com/user-attachments/assets/e6c68a29-df8f-4966-a847-a2a886020749" />
 
 <hr>
 
@@ -142,4 +141,6 @@ kubeadm init 실행 시 Cluster Network IP를 명시적으로 지정한다.
 인터페이스 이름이나 default route에 의존하지 않고,
 Cluster Network CIDR 기반 탐지 방식을 적용함으로써
 재현성과 안정성을 동시에 확보한다.
+<img width="545" height="157" alt="image" src="https://github.com/user-attachments/assets/a25c1272-6bbf-424d-a043-5cf73c5fb869" />
+
 </p>
