@@ -29,6 +29,8 @@
   <li>CNI를 통해 Pod CIDR(10.244.x.x) IP 할당</li>
   <li>Node 위에 생성됨</li>
 </ul>
+<img width="551" height="523" alt="image" src="https://github.com/user-attachments/assets/94869c92-7bc2-4329-ae21-d7eab41880bc" />
+
 
 <h3>🔹 Service</h3>
 <ul>
@@ -43,6 +45,8 @@ Deployment → ReplicaSet → Pod 생성 →
 Pod는 특정 Node에 스케줄링 →  
 Service는 Label Selector로 Pod 그룹을 참조 →  
 Endpoint 객체가 실제 Pod IP를 매핑
+<img width="551" height="212" alt="image" src="https://github.com/user-attachments/assets/d46ba154-1b64-4727-a11c-169d2fb77f37" />
+
 </p>
 
 <hr>
@@ -64,6 +68,8 @@ Service는 고정된 ClusterIP를 제공하지만 실제 트래픽은 Pod로 전
 <p>
 Client → ClusterIP(10.96.x.x) → kube-proxy →  
 Endpoint → Pod IP(10.244.x.x)
+<img width="521" height="239" alt="image" src="https://github.com/user-attachments/assets/1ecb1d35-1d2a-4b9e-8295-803c7ac09361" />
+
 </p>
 
 <hr>
