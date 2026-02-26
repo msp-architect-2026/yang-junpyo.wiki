@@ -95,9 +95,9 @@ User / Admin
 
 **Provisioning Layer**  
 &nbsp;&nbsp;&nbsp;&nbsp;PXE Provisioning Architecture  
-&nbsp;&nbsp;&nbsp;&nbsp;↓
+&nbsp;&nbsp;&nbsp;&nbsp;↓ 
 &nbsp;&nbsp;&nbsp;&nbsp;Ansible Automation Architecture  
-&nbsp;&nbsp;&nbsp;&nbsp;↓
+&nbsp;&nbsp;&nbsp;&nbsp;↓ 
 **Operation Layer**  
 &nbsp;&nbsp;&nbsp;&nbsp;Kubernetes & Platform Infrastructure  
 
