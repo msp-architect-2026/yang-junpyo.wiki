@@ -26,3 +26,5 @@ DHCP → TFTP → FTP → Kickstart 흐름으로 자동 설치가 수행된다.
 - Control / Worker / Storage 단일 템플릿 사용
 - 노드 역할은 OS 설치 이후 Ansible에서 결정
 - PXE 재설치 기반 재현 및 복구 가능
+<img width="612" height="271" alt="image" src="https://github.com/user-attachments/assets/a6b9d498-3b01-4b3c-bfdf-a5c10a5452f2" />
+
