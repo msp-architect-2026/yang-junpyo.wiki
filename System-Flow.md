@@ -46,6 +46,7 @@ PXE Boot
 
 ✅ 결과
 표준화된 Kubernetes 노드 환경 자동 생성 기반 확보
+<img width="328" height="309" alt="image" src="https://github.com/user-attachments/assets/d50bf4f1-b4cc-4521-ae1d-3ffd0e7c1f5a" />
 
 ---
 
@@ -61,6 +62,7 @@ PXE Boot
 
 🎯 목표
 Kubernetes 실행을 위한 노드 환경을 코드 기반으로 자동 구성
+<img width="619" height="232" alt="image" src="https://github.com/user-attachments/assets/47cb6b3a-be9f-4953-a02a-53b06ac0f7f7" />
 
 ---
 
@@ -84,6 +86,7 @@ Kubernetes 실행을 위한 노드 환경을 코드 기반으로 자동 구성
 
 ✅ 검증 결과
 All Nodes Ready 상태 확인
+<img width="419" height="108" alt="image" src="https://github.com/user-attachments/assets/e97c4da9-9737-4afd-9741-8df33e55183f" />
 
 ---
 
@@ -104,6 +107,7 @@ All Nodes Ready 상태 확인
 - 재설정 후 정상화
 
 👉 네트워크 계층 문제에 대한 복구 전략 검증
+<img width="590" height="293" alt="image" src="https://github.com/user-attachments/assets/0b7c2fbc-7cce-4905-aec0-1e6015d321fd" />
 
 ---
 
@@ -164,6 +168,7 @@ All Nodes Ready 상태 확인
 재구성 및 재배포가 가능한 자동화 기반 확보
 
 (※ 완전 자동 장애 복구 시스템은 향후 고도화 단계)
+<img width="421" height="107" alt="image" src="https://github.com/user-attachments/assets/76ccba80-9f46-4f1d-9e7b-d0c65f25fb44" />
 
 ---
 
