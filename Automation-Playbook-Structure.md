@@ -67,6 +67,8 @@ ansible-k8s/
     ├── cni-calico
     └── reset
 </pre>
+<img width="319" height="448" alt="image" src="https://github.com/user-attachments/assets/75e7ab15-69fe-4b65-96d7-6f9af41337ef" />
+
 
 <hr>
 
