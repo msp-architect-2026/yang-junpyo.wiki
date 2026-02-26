@@ -28,6 +28,7 @@ Ansible Inventory는 단순한 서버 목록이 아니라
 
 [k8s_storage]
 - k8s-storage-1 ansible_host=192.168.0.130 ansible_user=root
+<img width="453" height="131" alt="image" src="https://github.com/user-attachments/assets/b9332e17-1516-478a-ae98-33188861c51e" />
 
 ---
 
