@@ -33,6 +33,8 @@ Worker 노드는 해당 기준 상태(Base Cluster State)에 종속적으로 참
 Control Plane이 기준 상태를 먼저 생성하고,
 Worker는 해당 기준 상태에 참여하는 구조로 설계된다.
 </p>
+<img width="486" height="176" alt="image" src="https://github.com/user-attachments/assets/4776b455-36da-4baa-95dd-ee76aed14ce1" />
+
 
 <hr>
 
