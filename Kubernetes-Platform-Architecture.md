@@ -1,4 +1,4 @@
-<img width="1640" height="946" alt="운영 통합 아키텍처" src="https://github.com/user-attachments/assets/1ebb4ab1-609d-4d89-81dd-605c946c3f47" />
+<img width="820" height="479" alt="image" src="https://github.com/user-attachments/assets/9f39337c-cacb-439e-9181-befedb8ed9c2" />
 
 <h2>🌐 Kubernetes & Platform 통합 아키텍처</h2>
 
