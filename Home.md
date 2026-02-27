@@ -17,6 +17,26 @@ GitLab 기반 형상관리, 모니터링 및 알림 체계, 스토리지 연동,
 
 ---
 
+## 🧠 0. Design Planning & Architectural Decision
+
+본 프로젝트의 설계 기획 단계에서 정의한
+
+- 프로젝트 목표 정의
+- 자동화 범위 설정
+- 계층 분리 전략 수립
+- 기술 스택 선택 기준
+- 대안 기술 비교 분석
+- 설계 제약 조건 및 환경 한계 정의
+
+를 정리한 설계 의사결정 문서입니다.
+
+구현 설명이 아닌,
+아키텍처 설계 관점에서의 기획 기록을 다룹니다.
+
+👉 Design-Planning-and-Architectural-Decision
+
+---
+
 ## 🖥️ 1. System Lifecycle Flow
 
 PXE → Ansible → Kubernetes → Storage → Monitoring → GitLab → GitOps → Recovery  
