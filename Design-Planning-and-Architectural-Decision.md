@@ -1,37 +1,3 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <title>Design Planning & Architectural Decision</title>
-    <style>
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            line-height: 1.6;
-            margin: 40px;
-            color: #222;
-        }
-        h1, h2, h3 {
-            color: #1f4e79;
-        }
-        h1 {
-            border-bottom: 2px solid #ddd;
-            padding-bottom: 10px;
-        }
-        ul {
-            margin-left: 20px;
-        }
-        blockquote {
-            background: #f5f5f5;
-            padding: 15px;
-            border-left: 5px solid #1f4e79;
-        }
-        hr {
-            margin: 40px 0;
-        }
-    </style>
-</head>
-<body>
-
 <h1>🧠 Design Planning & Architectural Decision</h1>
 
 <p>
