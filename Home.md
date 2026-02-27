@@ -33,7 +33,7 @@ GitLab 기반 형상관리, 모니터링 및 알림 체계, 스토리지 연동,
 구현 설명이 아닌,
 아키텍처 설계 관점에서의 기획 기록을 다룹니다.
 
-👉 Design-Planning-and-Architectural-Decision
+👉 [[Design-Planning-and-Architectural-Decision]]
 
 ---
 
