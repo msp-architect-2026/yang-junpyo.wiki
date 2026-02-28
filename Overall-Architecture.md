@@ -1,4 +1,6 @@
-<img src="https://github.com/user-attachments/assets/763ace7e-cc0b-4ebd-ad3e-dda50faac94d" alt="architecture_v9" width="100%">
+<img src="https://github.com/user-attachments/assets/763ace7e-cc0b-4ebd-ad3e-dda50faac94d" 
+     alt="architecture_v9" 
+     style="width:120%; max-width:none;">
 
 ## 🌐 Kubernetes & Platform 통합 아키텍처
 
