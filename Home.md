@@ -106,7 +106,6 @@ Kubernetes 클러스터를 구축하고,
 구축 계층(Provisioning)과 운영 계층(Operation)을 분리하여  
 책임 범위를 명확히 하고 확장성과 재현성을 확보하였다.
 
----
 
 전체 인프라 계층 구조
 
@@ -122,7 +121,6 @@ User / Admin
 **Operation Layer**  
 &nbsp;&nbsp;&nbsp;&nbsp;Kubernetes & Platform Infrastructure  
 
----
 
 각 세부 아키텍처는 아래 페이지에서 상세히 설명한다.
 
