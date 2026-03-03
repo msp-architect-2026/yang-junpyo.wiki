@@ -2,95 +2,95 @@
      alt="architecture_v9" 
      style="width:120%; max-width:none;">
 
-## 🌐 Kubernetes & Platform 통합 아키텍처
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>PXE + Ansible + Kubernetes Infrastructure Automation</h1>
+<h2>프로젝트 개요</h2>
+<p>VMware ESXi 기반의 베어메탈 환경에서 <strong>OS 프로비저닝부터 Kubernetes 클러스터 구성까지 전 과정을 자동화</strong>한 인프라 프로젝트입니다.<br>
+PXE 부팅으로 Rocky Linux 9.3을 무인 설치하고, Ansible로 K8s 환경을 구성하며, GitLab CI/CD 파이프라인으로 애플리케이션을 자동 배포합니다.</p>
+<hr>
+<h2>기술 스택</h2>
 
-### 0️⃣ Provisioning Layer
-- PXE Server (DHCP/TFTP/FTP 기반 OS 자동 설치)  
-- Kickstart를 이용한 Rocky Linux 배포  
-- Ansible Engine으로 구성 자동화, Inventory 및 Playbook 적용  
-- 초기 VM 설정과 운영 환경 구축을 자동화하여 재현성 확보  
+구분 | 기술
+-- | --
+가상화 | VMware ESXi
+OS | Rocky Linux 9.3
+컨테이너 런타임 | CRI-O 1.30
+오케스트레이션 | Kubernetes v1.30.14
+네트워크 플러그인 | Calico CNI
+형상 관리 | Ansible (Agentless SSH)
+CI/CD | GitLab Self-hosted
+모니터링 | Prometheus + Grafana + Alertmanager
+스토리지 | NFS 기반 PersistentVolume
+프로비저닝 | PXE (DHCP / TFTP / FTP) + Kickstart
 
-클러스터 구축 이전 단계의 자동화 계층으로, Kubernetes 운영 환경의 기반을 제공한다.
 
----
-
-### 1️⃣ 설계 목적
-본 아키텍처는 PXE/Ansible 기반 프로비저닝부터 Kubernetes 클러스터,  
-CI/CD, 네트워크, 스토리지, 모니터링, 복구 전략을 통합한 운영 플랫폼 구조를 설명한다.  
-
-인프라 구축 완료 이후의 서비스 운영 관점을 기준으로 설계되었으며,  
-배포 자동화부터 장애 감지 및 복구까지의 흐름을 하나의 통합 구조로 표현하였다.
-
----
-
-### 2️⃣ 아키텍처 개요
-본 구조는 다음 여섯 가지 핵심 영역으로 구성된다.
-
-#### ① Kubernetes Core Layer
-- Control Plane (Dual NIC 구조)  
-- Worker Nodes (CRI-O 기반)  
-- Pod Network (Calico CNI)  
-- Service Network (ClusterIP 기반)  
-
-클러스터 내부의 오케스트레이션, 네트워크 격리, 서비스 라우팅을 담당하는 핵심 계층이다.
-
-#### ② CI/CD Integration Layer
-- GitLab VM  
-- GitLab Runner (Kubernetes Executor)  
-- Container Registry  
-
-개발자의 코드 변경이 자동 빌드 및 이미지 푸시를 거쳐  
-Kubernetes API를 통해 배포되는 운영 자동화 흐름을 구성한다.
-
-#### ③ Monitoring & Observability Layer
-- Prometheus  
-- kube-state-metrics  
-- Node Exporter (Cluster / GitLab VM)  
-- Grafana  
-- Alertmanager → Slack 알림 연계  
-
-클러스터 상태, 노드 자원, CI 서버 상태를 통합 관측하며,  
-이상 발생 시 외부 알림 체계를 통해 운영 대응을 지원한다.
-
-#### ④ Storage Layer
-- PersistentVolume / PersistentVolumeClaim  
-- External NFS Server  
-
-상태 저장 워크로드의 영속성을 보장하며,  
-클러스터 외부 스토리지와 연계하여 데이터 안정성을 확보한다.
-
-#### ⑤ Automated Stability & Recovery Layer
-- Service CIDR Health Monitoring (10.96.0.1)  
-- CNI CrashLoop 대응 전략  
-- kubeadm reset 자동 정리  
-- VMware Snapshot 기반 복구 전략  
-- GitLab 및 NFS 백업 전략  
-
-수동 개입을 최소화하고 운영 중 발생 가능한 장애에 대해  
-선제적 감지 및 복구 흐름을 정의하였다.
-
----
-
-### 3️⃣ 설계 특징
-- 구축 계층과 운영 계층의 명확한 분리  
-- 네트워크 대역 분리를 통한 구조적 안정성 확보  
-- CI/CD와 Kubernetes API의 직접 연계  
-- 클러스터 외부 자원(GitLab, NFS)과의 통합 운영  
-- 모니터링 및 복구 전략을 포함한 운영형 설계  
-
----
-
-### 4️⃣ 아키텍처의 의미
-본 통합 아키텍처는 단순한 Kubernetes 구성도가 아닌,  
-서비스가 실제로 운영되는 플랫폼 구조를 표현한다.  
-
-PXE + Ansible 기반 프로비저닝 → Kubernetes 클러스터 → CI/CD 배포 → 관측 → 알림 → 복구  
-로 이어지는 운영 전 주기를 하나의 체계로 정의함으로써  
-확장 가능하고 재현 가능한 운영 환경을 목표로 한다.
-
----
-
-### 5️⃣ 아키텍처 이미지
-<img src="https://github.com/user-attachments/assets/763ace7e-cc0b-4ebd-ad3e-dda50faac94d" 
-     alt="Overall Architecture" 
-     style="width:100%; height:auto;">
+<p>각 워커 노드는 <strong>kubelet + CRI-O</strong> 조합으로 컨테이너를 실행하며, kube-proxy(iptables 라우팅)와 CoreDNS(10.96.0.10)가 함께 동작합니다.</p>
+<h4>Service Network (10.96.0.0/12)</h4>
+<ul>
+<li><strong>Calico CNI</strong> + <strong>ClusterIP Services</strong> 조합으로 서비스 디스커버리 및 로드밸런싱 제공</li>
+</ul>
+<h4>Pod Network (10.244.0.0/16)</h4>
+<ul>
+<li><strong>Calico CNI</strong> — Pod 간 BGP 라우팅 기반 통신</li>
+<li><strong>Pod IP 할당</strong> — 10.244.x.x 대역 자동 할당</li>
+</ul>
+<h4>Storage (NFS 기반)</h4>
+<ul>
+<li><strong>StorageClass</strong> — 동적 프로비저닝 지원</li>
+<li><strong>PersistentVolume / PVC</strong> — ReadWriteMany 볼륨 바인딩</li>
+<li><strong>NFS Server</strong> (192.168.0.155) — 외부 NFS 서버와 마운트 연동</li>
+</ul>
+<h4>Networking</h4>
+<ul>
+<li><strong>Calico CNI</strong> — BGP 라우팅 기반 오버레이 네트워크</li>
+<li><strong>Pod CIDR 격리</strong> — Calico 기반 Network Policy 적용</li>
+</ul>
+<h4>Security &amp; Hardening</h4>
+<ul>
+<li><strong>CIS-O Security Hardening</strong> — kubeadm 보안 설정 적용</li>
+<li><strong>Network Policy</strong> — Calico 기반 Pod 간 트래픽 격리</li>
+</ul>
+<hr>
+<h2>CI/CD 플로우</h2>
+<pre><code>Developer
+  │
+  ▼ Git Push
+GitLab Server
+  │
+  ▼ Trigger Pipeline
+GitLab Runner (K8s Executor)
+  │
+  ▼ Docker Build &amp; Push
+Container Registry (Private)
+  │
+  ▼ Deploy via TLS :6443
+kube-apiserver → 워커 노드 배포
+</code></pre>
+<h2>프로비저닝 플로우</h2>
+<pre><code>Admin
+  │
+  ▼ Power On
+PXE Server (DHCP/TFTP/FTP)
+  │
+  ▼ PXE Boot
+Kickstart (Rocky 9.3 무인 설치)
+  │
+  ▼ OS Installed
+Ansible Engine (SSH Agentless)
+  │
+  ▼ Load Config (Inventory &amp; Playbooks)
+Kubernetes 클러스터 자동 구성 완료 ✅
+</code></pre>
+<hr>
+<h2>주요 자동화 포인트</h2>
+<ol>
+<li><strong>OS 프로비저닝 자동화</strong> — PXE + Kickstart로 노드 추가 시 OS 무인 설치</li>
+<li><strong>클러스터 구성 자동화</strong> — Ansible Roles 기반 K8s, CRI-O, Calico 일괄 설치</li>
+<li><strong>CI/CD 자동화</strong> — GitLab Pipeline → Private Registry → K8s 자동 배포</li>
+<li><strong>모니터링 자동 배포</strong> — Helm Chart로 Prometheus 스택 자동 구성</li>
+<li><strong>장애 자동 복구</strong> — CNI CrashLoop, DNS 이슈 자동 감지 및 복구</li>
+<li><strong>알림 자동화</strong> — Alertmanager → Slack Webhook 연동</li>
+</ol></body></html><!--EndFragment-->
+</body>
+</html>
