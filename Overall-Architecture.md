@@ -4,6 +4,14 @@
 
 ## 🌐 Kubernetes & Platform 통합 아키텍처
 
+#### 0️⃣ Provisioning Layer
+- PXE Server (DHCP/TFTP/FTP 기반 OS 자동 설치)  
+- Kickstart를 이용한 Rocky Linux 배포  
+- Ansible Engine으로 구성 자동화, Inventory 및 Playbook 적용  
+- 초기 VM 설정과 운영 환경 구축을 자동화하여 재현성 확보
+
+클러스터 구축 이전 단계의 자동화 계층으로, Kubernetes 운영 환경의 기반을 제공한다.
+
 ### 1️⃣ 설계 목적
 본 아키텍처는 Kubernetes 클러스터를 중심으로 CI/CD, 네트워크, 스토리지, 모니터링, 복구 전략을 통합한 운영 플랫폼 구조를 설명한다.  
 
