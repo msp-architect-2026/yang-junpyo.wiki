@@ -4,16 +4,19 @@
 
 ## 🌐 Kubernetes & Platform 통합 아키텍처
 
-#### 0️⃣ Provisioning Layer
+### 0️⃣ Provisioning Layer
 - PXE Server (DHCP/TFTP/FTP 기반 OS 자동 설치)  
 - Kickstart를 이용한 Rocky Linux 배포  
 - Ansible Engine으로 구성 자동화, Inventory 및 Playbook 적용  
-- 초기 VM 설정과 운영 환경 구축을 자동화하여 재현성 확보
+- 초기 VM 설정과 운영 환경 구축을 자동화하여 재현성 확보  
 
 클러스터 구축 이전 단계의 자동화 계층으로, Kubernetes 운영 환경의 기반을 제공한다.
 
+---
+
 ### 1️⃣ 설계 목적
-본 아키텍처는 Kubernetes 클러스터를 중심으로 CI/CD, 네트워크, 스토리지, 모니터링, 복구 전략을 통합한 운영 플랫폼 구조를 설명한다.  
+본 아키텍처는 PXE/Ansible 기반 프로비저닝부터 Kubernetes 클러스터,  
+CI/CD, 네트워크, 스토리지, 모니터링, 복구 전략을 통합한 운영 플랫폼 구조를 설명한다.  
 
 인프라 구축 완료 이후의 서비스 운영 관점을 기준으로 설계되었으며,  
 배포 자동화부터 장애 감지 및 복구까지의 흐름을 하나의 통합 구조로 표현하였다.
@@ -21,7 +24,7 @@
 ---
 
 ### 2️⃣ 아키텍처 개요
-본 구조는 다음 다섯 가지 핵심 영역으로 구성된다.
+본 구조는 다음 여섯 가지 핵심 영역으로 구성된다.
 
 #### ① Kubernetes Core Layer
 - Control Plane (Dual NIC 구조)  
@@ -81,5 +84,13 @@ Kubernetes API를 통해 배포되는 운영 자동화 흐름을 구성한다.
 본 통합 아키텍처는 단순한 Kubernetes 구성도가 아닌,  
 서비스가 실제로 운영되는 플랫폼 구조를 표현한다.  
 
-배포 → 실행 → 관측 → 알림 → 복구로 이어지는 운영 전 주기를  
-하나의 체계로 정의함으로써 확장 가능하고 재현 가능한 운영 환경을 목표로 한다.
+PXE + Ansible 기반 프로비저닝 → Kubernetes 클러스터 → CI/CD 배포 → 관측 → 알림 → 복구  
+로 이어지는 운영 전 주기를 하나의 체계로 정의함으로써  
+확장 가능하고 재현 가능한 운영 환경을 목표로 한다.
+
+---
+
+### 5️⃣ 아키텍처 이미지
+<img src="https://github.com/user-attachments/assets/763ace7e-cc0b-4ebd-ad3e-dda50faac94d" 
+     alt="Overall Architecture" 
+     style="width:100%; height:auto;">
