@@ -1,4 +1,6 @@
 
+<img width="2048" height="689" alt="image" src="https://github.com/user-attachments/assets/4ab413d7-7f36-455c-b687-0e9fb1582115" />
+
 <h1>🌐 전체 아키텍처</h1>
 
 <p>
