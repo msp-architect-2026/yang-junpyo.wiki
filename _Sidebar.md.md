@@ -9,6 +9,7 @@
 <li><a href="System-Flow">시스템 전체 흐름</a></li>
 <li><a href="Overall-Architecture">전체 아키텍처</a></li>
 <li><a href="Design-Planning-&-Architectural-Decision">설계 기획 및 아키텍처 의사결정</a></li>
+<li><a href="Tech-Stack-Decision">기술 스택 선정 근거</a></li>
 </ul>
 
 <h2>⚙️ 기술 문서</h2>
