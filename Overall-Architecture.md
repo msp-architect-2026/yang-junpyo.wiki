@@ -32,7 +32,7 @@
   <br>
 
   <li>
-    <strong>4) Overall Architecture</strong><br>
+    <strong>4) Platform Integration Architecture</strong><br>
     CI/CD, 모니터링, 스토리지, 복구 전략까지 포함한 운영 통합 구조<br>
     <a href="./Overall-Architecture">➡ Overall Architecture 페이지로 이동</a>
   </li>
