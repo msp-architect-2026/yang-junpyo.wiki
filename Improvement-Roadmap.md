@@ -1,149 +1,157 @@
-<h1>🚀 11. Improvement & Future Expansion</h1>
-<h2>운영 고도화 및 확장 전략</h2>
+<h1>확장 계획</h1>
+
+<h2>Kubernetes 기반 인프라 향후 확장 및 고도화 전략</h2>
 
 <p>
-현재 클러스터는 PXE 기반 OS 자동 설치,
-Ansible 기반 구성 자동화,
-GitLab CI 기반 자동 배포까지 구현된 상태이다.
+본 프로젝트는 PXE 기반 OS 자동 프로비저닝과
+Ansible 기반 인프라 자동화, Kubernetes 클러스터 구축을 중심으로
+플랫폼 인프라를 설계하였다.
 </p>
 
 <p>
-향후에는 단순 자동 구축을 넘어
-운영 안정성과 확장성을 강화하는 방향으로 고도화를 진행한다.
+향후 운영 환경 적용을 고려하여
+보안, 자동화, 고가용성, 운영 관측 측면에서
+다음과 같은 확장 전략을 고려하고 있다.
 </p>
 
 <hr>
 
-<h2>1️⃣ Control Plane 고가용성(HA) 확장</h2>
+<h2>1️⃣ Provisioning / Management Plane 분리</h2>
 
 <p>
-현재 단일 Control Plane 구조는 SPOF(Single Point of Failure)를 가진다.
+현재 PXE 서버와 Ansible 관리 노드를 하나의 서버에서 운영하고 있으나
+운영 환경에서는 역할 분리를 통해 장애 영향 범위를 줄이고
+관리 구조를 명확히 할 수 있다.
 </p>
 
 <ul>
-<li>다중 Control Plane 구성 검토</li>
-<li>외부 etcd 클러스터 구성 가능성 분석</li>
-<li>로드밸런서 기반 API 서버 이중화 설계</li>
+<li>⬜ PXE 서버 : OS 프로비저닝 전용 서버</li>
+<li>⬜ Ansible 관리 노드 : Day-2 운영 자동화 전용</li>
 </ul>
-
-<p>
-노트북 환경 제약을 고려하여
-물리적 확장이 아닌 구조 설계 수준까지 정리한다.
-</p>
 
 <hr>
 
-<h2>2️⃣ GitLab CI 고도화 전략</h2>
+<h2>2️⃣ PXE 서비스 보안 강화 (FTP → HTTP/HTTPS 전환)</h2>
 
 <p>
-현재 CI → Helm 자동 배포 구조를 다음 단계로 확장한다.
+현재 OS 설치 리포지토리는 FTP 방식으로 제공되고 있으나
+운영 환경에서는 HTTP 또는 HTTPS 기반 리포지토리 서버로 전환할 수 있다.
 </p>
 
 <ul>
-<li>Protected Branch 정책 강화</li>
-<li>Merge 승인 프로세스 고도화</li>
-<li>다중 Runner 구조 설계</li>
-<li>보안 스캔 단계 추가</li>
+<li>⬜ HTTP 기반 패키지 제공</li>
+<li>⬜ HTTPS 인증 기반 보안 통신</li>
+<li>⬜ 접근 제어 및 인증 적용</li>
 </ul>
-
-<p>
-단순 자동 배포를 넘어
-운영 통제 기반 CI 체계로 확장한다.
-</p>
 
 <hr>
 
-<h2>3️⃣ GitOps(ArgoCD) 연계 전략</h2>
+<h2>3️⃣ GitOps 기반 운영 전환 (ArgoCD)</h2>
 
 <p>
-현재는 CI 기반 직접 배포 구조이며,
-향후에는 GitOps 모델로 전환을 검토한다.
+클러스터 운영 단계에서는 수동 배포 대신
+GitOps 기반 운영 모델을 적용할 수 있다.
 </p>
 
 <ul>
-<li>ArgoCD 기반 선언적 배포 구조 설계</li>
-<li>Git 상태와 클러스터 상태 동기화 자동화</li>
-<li>Drift 감지 및 자동 복구 체계 구축</li>
+<li>⬜ Git을 단일 Source of Truth로 사용</li>
+<li>⬜ ArgoCD 기반 자동 동기화</li>
+<li>⬜ 버전 기반 롤백 지원</li>
+<li>⬜ 운영 변경 이력 관리</li>
 </ul>
-
-<p>
-이는 기존 CI 구조를 대체하는 것이 아니라
-운영 안정성을 강화하는 확장 전략이다.
-</p>
 
 <hr>
 
-<h2>4️⃣ 분산 스토리지 확장 검토</h2>
-
-<p>
-현재는 NFS 기반 외부 스토리지를 사용하고 있다.
-</p>
+<h2>4️⃣ 운영 자동화 플랫폼 확장 (AWX / Ansible Tower)</h2>
 
 <ul>
-<li>Ceph 등 분산 스토리지 구조 검토</li>
-<li>고가용성 스토리지 설계 비교 분석</li>
-<li>동적 프로비저닝 구조 고도화</li>
+<li>⬜ Web 기반 Ansible 실행 관리</li>
+<li>⬜ RBAC 기반 접근 제어</li>
+<li>⬜ 실행 이력 및 감사 로그</li>
+<li>⬜ 승인 기반 배포 프로세스</li>
+<li>⬜ Controller 이중화(HA)</li>
 </ul>
-
-<p>
-단일 스토리지 서버 의존성을 줄이는 방향으로 설계 확장한다.
-</p>
 
 <hr>
 
-<h2>5️⃣ HPA 기반 자동 스케일링 고도화</h2>
+<h2>5️⃣ DHCP Failover 기반 PXE 고가용성</h2>
 
 <ul>
-<li>metrics-server 기반 HPA 구성</li>
-<li>CPU/Memory 기준 자동 확장 정책 설계</li>
-<li>부하 테스트 기반 스케일링 검증</li>
+<li>⬜ DHCP Primary / Secondary 구성</li>
+<li>⬜ Lease 동기화</li>
+<li>⬜ PXE 프로비저닝 고가용성 확보</li>
 </ul>
-
-<p>
-정적 클러스터를 동적 확장 가능한 구조로 전환한다.
-</p>
 
 <hr>
 
-<h2>6️⃣ 운영 안정성 자동 복구 전략 강화</h2>
+<h2>6️⃣ 모니터링 및 운영 관측 체계</h2>
 
 <ul>
-<li>Self-Healing 구조 검증</li>
-<li>Alert 기반 자동 대응 전략 설계</li>
-<li>HealthCheck 자동화 강화</li>
-<li>스냅샷 기반 복구 전략 정립</li>
+<li>✅ Prometheus 메트릭 수집</li>
+<li>✅ Grafana 대시보드 시각화</li>
+<li>✅ Alertmanager 기반 장애 알림</li>
 </ul>
-
-<p>
-장애 발생 시 수동 개입을 최소화하는
-운영 자동 복구 체계를 목표로 한다.
-</p>
 
 <hr>
 
-<h2>6️⃣ 운영 안정성 자동 복구 전략 강화</h2>
+<h2>7️⃣ Kubernetes Secret 관리 체계</h2>
 
 <ul>
-  <li>Kubernetes Self-Healing 동작 검증 (Pod 재기동, Replica 유지)</li>
-  <li>Alert 기반 대응 프로세스 설계 (Slack 알림 → 원인 분석 → 조치 흐름 문서화)</li>
-  <li>Service CIDR / CNI 상태 자동 점검 로직 강화</li>
-  <li>kubeadm reset 이후 자동 복구 플레이북 정립</li>
-  <li>VM 스냅샷 기반 복구 시나리오 문서화</li>
+<li>⬜ Kubernetes Secret 기반 인증 관리</li>
+<li>⬜ Hashicorp Vault 연동</li>
+<li>⬜ CI/CD Secret 자동 주입</li>
 </ul>
-
-<p>
-클러스터 및 GitLab 서버 장애 발생 시
-수동 개입을 최소화하고,
-탐지 → 알림 → 복구 → 재검증까지 이어지는
-운영 자동 복구 체계를 강화하는 것을 목표로 한다.
-</p>
 
 <hr>
 
-<h2>🔎 최종 확장 방향</h2>
+<h2>8️⃣ Private Container Registry 운영</h2>
 
-<p>
-본 프로젝트는 단순 구축 과제가 아니라,
-“자동화 → 운영 통제 → 고가용성 → GitOps 기반 선언적 운영”
-단계로 발전하는 구조를 목표로 한다.
-</p>
+<ul>
+<li>✅ GitLab Container Registry 구축</li>
+<li>✅ Docker 이미지 Build 및 Push</li>
+<li>✅ Kubernetes imagePullSecret 구성</li>
+</ul>
+
+<hr>
+
+<h2>9️⃣ Kubernetes NetworkPolicy 적용</h2>
+
+<ul>
+<li>⬜ Namespace 간 통신 제한</li>
+<li>⬜ Pod 간 접근 제어</li>
+<li>⬜ Zero-Trust 네트워크 정책</li>
+</ul>
+
+<hr>
+
+<h2>🔟 etcd 백업 자동화</h2>
+
+<ul>
+<li>⬜ etcd snapshot 자동 생성</li>
+<li>⬜ 외부 백업 스토리지 저장</li>
+<li>⬜ snapshot 기반 클러스터 복구</li>
+</ul>
+
+<hr>
+
+<h2>확장 전략 요약</h2>
+
+<pre>
+Provisioning Layer
+   ├ PXE 서비스 분리
+   └ DHCP Failover
+
+Automation Layer
+   ├ Ansible 플랫폼(AWX)
+   └ GitOps(ArgoCD)
+
+Security Layer
+   ├ Secret 관리
+   ├ Private Registry
+   └ NetworkPolicy
+
+Observability Layer
+   ├ Prometheus
+   ├ Grafana
+   └ Alertmanager
+</pre>
