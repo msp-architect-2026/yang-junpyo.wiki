@@ -134,6 +134,19 @@ GitOps 기반 운영 모델을 적용할 수 있다.
 
 <hr>
 
+<h2>1️⃣1️⃣ 외부 접근 구조 개선 (NodePort → Ingress 전환)</h2>
+<p>
+현재 외부 접근은 NodePort 방식으로 구성되어 있으나
+운영 환경에서는 Ingress Controller 기반 구조로 전환하여
+도메인 기반 라우팅 및 TLS 적용이 가능하다.
+</p>
+<ul>
+<li>⬜ Ingress Controller 배포 (NGINX Ingress)</li>
+<li>⬜ 도메인 기반 서비스 라우팅</li>
+<li>⬜ TLS 인증서 적용</li>
+<li>⬜ 단일 진입점 기반 트래픽 관리</li>
+</ul>
+
 <h2>확장 전략 요약</h2>
 
 <pre>
