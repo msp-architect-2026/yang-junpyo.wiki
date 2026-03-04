@@ -1,6 +1,6 @@
-
-<img width="1750" height="783" alt="image" src="https://github.com/user-attachments/assets/4c2f1cf7-c062-4968-be02-d4a269019331" />
-
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/4c2f1cf7-c062-4968-be02-d4a269019331" width="900">
+</p>
 <h1>⚙️ Ansible 기반 인프라 자동화</h1>
 
 <p>
