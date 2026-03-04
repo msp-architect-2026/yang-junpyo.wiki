@@ -2,16 +2,16 @@
      alt="architecture_v9"
      style="width:100%;">
 
-<h1>PXE + Ansible + Kubernetes Infrastructure Automation</h1>
+<h1>PXE + Ansible 기반 Kubernetes 인프라 자동화 아키텍처</h1>
 
 <h2>프로젝트 개요</h2>
 
 <p>
-본 프로젝트는 VMware ESXi 기반 환경에서 <strong>OS 프로비저닝부터 Kubernetes 클러스터 구성까지 전 과정을 자동화</strong>한 인프라 플랫폼이다.
+본 프로젝트는 VMware ESXi 기반 환경에서 <strong>운영체제 프로비저닝부터 Kubernetes 클러스터 구성까지 전 과정을 자동화</strong>한 인프라 플랫폼이다.
 </p>
 
 <p>
-PXE 네트워크 부팅을 통해 Rocky Linux 9.3을 무인 설치하고,
+PXE 네트워크 부팅을 통해 Rocky Linux 9.3을 자동 설치하고,
 Ansible 자동화를 통해 Kubernetes 클러스터 환경을 구성하며,
 GitLab CI/CD 파이프라인을 통해 애플리케이션을 자동 배포하는 구조로 설계하였다.
 </p>
@@ -78,27 +78,23 @@ GitLab CI/CD 파이프라인을 통해 애플리케이션을 자동 배포하는
 </table>
 
 <p>
-각 워커 노드는 <strong>kubelet + CRI-O</strong> 조합으로 컨테이너를 실행하며
+각 워커 노드는 <strong>kubelet + CRI-O</strong> 조합으로 컨테이너를 실행하며,
 kube-proxy(iptables 기반 서비스 라우팅)와 CoreDNS(10.96.0.10)가 함께 동작한다.
 </p>
 
 <hr>
 
-<details>
-<summary><strong>Service Network (10.96.0.0/12)</strong></summary>
+<h2>서비스 네트워크 (10.96.0.0/12)</h2>
 
 <ul>
-<li>Calico CNI 기반 클러스터 네트워크 구성</li>
+<li>Calico CNI 기반 클러스터 네트워크</li>
 <li>ClusterIP 서비스 기반 내부 서비스 디스커버리</li>
 <li>Kubernetes Service 로드밸런싱 제공</li>
 </ul>
 
-</details>
-
 <hr>
 
-<details>
-<summary><strong>Pod Network (10.244.0.0/16)</strong></summary>
+<h2>Pod 네트워크 (10.244.0.0/16)</h2>
 
 <ul>
 <li>Calico CNI 기반 BGP 라우팅 네트워크</li>
@@ -106,26 +102,20 @@ kube-proxy(iptables 기반 서비스 라우팅)와 CoreDNS(10.96.0.10)가 함께
 <li>Pod IP 자동 할당 (10.244.x.x)</li>
 </ul>
 
-</details>
-
 <hr>
 
-<details>
-<summary><strong>Storage (NFS 기반 스토리지)</strong></summary>
+<h2>스토리지 (NFS 기반)</h2>
 
 <ul>
 <li>StorageClass 기반 동적 볼륨 프로비저닝</li>
 <li>PersistentVolume / PersistentVolumeClaim 자동 바인딩</li>
 <li>ReadWriteMany 볼륨 지원</li>
-<li>NFS Server (192.168.0.155) 외부 스토리지 연동</li>
+<li>NFS 서버 (192.168.0.155) 외부 스토리지 연동</li>
 </ul>
-
-</details>
 
 <hr>
 
-<details>
-<summary><strong>Cluster Networking</strong></summary>
+<h2>클러스터 네트워크</h2>
 
 <ul>
 <li>Calico CNI 기반 오버레이 네트워크</li>
@@ -133,12 +123,9 @@ kube-proxy(iptables 기반 서비스 라우팅)와 CoreDNS(10.96.0.10)가 함께
 <li>Network Policy 기반 Pod 간 트래픽 제어</li>
 </ul>
 
-</details>
-
 <hr>
 
-<details>
-<summary><strong>Security & Hardening</strong></summary>
+<h2>보안 및 하드닝</h2>
 
 <ul>
 <li>CIS Kubernetes 보안 설정 적용</li>
@@ -146,49 +133,47 @@ kube-proxy(iptables 기반 서비스 라우팅)와 CoreDNS(10.96.0.10)가 함께
 <li>kubeadm 기반 보안 구성 적용</li>
 </ul>
 
-</details>
-
 <hr>
 
-<h2>CI/CD 플로우</h2>
+<h2>CI/CD 배포 흐름</h2>
 
 <pre>
-Developer
+개발자
   │
   ▼ Git Push
-GitLab Server
+GitLab 서버
   │
-  ▼ Pipeline Trigger
+  ▼ 파이프라인 실행
 GitLab Runner (Kubernetes Executor)
   │
-  ▼ Docker Build & Push
+  ▼ 이미지 빌드 및 업로드
 Private Container Registry
   │
-  ▼ Kubernetes Deploy
+  ▼ Kubernetes 배포
 kube-apiserver (TLS :6443)
   │
-  ▼ Application Deployment
+  ▼ 애플리케이션 배포
 Worker Nodes
 </pre>
 
 <hr>
 
-<h2>프로비저닝 플로우</h2>
+<h2>프로비저닝 흐름</h2>
 
 <pre>
-Admin
+관리자
   │
-  ▼ Power On
+  ▼ 서버 전원 인가
 PXE Server (DHCP / TFTP / FTP)
   │
   ▼ PXE Boot
 Kickstart (Rocky Linux 9.3 자동 설치)
   │
-  ▼ OS Provisioning 완료
+  ▼ OS 설치 완료
 Ansible Automation Engine
   │
-  ▼ Inventory & Playbook 실행
-Kubernetes Cluster 자동 구성 완료
+  ▼ Inventory / Playbook 실행
+Kubernetes 클러스터 자동 구성 완료
 </pre>
 
 <hr>
