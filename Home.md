@@ -80,7 +80,7 @@ PXE 서버는 새로운 노드가 네트워크 부팅 시
 - Kickstart 기반 무인 OS 설치
 
 <p align="center">
-<img src="./docs/images/pxe-architecture.png" width="900">
+<img width="1510" height="925" alt="image" src="https://github.com/user-attachments/assets/88c62908-f222-45aa-b58e-a4c5a8098490" />
 </p>
 
 ---
