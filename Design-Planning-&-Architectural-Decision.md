@@ -7,14 +7,15 @@
 </p>
 
 <p>
-구현 과정에 대한 설명이 아니라
-<strong>왜 이러한 기술과 구조를 선택했는지</strong>에 대한
-설계 관점의 판단 기준을 기록한다.
+단순 구축 과정이 아니라
+<strong>어떤 기준으로 기술을 선택했고 왜 이러한 구조를 설계했는지</strong>
+설계 관점에서의 판단 기준을 기록한다.
 </p>
 
 <hr>
 
-<h2>1️⃣ 프로젝트 목표 정의</h2>
+<details>
+<summary><strong>1️⃣ 설계 목표</strong></summary>
 
 <p>
 본 프로젝트의 목표는 Kubernetes 클러스터 구축 과정을 자동화하고
@@ -24,9 +25,9 @@
 <ul>
 <li>OS 설치 과정 자동화</li>
 <li>Kubernetes 클러스터 구성 자동화</li>
-<li>인프라 환경의 재현성 확보</li>
-<li>운영 관측 환경 구축</li>
-<li>형상 관리 기반 인프라 관리 체계 구축</li>
+<li>동일한 인프라 환경 재현성 확보</li>
+<li>운영 상태를 관측할 수 있는 모니터링 환경 구축</li>
+<li>형상 관리 기반 인프라 운영 체계 구축</li>
 </ul>
 
 <p>
@@ -34,146 +35,192 @@
 환경 불일치 문제와 반복 작업을 최소화하는 것을 목표로 한다.
 </p>
 
+</details>
+
 <hr>
 
-<h2>2️⃣ 자동화 범위 정의</h2>
-
-<p>
-본 프로젝트에서는 가상 머신 생성 이후의 모든 단계를
-자동화 범위로 정의하였다.
-</p>
+<details>
+<summary><strong>2️⃣ 아키텍처 설계 원칙</strong></summary>
 
 <ul>
-<li>PXE 기반 OS 자동 설치</li>
-<li>Ansible 기반 서버 초기 설정 자동화</li>
-<li>Kubernetes 클러스터 자동 구성</li>
-<li>네트워크 및 스토리지 구성</li>
-<li>모니터링 시스템 구축</li>
+<li><strong>Automation First</strong><br>
+가능한 모든 인프라 구성 단계를 자동화 기반으로 설계</li>
+
+<li><strong>Reproducibility</strong><br>
+동일한 환경을 반복적으로 재현할 수 있도록 구성</li>
+
+<li><strong>Infrastructure as Code</strong><br>
+Ansible 기반 코드형 인프라 관리</li>
+
+<li><strong>Layered Architecture</strong><br>
+Provisioning / Automation / Cluster / Monitoring 계층 구조 분리</li>
+
 </ul>
 
 <p>
-이러한 자동화 범위를 통해
-서버 전원 인가 이후 동일한 환경을 재현할 수 있는
-인프라 구축 구조를 목표로 설계하였다.
+이러한 설계 원칙을 기반으로 인프라 구축부터 운영 관리까지
+일관된 자동화 구조를 유지하도록 설계하였다.
 </p>
+
+</details>
 
 <hr>
 
-<h2>3️⃣ 기술 스택 선택 기준</h2>
+<details>
+<summary><strong>3️⃣ 기술 스택 선택 기준</strong></summary>
 
 <p>
-기술 스택은 다음 기준을 바탕으로 선정하였다.
+기술 스택은 다음 기준을 기반으로 선정하였다.
 </p>
 
 <ul>
-<li>자동화 구현 가능 여부</li>
-<li>오픈소스 기반 운영 가능성</li>
 <li>Kubernetes 환경과의 호환성</li>
+<li>오픈소스 기반 운영 가능성</li>
+<li>자동화 구현 가능 여부</li>
 <li>운영 환경에서의 안정성</li>
 </ul>
 
-<h3>PXE + Kickstart</h3>
-
 <p>
-OS 설치 자동화를 위해 PXE 네트워크 부팅과 Kickstart 기반
-무인 설치 방식을 선택하였다.
+또한 실습 환경에서도 실제 운영 환경과 유사한 구조를 구성할 수 있도록
+검증된 기술 스택을 중심으로 선정하였다.
 </p>
 
-<ul>
-<li>대량 서버 설치 자동화 가능</li>
-<li>동일한 OS 환경 재현 가능</li>
-<li>설치 과정 표준화</li>
-</ul>
-
-<h3>Ansible</h3>
-
-<p>
-인프라 구성 자동화를 위해 Ansible을 선택하였다.
-</p>
-
-<ul>
-<li>Agentless 방식 SSH 기반 관리</li>
-<li>Role 기반 자동화 구조</li>
-<li>Infrastructure as Code 구현 가능</li>
-</ul>
-
-<h3>Kubernetes</h3>
-
-<p>
-컨테이너 오케스트레이션 플랫폼으로 Kubernetes를 선택하였다.
-</p>
-
-<ul>
-<li>컨테이너 기반 서비스 운영 표준 플랫폼</li>
-<li>자동 확장 및 자가 복구 기능 제공</li>
-<li>클라우드 네이티브 환경과 높은 호환성</li>
-</ul>
-
-<h3>Calico CNI</h3>
-
-<p>
-클러스터 네트워크 구성은 Calico를 선택하였다.
-</p>
-
-<ul>
-<li>BGP 기반 네트워크 라우팅 지원</li>
-<li>Network Policy 기반 트래픽 제어 가능</li>
-<li>대규모 클러스터 환경에서도 안정적인 네트워크 구조 제공</li>
-</ul>
-
-<h3>NFS Storage</h3>
-
-<p>
-클러스터 스토리지는 NFS 기반 Persistent Volume 구조로 설계하였다.
-</p>
-
-<ul>
-<li>간단한 구조로 스토리지 서버 분리 가능</li>
-<li>ReadWriteMany 볼륨 지원</li>
-<li>Kubernetes StorageClass 기반 동적 프로비저닝 가능</li>
-</ul>
+</details>
 
 <hr>
 
-<h2>4️⃣ 설계 제약 및 환경 한계</h2>
+<details>
+<summary><strong>4️⃣ 대안 기술 비교</strong></summary>
+
+<h3>OS 프로비저닝 방식 비교</h3>
+
+<table>
+<tr>
+<th>기술</th>
+<th>특징</th>
+</tr>
+
+<tr>
+<td>PXE</td>
+<td>네트워크 기반 OS 자동 설치</td>
+</tr>
+
+<tr>
+<td>Vagrant</td>
+<td>개발 환경 중심 가상 머신 관리</td>
+</tr>
+
+<tr>
+<td>Cloud-init</td>
+<td>클라우드 환경 초기 설정 자동화</td>
+</tr>
+
+</table>
 
 <p>
-본 프로젝트는 다음과 같은 환경 제약을 고려하여 설계되었다.
+본 프로젝트는 베어메탈 환경에서도 활용 가능한
+PXE 기반 OS 자동 설치 방식을 선택하였다.
 </p>
 
+<h3>Configuration Automation 비교</h3>
+
+<table>
+<tr>
+<th>기술</th>
+<th>특징</th>
+</tr>
+
+<tr>
+<td>Ansible</td>
+<td>Agentless SSH 기반 자동화</td>
+</tr>
+
+<tr>
+<td>Puppet</td>
+<td>Agent 기반 구성 관리</td>
+</tr>
+
+<tr>
+<td>Chef</td>
+<td>Ruby 기반 설정 관리</td>
+</tr>
+
+</table>
+
+<p>
+SSH 기반 Agentless 방식으로 간단하게 자동화를 구현할 수 있는
+Ansible을 선택하였다.
+</p>
+
+<h3>CNI 네트워크 비교</h3>
+
+<table>
+<tr>
+<th>기술</th>
+<th>특징</th>
+</tr>
+
+<tr>
+<td>Calico</td>
+<td>BGP 기반 네트워크 / Network Policy 지원</td>
+</tr>
+
+<tr>
+<td>Flannel</td>
+<td>단순 Overlay 네트워크</td>
+</tr>
+
+<tr>
+<td>Cilium</td>
+<td>eBPF 기반 고성능 네트워크</td>
+</tr>
+
+</table>
+
+<p>
+Network Policy 기반 트래픽 제어가 가능하고
+운영 환경에서 널리 사용되는 Calico CNI를 선택하였다.
+</p>
+
+</details>
+
+<hr>
+
+<details>
+<summary><strong>5️⃣ 설계 제약 조건</strong></summary>
+
 <ul>
-<li>물리 서버가 아닌 가상화 환경 기반 구축</li>
+<li>가상화 환경 기반 인프라 구축</li>
 <li>단일 Control Plane 구조</li>
 <li>외부 LoadBalancer 미사용</li>
-<li>스토리지 HA 미구성</li>
+<li>NFS 스토리지 단일 서버 구조</li>
 </ul>
 
 <p>
-이러한 제약을 고려하여
-최소한의 인프라 환경에서도 자동화 기반 Kubernetes 플랫폼을
+이러한 환경 제약을 고려하여
+최소한의 인프라 환경에서도 Kubernetes 자동화 플랫폼을
 구성할 수 있도록 설계하였다.
 </p>
 
+</details>
+
 <hr>
 
-<h2>5️⃣ 설계 의의</h2>
-
-<p>
-본 프로젝트는 단순한 Kubernetes 클러스터 구축을 넘어
-</p>
+<details>
+<summary><strong>6️⃣ 설계 의사결정 요약</strong></summary>
 
 <ul>
-<li>OS 프로비저닝 자동화</li>
-<li>인프라 구성 자동화</li>
-<li>운영 관측 시스템 구축</li>
-<li>형상 관리 기반 인프라 관리</li>
+<li>PXE 기반 OS 자동 프로비저닝 구조 채택</li>
+<li>Ansible 기반 인프라 구성 자동화</li>
+<li>Kubernetes 멀티 노드 클러스터 구성</li>
+<li>Calico CNI 기반 네트워크</li>
+<li>NFS 기반 스토리지 구성</li>
+<li>Prometheus 기반 모니터링 환경 구축</li>
 </ul>
 
 <p>
-을 통합한 <strong>자동화 기반 인프라 플랫폼</strong> 설계를 목표로 한다.
+위와 같은 기술 스택과 설계 구조를 통해
+재현 가능한 자동화 인프라 플랫폼을 구축하였다.
 </p>
 
-<p>
-이를 통해 인프라 구축 과정의 반복 작업을 줄이고
-동일한 환경을 재현할 수 있는 자동화 기반 인프라 환경을 구축할 수 있다.
-</p>
+</details>
