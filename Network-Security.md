@@ -1,6 +1,6 @@
-<h1>Network Security Policy</h1>
+<h1>네트워크 보안 정책</h1>
 
-<h2>Kubernetes 기반 인프라 네트워크 보안 정책 및 통신 구조</h2>
+<h2>Kubernetes 기반 인프라 네트워크 보안 구조</h2>
 
 <p>
 본 페이지에서는 Kubernetes 기반 인프라 환경에서 적용된
@@ -16,16 +16,16 @@
 
 <hr>
 
-<h2>Network Architecture Overview</h2>
+<h2>네트워크 구조 개요</h2>
 
 <p>
 본 인프라 환경에서는 네트워크를 다음과 같이 분리하여 구성하였다.
 </p>
 
 <ul>
-<li><strong>Management Network</strong> : PXE 및 Ansible 관리 구간</li>
-<li><strong>Internal Cluster Network</strong> : Kubernetes 노드 간 통신</li>
-<li><strong>External Network</strong> : 외부 사용자 접근 및 인터넷 통신</li>
+<li><strong>관리 네트워크</strong> : PXE 및 Ansible 관리 구간</li>
+<li><strong>클러스터 내부 네트워크</strong> : Kubernetes 노드 간 통신</li>
+<li><strong>외부 네트워크</strong> : 외부 사용자 접근 및 인터넷 통신</li>
 </ul>
 
 <p>
@@ -35,18 +35,18 @@
 
 <hr>
 
-<h2>Network Segmentation Structure</h2>
+<h2>네트워크 통신 구조</h2>
 
 <pre>
-External User
+외부 사용자
       ↓
-External Network
+외부 네트워크
       ↓
-Kubernetes Node
+Kubernetes 노드
       ↓
-Pod Network (CNI)
+Pod 네트워크 (CNI)
       ↓
-Pod to Pod Communication
+Pod 간 통신
 </pre>
 
 <p>
@@ -56,27 +56,27 @@ Pod 간 통신은 CNI(Container Network Interface)를 통해 처리된다.
 
 <hr>
 
-<h2>Kubernetes Pod Network</h2>
+<h2>Pod 네트워크 구조</h2>
 
 <p>
 Kubernetes 클러스터 내부에서는
-Pod 간 통신을 위해 CNI 네트워크를 사용한다.
+Pod 간 통신을 위해 CNI 기반 네트워크를 사용한다.
 </p>
 
 <ul>
-<li>Pod마다 고유 IP 할당</li>
+<li>Pod마다 고유 IP 주소 할당</li>
 <li>Pod 간 직접 통신 가능</li>
-<li>Node 간 Pod 통신 자동 라우팅</li>
+<li>노드 간 Pod 통신 자동 라우팅</li>
 </ul>
 
 <p>
-Pod Network는 Kubernetes 클러스터 내부 서비스 통신의
+Pod 네트워크는 Kubernetes 클러스터 내부 서비스 통신의
 핵심 네트워크 계층이다.
 </p>
 
 <hr>
 
-<h2>Service Network Communication</h2>
+<h2>서비스 통신 구조</h2>
 
 <p>
 Kubernetes Service는 Pod에 대한
@@ -90,11 +90,11 @@ Kubernetes Service는 Pod에 대한
 </ul>
 
 <pre>
-Client
+클라이언트
    ↓
 Kubernetes Service
    ↓
-Pod (Backend Container)
+Pod (애플리케이션 컨테이너)
 </pre>
 
 <p>
@@ -104,11 +104,11 @@ Pod (Backend Container)
 
 <hr>
 
-<h2>Internal Cluster Communication</h2>
+<h2>클러스터 내부 통신</h2>
 
 <p>
 Kubernetes 노드 간 통신은
-Internal Network를 통해 이루어진다.
+클러스터 내부 네트워크를 통해 이루어진다.
 </p>
 
 <ul>
@@ -124,10 +124,10 @@ Internal Network를 통해 이루어진다.
 
 <hr>
 
-<h2>External Access Control</h2>
+<h2>외부 접근 제어</h2>
 
 <p>
-외부 사용자는 Kubernetes 서비스 또는
+외부 사용자는 Kubernetes Service 또는
 Ingress를 통해 클러스터에 접근할 수 있다.
 </p>
 
@@ -138,7 +138,7 @@ Ingress를 통해 클러스터에 접근할 수 있다.
 </ul>
 
 <pre>
-External User
+외부 사용자
       ↓
 Ingress / NodePort
       ↓
@@ -154,16 +154,16 @@ Application Pod
 
 <hr>
 
-<h2>Network Isolation Strategy</h2>
+<h2>네트워크 격리 전략</h2>
 
 <p>
-본 인프라에서는 네트워크 격리를 통해
+본 인프라에서는 네트워크 분리를 통해
 보안성을 강화하였다.
 </p>
 
 <ul>
 <li>관리 네트워크 분리</li>
-<li>클러스터 내부 통신 분리</li>
+<li>클러스터 내부 네트워크 분리</li>
 <li>외부 접근 경로 제한</li>
 </ul>
 
@@ -175,24 +175,20 @@ Application Pod
 
 <hr>
 
-<h2>Network Security Summary</h2>
-
-<p>
-본 네트워크 보안 구조는 다음과 같은 계층으로 구성된다.
-</p>
+<h2>네트워크 보안 구조 요약</h2>
 
 <pre>
-Management Network
+관리 네트워크
    ↓
-Infrastructure Provisioning (PXE / Ansible)
+인프라 프로비저닝 (PXE / Ansible)
    ↓
-Kubernetes Cluster Network
+Kubernetes 클러스터 네트워크
    ↓
-Pod Network (CNI)
+Pod 네트워크 (CNI)
    ↓
-Service Network
+Service 네트워크
    ↓
-External Access (Ingress / NodePort)
+외부 접근 (Ingress / NodePort)
 </pre>
 
 <p>
