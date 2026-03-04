@@ -1,4 +1,4 @@
-<h1>GitLab Configuration</h1>
+<h1>GitLab 형상관리 플랫폼</h1>
 
 <h2>GitLab 기반 인프라 형상관리 및 DevOps 플랫폼</h2>
 
@@ -15,7 +15,7 @@ DevOps 플랫폼의 중심 역할을 수행한다.
 
 <hr>
 
-<h2>GitLab Platform Architecture</h2>
+<h2>GitLab 플랫폼 구조</h2>
 
 <p>
 GitLab 서버는 Docker 기반으로 구축되었으며,
@@ -42,20 +42,20 @@ GitLab 서버는 Docker 기반으로 구축되었으며,
 
 <hr>
 
-<h2>Infrastructure as Code Repository Structure</h2>
+<h2>Infrastructure as Code 저장소 구조</h2>
 
 <p>
-인프라 자동화를 위해 Infrastructure as Code 구조를 기반으로
+인프라 자동화를 위해 Infrastructure as Code(IaC) 구조를 기반으로
 GitLab Repository를 설계하였다.
 </p>
 
 <pre>
 ansible-k8s/
- ├── inventory/
- ├── playbooks/
- ├── roles/
- ├── templates/
- └── vars/
+ ├── inventory
+ ├── playbooks
+ ├── roles
+ ├── templates
+ └── vars
 </pre>
 
 <ul>
@@ -72,7 +72,7 @@ ansible-k8s/
 
 <hr>
 
-<h2>Branch Strategy</h2>
+<h2>브랜치 전략</h2>
 
 <p>
 안정적인 인프라 코드 관리를 위해 다음과 같은 브랜치 전략을 적용하였다.
@@ -91,7 +91,7 @@ main 브랜치는 Protected Branch 정책을 적용하여
 
 <hr>
 
-<h2>Version Management and Rollback</h2>
+<h2>버전 관리 및 롤백 전략</h2>
 
 <p>
 Git 기반 버전 관리 체계를 통해 인프라 변경 이력을 관리한다.
@@ -110,7 +110,7 @@ Git 기반 버전 관리 체계를 통해 인프라 변경 이력을 관리한�
 
 <hr>
 
-<h2>Collaboration Workflow</h2>
+<h2>협업 및 코드 리뷰 프로세스</h2>
 
 <p>
 GitLab 기반 협업 프로세스는 다음과 같은 흐름으로 운영된다.
@@ -143,7 +143,7 @@ main 브랜치 Merge
 
 <hr>
 
-<h2>GitLab Runner Integration</h2>
+<h2>GitLab Runner 연동</h2>
 
 <p>
 GitLab Runner는 Kubernetes 클러스터와 연동되어
@@ -176,7 +176,7 @@ Pod 자동 종료
 
 <hr>
 
-<h2>Container Registry Integration</h2>
+<h2>컨테이너 이미지 관리</h2>
 
 <p>
 GitLab Container Registry를 활용하여
@@ -185,7 +185,7 @@ GitLab Container Registry를 활용하여
 
 <ul>
 <li>Private Container Registry 사용</li>
-<li>Docker Image Build 및 Push</li>
+<li>Docker 이미지 Build 및 Push</li>
 <li>Kubernetes imagePullSecret 구성</li>
 <li>Deployment 이미지 Pull 검증</li>
 </ul>
@@ -196,22 +196,22 @@ GitLab Container Registry를 활용하여
 
 <hr>
 
-<h2>CI/CD Pipeline Integration</h2>
+<h2>CI/CD 자동 배포 구조</h2>
 
 <p>
 GitLab CI Pipeline을 통해 Kubernetes 자동 배포 구조를 구성하였다.
 </p>
 
 <pre>
-Code Push
+코드 Push
    ↓
 GitLab CI Pipeline 실행
    ↓
-Docker Image Build
+Docker 이미지 Build
    ↓
 GitLab Container Registry Push
    ↓
-Helm Upgrade 실행
+Helm upgrade 실행
    ↓
 Kubernetes Deployment 업데이트
    ↓
@@ -224,7 +224,7 @@ CI 성공 시 새로운 컨테이너 이미지가 자동으로 Kubernetes 클러
 
 <hr>
 
-<h2>Security and Operational Considerations</h2>
+<h2>보안 및 운영 안정성 고려 사항</h2>
 
 <ul>
 <li>main 브랜치 보호 정책 적용</li>
