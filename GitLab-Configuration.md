@@ -1,4 +1,4 @@
-<h1>GitLab Configuration Management</h1>
+<h1>GitLab Configuration</h1>
 
 <h2>GitLab 기반 인프라 형상관리 및 DevOps 플랫폼</h2>
 
