@@ -80,7 +80,7 @@ PXE 서버는 새로운 노드가 네트워크 부팅 시
 - Kickstart 기반 무인 OS 설치
 
 <p align="center">
-<img width="1510" height="925" alt="image" src="https://github.com/user-attachments/assets/88c62908-f222-45aa-b58e-a4c5a8098490" />
+<img src="https://github.com/user-attachments/assets/88c62908-f222-45aa-b58e-a4c5a8098490" width="900">
 </p>
 
 ---
@@ -100,7 +100,7 @@ OS 설치가 완료된 이후에는 Ansible을 통해
 - 운영 스택 배포
 
 <p align="center">
-<img src="./docs/images/ansible-architecture.png" width="900">
+<img src="https://github.com/user-attachments/assets/c28d0d23-4a5f-402d-9836-c4bde2a61889" width="900">
 </p>
 
 ---
@@ -149,7 +149,7 @@ OS 설치가 완료된 이후에는 Ansible을 통해
 | 문서 | 설명 | 바로가기 |
 |-----|-----|-----|
 | 📚 전체 기술 문서 | 아키텍처, 구축 과정, 운영 전략 | [Wiki 이동](https://github.com/msp-architect-2026/yang-junpyo/wiki) |
-| 🏗 인프라 아키텍처 | PXE / Ansible / Kubernetes 구조 | Wiki 참고 |
-| ⚙ 자동화 구성 | PXE + Ansible 자동화 구조 | Wiki 참고 |
-| 📊 운영 모니터링 | Prometheus / Grafana | Wiki 참고 |
-| 🔐 보안 정책 | RBAC / Secret / NetworkPolicy | Wiki 참고 |
+| 🏗 인프라 아키텍처 | PXE / Ansible / Kubernetes 구조 | [아키텍처 문서](https://github.com/msp-architect-2026/yang-junpyo/wiki) |
+| ⚙ 자동화 구성 | PXE + Ansible 자동화 구조 | [자동화 문서](https://github.com/msp-architect-2026/yang-junpyo/wiki) |
+| 📊 운영 모니터링 | Prometheus / Grafana | [모니터링 문서](https://github.com/msp-architect-2026/yang-junpyo/wiki) |
+| 🔐 보안 정책 | RBAC / Secret / NetworkPolicy | [보안 정책](https://github.com/msp-architect-2026/yang-junpyo/wiki) |
