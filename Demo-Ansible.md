@@ -1,6 +1,7 @@
 <details>
 <summary>🚀 원클릭 전체 플랫폼 자동화 실행</summary>
 <br>
+
 단일 명령어 실행으로 Kubernetes 클러스터 구축부터 NFS 스토리지, GitLab CI/CD, 모니터링, ArgoCD, Ingress까지
 전체 플랫폼이 자동으로 구성된다.
 
@@ -22,11 +23,13 @@ ansible-playbook -i ~/ansible-k8s/inventory/inventory.ini ~/ansible-k8s/install-
 - SELinux 비활성화 / Swap 해제 / 커널 모듈 / sysctl 설정
   > 전체 노드 Kubernetes 구동 환경 준비
 - CRI-O 컨테이너 런타임 / kubelet / kubeadm / kubectl 자동 설치
-  > Worker 노드 Kubernetes 실행 환경 구성
-- kubeadm init Control Plane 자동 초기화
-  > 클러스터 API 서버 / etcd / 스케줄러 구동
+  > Control Plane 및 Worker 노드 Kubernetes 실행 환경 구성
+- kubeadm init Control Plane 자동 초기화 / Calico CNI 자동 배포
+  > 클러스터 API 서버 / etcd / 스케줄러 구동 및 Pod 네트워크 구성
 - 동적 토큰 발급 및 Worker 노드 자동 Join
   > 멀티 노드 클러스터 구성 완료
+- Service CIDR 네트워크 헬스체크 자동 실행
+  > Worker Join 완료 후 클러스터 네트워크 통신 검증
 
 <br>
 
@@ -47,19 +50,19 @@ ansible-playbook -i ~/ansible-k8s/inventory/inventory.ini ~/ansible-k8s/install-
   > CI/CD 파이프라인 환경 구성
 - GitLab HTTPS 전환 및 자체 서명 SSL 인증서 자동 적용
   > 보안 통신 환경 구성
-- GitLab SSL 인증서 Worker 노드 자동 배포
-  > HTTPS 기반 Registry 연동 가능
+- GitLab SSL 인증서 Worker 노드 자동 배포 및 CA Trust 등록
+  > HTTPS 기반 Container Registry 연동 가능
 - GitLab Runner Kubernetes Executor 자동 설치 및 태그 설정
   > CI/CD 파이프라인 실행 환경 완성
 
 <br>
 
-**📊 모니터링 구성** — `11_monitoring.yml` → `11-1_monitoring-alerts.yml`
+**📊 모니터링 구성** — `11_monitoring.yml`
 
 - Prometheus / Grafana / Node Exporter Helm 자동 설치
   > 전체 노드 메트릭 수집 및 대시보드 구성
 - Alertmanager Slack 연동 및 Alert 정책 자동 설정
-  > 장애 발생 / 해소 시 Slack 자동 알림
+  > 장애 발생 / 해소 시 Slack 자동 알림 (단일 플레이북에 통합 구성)
 
 <br>
 
@@ -74,7 +77,7 @@ ansible-playbook -i ~/ansible-k8s/inventory/inventory.ini ~/ansible-k8s/install-
 
 **🩺 안정성 검증** — `09_healthcheck.yml` → `10_etcd_backup.yml`
 
-- CNI CrashLoop 자동 감지 및 복구 / Service CIDR 네트워크 헬스체크
+- CNI CrashLoop 자동 감지 및 복구
   > 클러스터 네트워크 안정성 검증
 - etcd 스냅샷 자동 백업
   > 클러스터 데이터 보호
