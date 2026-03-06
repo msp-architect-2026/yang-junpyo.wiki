@@ -185,6 +185,10 @@ Kubernetes Pod 실행에 필요한 CRI-O 컨테이너 런타임이 Ansible에 �
 
 <details>
 <summary>📦 Kubernetes 패키지 자동 설치 (kubelet / kubeadm / kubectl)</summary>
+<img width="248" height="28" alt="image" src="https://github.com/user-attachments/assets/77d99141-78cc-4778-b8dc-6b3e85709400" />
+<img width="1493" height="89" alt="image" src="https://github.com/user-attachments/assets/ec3bd0ad-91e5-41ad-bc8c-bb43846808c1" />
+<img width="670" height="88" alt="image" src="https://github.com/user-attachments/assets/87df195a-5fe3-4d24-b8db-4c862eec4377" />
+
 </details>
 
 <details>
