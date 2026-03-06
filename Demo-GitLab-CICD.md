@@ -7,14 +7,6 @@
 </details>
 
 <details>
-<summary>📁 인프라 전용 Repository 구조 확인</summary>
-</details>
-
-<details>
-<summary>🌿 브랜치 전략 및 커밋 정책 확인</summary>
-</details>
-
-<details>
 <summary>🏃 GitLab Runner Kubernetes Executor 동작 확인</summary>
 </details>
 
