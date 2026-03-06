@@ -222,8 +222,61 @@ CPU / Memory / CrashLoop / NodeNotReady 장애 상황 발생 시 Alertmanager를
 
 <details>
 <summary>💬 Alertmanager Slack 연동 확인</summary>
+<br>
+
+Ansible이 Alertmanager Slack 연동 설정을 자동으로 구성한다.
+장애 발생 및 해소 시 Slack 채널로 자동 알림이 발송된다.
+
+<br><br>
+
+<b>Alertmanager Slack 연동 설정 확인</b>
+<br>
+
+- `receivers: slack-notifications` → Slack Webhook URL 자동 설정
+  > `channel: '#qwe'` — Slack 알림 채널 자동 설정
+  > `send_resolved: true` — 장애 해소 시 자동 알림 발송
+- 알림 메시지 포맷 자동 설정
+  > `🔴 [장애 발생]` — 장애 발생 시 심각도 / 내용 / 상세 메시지 자동 발송
+  > `✅ [장애 해소]` — 장애 해소 시 자동 알림 발송
+- `route` 설정 자동 구성
+  > `group_wait: 30s` — 알림 그룹 대기 시간
+  > `repeat_interval: 1h` — 알림 반복 주기
+  > `Watchdog` — 내부 헬스체크 알림 자동 필터링
+
+<img width="700" alt="Alertmanager Slack 연동 설정 확인" src="https://github.com/user-attachments/assets/c024cfdd-31e8-4f70-a13a-8b190f2dcb09" />
+
 </details>
 
 <details>
 <summary>🔴 장애 시뮬레이션 및 Slack 알림 발생/해소 확인</summary>
+<br>
+
+장애 발생 시 Alertmanager가 자동으로 감지하여 Slack 채널로 알림을 발송하고,
+장애 해소 시 자동으로 해소 알림이 발송된다.
+
+<br><br>
+
+<b>🔴 장애 발생 Slack 알림 확인</b>
+<br>
+
+- `NodeNotReady` — 노드 NotReady 상태 감지 → `critical` 알림 발송
+  > `k8s-worker-1 has been NotReady for more than 1 minute`
+- `PodCrashLooping` — Pod CrashLoop 감지 → `critical` 알림 발송
+  > `Pod test-pod in namespace default is crash looping`
+- `etcdMembersDown` / `etcdInsufficientMembers` — etcd 클러스터 장애 감지 → `critical` 알림 발송
+- `TargetDown` — 모니터링 타겟 다운 감지 → `warning` 알림 발송
+
+<img width="700" alt="장애 발생 Slack 알림 확인" src="https://github.com/user-attachments/assets/54adc350-8499-454a-a775-503a92a69ccc" />
+
+<br><br>
+
+<b>✅ 장애 해소 Slack 알림 확인</b>
+<br>
+
+- 장애 해소 시 `send_resolved: true` 설정으로 자동 해소 알림 발송
+  > `etcdMembersDown` / `PodCrashLooping` / `etcdInsufficientMembers` / `NodeNotReady` / `TargetDown` 전체 해소 알림 자동 발송
+  > 수동 개입 없이 장애 감지 → 알림 → 해소 전체 흐름 자동화 완료
+
+<img width="700" alt="장애 해소 Slack 알림 확인" src="https://github.com/user-attachments/assets/08c837cd-25d2-438e-92b8-ca4996665dad" />
+
 </details>
