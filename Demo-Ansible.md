@@ -146,6 +146,10 @@ Kubernetes 구동에 필요한 공통 시스템 설정을 Ansible이 전체 노�
 </details>
 <details>
 <summary>🐳 CRI-O 컨테이너 런타임 자동 설치</summary>
+<img width="733" height="213" alt="image" src="https://github.com/user-attachments/assets/b78c06ef-ab1b-405f-8289-891ee4de6eaa" />
+<img width="701" height="666" alt="image" src="https://github.com/user-attachments/assets/69c5730b-e6cd-4f18-82f3-8c7091c74a17" />
+<img width="734" height="99" alt="image" src="https://github.com/user-attachments/assets/787f8ad2-84c1-4fee-a1ef-68562964c321" />
+
 </details>
 
 <details>
