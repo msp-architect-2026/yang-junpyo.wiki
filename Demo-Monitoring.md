@@ -37,7 +37,7 @@ Prometheus / Alertmanager / Node Exporter / Grafana가 단일 Helm 차트로 자
   > `monitoring-grafana` — `NodePort 30300` 외부 접근 가능
   > Prometheus / Alertmanager / Node Exporter 전체 서비스 자동 구성 완료
 
-<img width="700" alt="모니터링 전체 서비스 확인" src="https://github.com/user-attachments/assets/f91bb501-cab4-4757-be78-4bebf0a22dbd" />
+<img width="608" height="124" alt="image" src="https://github.com/user-attachments/assets/5432f85c-5518-4bc9-8fdb-eff06442af26" />
 
 </details>
 
