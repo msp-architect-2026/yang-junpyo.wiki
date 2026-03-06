@@ -428,6 +428,52 @@ Worker 노드 Join 완료 후 Ansible이 자동으로 Service CIDR 네트워크 
 
 <details>
 <summary>♻️ kubeadm Reset 원클릭 자동 복구</summary>
+<br>
+
+단일 명령어 실행으로 Worker 노드 Reset부터 재Join까지 전체 복구 과정이 자동으로 진행된다.
+장애 발생 시 수동 개입 없이 클러스터 정상 상태로 자동 복구된다.
+
+<br><br>
+
+<b>실행 명령어</b>
+<br>
+```bash
+ansible-playbook -i ~/ansible-k8s/inventory/inventory.ini ~/ansible-k8s/playbooks/99_reset_recovery.yml --limit k8s-worker-4
+```
+
+<br>
+
+<b>자동 복구 흐름</b>
+<br>
+
+- Node 객체 삭제 → kubelet 정지 → kubeadm reset
+  > 기존 클러스터 설정 완전 초기화
+- CNI / kubelet 데이터 정리 → iptables 정리
+  > 네트워크 잔존 설정 제거
+- CRI-O / kubelet 재시작 → Worker 재Join
+  > 클러스터 재합류
+- Node Ready 상태 자동 확인
+  > 복구 완료 검증
+
+<br>
+
+<b>복구 실행 결과 (PLAY RECAP)</b>
+<br>
+
+> `failed=0` 확인 → Worker 노드 자동 복구 완료
+
+<img width="700" alt="kubeadm Reset 복구 PLAY RECAP" src="https://github.com/user-attachments/assets/460f19e7-a6e6-480f-ac8e-ac7c460c9711" />
+
+<br><br>
+
+<b>복구 후 노드 상태 확인</b>
+<br>
+
+- `kubectl get nodes` → k8s-worker-4 `Ready` 상태 복원 확인
+  > 수동 개입 없이 클러스터 정상 상태로 자동 복구 완료
+
+<img width="700" alt="복구 후 노드 상태 확인" src="https://github.com/user-attachments/assets/ca5e2f9e-4285-4abc-81ee-3bbffaa8f750" />
+
 </details>
 
 <details>
