@@ -123,14 +123,88 @@ Ansible이 GitLab Runner 등록 시 태그 전략을 자동으로 설정한다.
 
 <details>
 <summary>🐋 Container Registry HTTPS 연동 확인</summary>
+<br>
+
+Ansible이 GitLab Container Registry를 HTTPS로 자동 연동한다.
+클러스터 노드에서 HTTPS 기반으로 Container Registry에 접근하여 이미지 Push / Pull이 가능한 환경이 자동으로 구성된다.
+
+<br><br>
+
+<b>GitLab 서버에서 Registry HTTPS 접속 확인</b>
+<br>
+
+- `curl -k -I https://192.168.0.112:5050/v2/` → `HTTP/1.1 401 Unauthorized` 확인
+  > `401 Unauthorized` — Registry HTTPS 정상 응답 → 인증 요구 상태로 HTTPS 연동 완료
+  > `Docker-Distribution-Api-Version: registry/2.0` → Container Registry API 정상 동작
+
+<img width="700" alt="GitLab 서버 Registry HTTPS 접속 확인" src="https://github.com/user-attachments/assets/d73b75be-381a-4f23-a40b-80d3cbebc41a" />
+
+<br><br>
+
+<b>Control Plane에서 Registry HTTPS 접속 확인</b>
+<br>
+
+- `curl -k -I https://192.168.0.112:5050/v2/` → `HTTP/1.1 401 Unauthorized` 확인
+  > 클러스터 노드에서 GitLab Container Registry HTTPS 접근 가능 확인
+  > `Www-Authenticate: Bearer realm="https://192.168.0.112/jwt/auth"` → JWT 인증 방식 자동 설정
+
+<img width="700" alt="Control Plane Registry HTTPS 접속 확인" src="https://github.com/user-attachments/assets/b7f51291-efe2-4284-b7fd-8e8a40945bd2" />
+
 </details>
 
 <details>
 <summary>🔑 imagePullSecret 자동 생성 확인</summary>
+<br>
+
+Ansible이 GitLab Container Registry 접근을 위한 imagePullSecret을 자동으로 생성한다.
+Kubernetes가 GitLab Registry에서 이미지를 Pull할 때 자동으로 인증 정보를 사용한다.
+
+<br><br>
+
+<b>imagePullSecret 생성 확인</b>
+<br>
+
+- `kubectl get secret -n gitlab-runner | grep registry` → `gitlab-registry-secret` 확인
+  > `kubernetes.io/dockerconfigjson` 타입으로 Registry 인증 Secret 자동 생성
+
+<img width="700" alt="imagePullSecret 생성 확인" src="https://github.com/user-attachments/assets/5473e56e-3c1a-4f58-916c-90e470545558" />
+
+<br><br>
+
+<b>imagePullSecret 상세 확인</b>
+<br>
+
+- `kubectl describe secret gitlab-registry-secret -n gitlab-runner` → Secret 상세 확인
+  > `Type: kubernetes.io/dockerconfigjson` → Docker Registry 인증 정보 자동 주입
+  > Pod 생성 시 GitLab Registry 이미지 자동 Pull 가능
+
+<img width="700" alt="imagePullSecret 상세 확인" src="https://github.com/user-attachments/assets/1af6164c-c3d6-4238-9960-2ccbbfda88b2" />
+
 </details>
 
 <details>
 <summary>⚙️ .gitlab-ci.yml 파이프라인 구성 확인</summary>
+<br>
+
+`.gitlab-ci.yml` 파이프라인은 `build` → `deploy` 2단계로 구성되며
+Kaniko 기반 이미지 빌드 및 Helm 기반 Kubernetes 자동 배포를 처리한다.
+
+<br><br>
+
+<b>파이프라인 구성 확인</b>
+<br>
+
+- `stages: build → deploy` — 빌드 후 배포 순서로 자동 실행
+  > `build` 단계 — Kaniko로 Docker 이미지 빌드 및 GitLab Registry Push
+  > `deploy` 단계 — Helm으로 Kubernetes 자동 배포
+- `tags: k8s / build` — build 단계 Runner 태그 지정
+- `tags: k8s / deploy` — deploy 단계 Runner 태그 지정
+- `only: main` — main 브랜치 Push 시에만 파이프라인 자동 실행
+- `IMAGE: 192.168.0.112:5050/root/infra-test` — GitLab Registry 자동 연동
+
+<img width="1042" height="862" alt="image" src="https://github.com/user-attachments/assets/6986ea1d-4bf9-440d-a957-2f3dec7e54b9" />
+
+
 </details>
 
 <details>
