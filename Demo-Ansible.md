@@ -1,7 +1,6 @@
 <details>
 <summary>🚀 원클릭 전체 플랫폼 자동화 실행</summary>
 <br>
-
 단일 명령어 실행으로 Kubernetes 클러스터 구축부터 NFS 스토리지, GitLab CI/CD, 모니터링, ArgoCD, Ingress까지
 전체 플랫폼이 자동으로 구성된다.
 
