@@ -26,6 +26,8 @@ Ansible이 GitLab 서버에 Docker 컨테이너 기반 GitLab CE를 자동으로
 
 <img width="700" alt="GitLab 컨테이너 상태 상세 확인" src="https://github.com/user-attachments/assets/4aa3cec6-a0eb-408f-8399-b7acf3c9046f" />
 
+</details>
+
 <details>
 <summary>🔐 GitLab HTTPS 전환 및 SSL 인증서 확인</summary>
 <br>
