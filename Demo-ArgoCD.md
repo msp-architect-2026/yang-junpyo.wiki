@@ -15,9 +15,9 @@
 </details>
 
 <details>
-<summary>✅ Healthy / Synced 상태 확인</summary>
+<summary>✅ [운영] Healthy / Synced 상태 확인</summary>
 </details>
 
 <details>
-<summary>🧪 코드 변경 후 자동 배포 반영 확인</summary>
+<summary>🧪 [운영] 코드 변경 후 자동 배포 반영 확인</summary>
 </details>
