@@ -15,9 +15,6 @@
 </details>
 
 <details>
-<summary>🔁 설치 완료 후 자동 재부팅</summary>
-</details>
-
-<details>
 <summary>✅ OS 설치 완료 및 접속 확인</summary>
+</summary>
 </details>
