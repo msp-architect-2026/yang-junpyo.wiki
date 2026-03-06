@@ -223,6 +223,40 @@ Kubernetes 클러스터 구성에 필요한 kubelet / kubeadm / kubectl 패키�
 
 <details>
 <summary>🌐 멀티 NIC 환경 자동 감지 및 node-ip 자동 설정</summary>
+<br>
+
+멀티 NIC 환경에서 Ansible이 Kubernetes 통신에 사용할 NIC를 자동으로 감지하여 `--node-ip` 를 kubelet에 자동으로 설정한다.
+
+<br><br>
+
+<b>멀티 NIC 환경 확인</b>
+<br>
+
+- `ip addr` → `ens160` (192.168.0.120) / `ens224` (192.168.2.129) 멀티 NIC 확인
+  > 복수의 NIC가 존재하는 환경에서 Ansible이 Kubernetes 통신용 NIC를 자동 감지
+
+<img width="700" alt="멀티 NIC 환경 확인" src="https://github.com/user-attachments/assets/17c16c82-a761-419e-a35d-a87d7b4f22b9" />
+
+<br><br>
+
+<b>node-ip 자동 설정 확인</b>
+<br>
+
+- `cat /etc/systemd/system/kubelet.service.d/20-node-ip.conf` → `--node-ip=192.168.0.120` 확인
+  > 감지된 NIC IP가 kubelet 설정 파일에 자동 주입 → 클러스터 통신 IP 명확하게 고정
+
+<img width="700" alt="node-ip 설정 확인" src="https://github.com/user-attachments/assets/6fc43584-e9ff-4740-8143-105447bafe47" />
+
+<br><br>
+
+<b>전체 노드 INTERNAL-IP 할당 확인</b>
+<br>
+
+- `kubectl get nodes -o wide` → 전체 노드 INTERNAL-IP 정상 할당 확인
+  > 멀티 NIC 환경에서도 모든 노드가 올바른 IP로 클러스터에 등록
+
+<img width="700" alt="전체 노드 IP 확인" src="https://github.com/user-attachments/assets/29877f40-1618-4476-b77c-8be833124eb6" />
+
 </details>
 
 <details>
