@@ -185,9 +185,39 @@ Kubernetes Pod 실행에 필요한 CRI-O 컨테이너 런타임이 Ansible에 �
 
 <details>
 <summary>📦 Kubernetes 패키지 자동 설치 (kubelet / kubeadm / kubectl)</summary>
-<img width="248" height="28" alt="image" src="https://github.com/user-attachments/assets/77d99141-78cc-4778-b8dc-6b3e85709400" />
-<img width="1493" height="89" alt="image" src="https://github.com/user-attachments/assets/ec3bd0ad-91e5-41ad-bc8c-bb43846808c1" />
-<img width="670" height="88" alt="image" src="https://github.com/user-attachments/assets/87df195a-5fe3-4d24-b8db-4c862eec4377" />
+<br>
+
+Kubernetes 클러스터 구성에 필요한 kubelet / kubeadm / kubectl 패키지가 Ansible에 의해 전체 노드에 자동으로 설치된다.
+
+<br><br>
+
+<b>kubelet 버전 확인</b>
+<br>
+
+- `kubelet --version` → `Kubernetes v1.30.14` 확인
+  > 노드 컨테이너 실행 및 상태 관리 에이전트 자동 설치
+
+<img width="700" alt="kubelet 버전 확인" src="https://github.com/user-attachments/assets/77d99141-78cc-4778-b8dc-6b3e85709400" />
+
+<br><br>
+
+<b>kubeadm 버전 확인</b>
+<br>
+
+- `kubeadm version` → `v1.30.14` 확인
+  > 클러스터 초기화 및 노드 Join 자동화 도구 설치
+
+<img width="700" alt="kubeadm 버전 확인" src="https://github.com/user-attachments/assets/ec3bd0ad-91e5-41ad-bc8c-bb43846808c1" />
+
+<br><br>
+
+<b>kubectl 버전 확인</b>
+<br>
+
+- `kubectl version --client` → `v1.30.14` 확인
+  > 클러스터 제어 CLI 도구 자동 설치
+
+<img width="700" alt="kubectl 버전 확인" src="https://github.com/user-attachments/assets/87df195a-5fe3-4d24-b8db-4c862eec4377" />
 
 </details>
 
