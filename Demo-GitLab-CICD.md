@@ -115,7 +115,7 @@ Ansible이 GitLab Runner 등록 시 태그 전략을 자동으로 설정한다.
 - `Online` 상태 확인 → Runner 정상 동작 중
 - `Runs untagged jobs` → 태그 미지정 Job도 실행 가능
 
-<img width="700" alt="Runner 태그 전략 확인" src="https://github.com/user-attachments/assets/여기에이미지src" />
+<img width="1155" height="415" alt="image" src="https://github.com/user-attachments/assets/6ae87749-fc67-4387-906a-ccd7dd55136d" />
 
 </details>
 
