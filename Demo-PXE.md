@@ -24,3 +24,11 @@ VM Boot
 [test02 - VMware Workstation 2026-03-06 10-41-11.zip](https://github.com/user-attachments/files/25784098/test02.-.VMware.Workstation.2026-03-06.10-41-11.zip)
 
 </details>
+
+<details> <summary>📡 DHCP / TFTP 서비스 동작 확인</summary> </details> 
+
+<details> 
+
+<summary>📄 Kickstart 자동 설치 스크립트 확인</summary> 
+
+</details>
