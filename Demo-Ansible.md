@@ -144,11 +144,42 @@ Kubernetes 구동에 필요한 공통 시스템 설정을 Ansible이 전체 노�
 <img width="734" alt="sysctl 설정 확인" src="https://github.com/user-attachments/assets/2c355f6e-193e-4b1e-8a5d-471656e64b82" />
 
 </details>
+
 <details>
 <summary>🐳 CRI-O 컨테이너 런타임 자동 설치</summary>
-<img width="733" height="213" alt="image" src="https://github.com/user-attachments/assets/b78c06ef-ab1b-405f-8289-891ee4de6eaa" />
-<img width="701" height="666" alt="image" src="https://github.com/user-attachments/assets/69c5730b-e6cd-4f18-82f3-8c7091c74a17" />
-<img width="734" height="99" alt="image" src="https://github.com/user-attachments/assets/787f8ad2-84c1-4fee-a1ef-68562964c321" />
+<br>
+
+Kubernetes Pod 실행에 필요한 CRI-O 컨테이너 런타임이 Ansible에 의해 전체 노드에 자동으로 설치 및 구성된다.
+
+<br><br>
+
+<b>CRI-O 서비스 상태 확인</b>
+<br>
+
+- `systemctl status crio` → `active (running)` 확인
+  > CRI-O 정상 기동 → Kubernetes kubelet과 컨테이너 런타임 인터페이스 연동 가능
+
+<img width="700" alt="CRI-O 서비스 상태 확인" src="https://github.com/user-attachments/assets/b78c06ef-ab1b-405f-8289-891ee4de6eaa" />
+
+<br><br>
+
+<b>CRI-O 버전 확인</b>
+<br>
+
+- `crio --version` → `crio version 1.30.10` 확인
+  > Kubernetes v1.30 호환 버전 자동 설치
+
+<img width="700" alt="CRI-O 버전 확인" src="https://github.com/user-attachments/assets/69c5730b-e6cd-4f18-82f3-8c7091c74a17" />
+
+<br><br>
+
+<b>컨테이너 런타임 인터페이스 확인</b>
+<br>
+
+- `crictl info | grep -i runtime` → `RuntimeReady` 확인
+  > CRI-O 런타임 정상 동작 → Pod 생성 및 컨테이너 실행 가능 상태
+
+<img width="700" alt="컨테이너 런타임 인터페이스 확인" src="https://github.com/user-attachments/assets/787f8ad2-84c1-4fee-a1ef-68562964c321" />
 
 </details>
 
