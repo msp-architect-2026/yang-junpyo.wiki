@@ -301,6 +301,31 @@ Ansible이 `kubeadm init` 명령어를 자동으로 실행하여 Control Plane�
 
 <details>
 <summary>🔗 Worker 노드 자동 Join</summary>
+<br>
+
+Ansible이 Control Plane에서 동적으로 Join 토큰을 발급하고 Worker 노드에 자동으로 전달하여
+수동 개입 없이 전체 Worker 노드가 클러스터에 자동으로 Join된다.
+
+<br><br>
+
+<b>전체 노드 Join 상태 확인</b>
+<br>
+
+- `kubectl get nodes` → 전체 노드 `Ready` 확인
+  > Control Plane 1대 + Worker 4대 클러스터 구성 완료
+
+<img width="700" alt="전체 노드 Join 상태 확인" src="https://github.com/user-attachments/assets/4282c998-9abb-41f9-b568-a4631136fca2" />
+
+<br><br>
+
+<b>Worker 노드 상세 정보 확인</b>
+<br>
+
+- `kubectl get nodes -o wide` → 전체 노드 INTERNAL-IP / OS / 컨테이너 런타임 확인
+  > 전체 노드 `Rocky Linux 9.3` / `cri-o://1.30.10` 자동 구성 확인
+
+<img width="700" alt="Worker 노드 상세 정보 확인" src="https://github.com/user-attachments/assets/da43d275-7ba3-4c06-9b9b-538ba0a6551c" />
+
 </details>
 
 <details>
