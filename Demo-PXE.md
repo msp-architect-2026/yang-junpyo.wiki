@@ -28,21 +28,34 @@ VM 전원 인가 후 PXE 부팅이 시작되며, 설치 과정이 자동으로 �
 <details>
 <summary>📡 DHCP / TFTP 서비스 동작 확인</summary>
 
-<br>
+PXE Network Boot 환경에서 DHCP 서버와 TFTP 서버는 다음 기능을 수행한다.
 
-PXE 부팅을 위해 사용되는 DHCP 및 TFTP 서비스의 동작 상태를 확인한다.
-
-<b>DHCP 서버 역할</b>
+<b>DHCP 서버 기능</b>
 
 • PXE Client에 IP 주소 자동 할당  
-• PXE Boot Server 정보 전달  
+• PXE Boot Server 주소 전달  
+• PXE Boot 파일(pxlinux.0) 위치 전달  
+• PXE Client 네트워크 부팅 초기 단계 처리  
 
-<b>TFTP 서버 역할</b>
+<img width="1060" height="425" alt="스크린샷 2026-03-06 114537" src="https://github.com/user-attachments/assets/4a2d8bdc-39a8-42cc-bdbd-e686d894d095" />
 
-• PXE Boot Loader 전달  
-• Kernel 및 initrd 파일 전달  
 
-해당 서비스가 정상 동작할 경우 PXE Client는 네트워크를 통해 OS 설치 과정을 시작할 수 있다.
+<br>
+
+<b>TFTP 서버 기능</b>
+
+• PXE Boot Loader(pxelinux.0) 전달  
+• PXE Boot 모듈(ldlinux.c32) 전달  
+• Linux Kernel(vmlinuz) 전달  
+• Initial RAM Disk(initrd.img) 전달  
+• PXE Boot 설정 파일(pxelinux.cfg) 제공  
+
+<img width="1033" height="318" alt="image" src="https://github.com/user-attachments/assets/11a63520-200b-4346-99e5-d648c1215201" />
+
+
+<br>
+
+DHCP와 TFTP 서비스는 PXE 부팅 과정에서 네트워크 기반 OS 설치를 위한 초기 부팅 환경을 제공한다.
 
 </details>
 
