@@ -261,6 +261,42 @@ Kubernetes 클러스터 구성에 필요한 kubelet / kubeadm / kubectl 패키�
 
 <details>
 <summary>🎛️ Control Plane 자동 초기화 (kubeadm init)</summary>
+<br>
+
+Ansible이 `kubeadm init` 명령어를 자동으로 실행하여 Control Plane을 초기화하고
+클러스터 API 서버 / etcd / 스케줄러 / 컨트롤러 매니저를 자동으로 구동한다.
+
+<br><br>
+
+<b>Control Plane 컴포넌트 상태 확인</b>
+<br>
+
+- `kubectl get pods -n kube-system` → 전체 컴포넌트 `Running` 확인
+  > etcd / kube-apiserver / kube-controller-manager / kube-scheduler 자동 구동
+
+<img width="700" alt="Control Plane 컴포넌트 상태 확인" src="https://github.com/user-attachments/assets/69d188b4-2b85-445d-90d8-4f0c3a0daac0" />
+
+<br><br>
+
+<b>클러스터 API 서버 동작 확인</b>
+<br>
+
+- `kubectl cluster-info` → `https://192.168.0.120:6443` 정상 응답 확인
+  > Control Plane API 서버 정상 기동 → kubectl 명령어 및 노드 통신 가능
+
+<img width="700" alt="클러스터 API 서버 동작 확인" src="https://github.com/user-attachments/assets/291f2ea2-8371-4495-a94e-3f36b369369d" />
+
+<br><br>
+
+<b>kubeadm 초기화 설정 확인</b>
+<br>
+
+- `kubectl -n kube-system get configmap kubeadm-config` → 초기화 설정 확인
+  > `podSubnet: 10.244.0.0/16` / `serviceSubnet: 10.96.0.0/12` 자동 설정
+  > `kubernetesVersion: v1.30.14` 자동 적용
+
+<img width="700" alt="kubeadm 초기화 설정 확인" src="https://github.com/user-attachments/assets/51d2fd68-d6e0-4ee2-ba32-c031f5ea823e" />
+
 </details>
 
 <details>
