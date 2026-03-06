@@ -29,27 +29,28 @@ VM 전원 인가 후 PXE Network Boot가 시작되며, Kickstart 스크립트에
 <summary>📡 DHCP / TFTP 서비스 동작 확인</summary>
 <br>
 
-PXE Network Boot 환경에서 DHCP 서버와 TFTP 서버는 클라이언트의 초기 부팅 요청을 처리하며, OS 설치를 위한 네트워크 부팅 환경을 제공한다.
+PXE 부팅 환경 구성에 필요한 DHCP 서버와 TFTP 서버의 정상 동작 여부를 `systemctl status` 명령어로 확인하였다.
 
 <br><br>
 
-<b>DHCP 서버 역할</b>
+<b>DHCP 서버 (dhcpd) 상태 확인</b>
 <br>
 
-- PXE Client에 IP 주소 자동 할당
-- PXE Boot Server 주소 및 Boot 파일(`pxelinux.0`) 경로 전달
+- `systemctl status dhcpd` → `active (running)` 확인
+- 2026-03-04 05:58:10 기준 정상 기동 중
+- Status: `"Dispatching packets..."` — PXE Client 요청 처리 중
 
-<img width="1060" alt="DHCP 서비스 동작 확인" src="https://github.com/user-attachments/assets/4a2d8bdc-39a8-42cc-bdbd-e686d894d095" />
+<img width="1060" alt="DHCP 서비스 상태 확인" src="https://github.com/user-attachments/assets/4a2d8bdc-39a8-42cc-bdbd-e686d894d095" />
 
 <br><br>
 
-<b>TFTP 서버 역할</b>
+<b>TFTP 서버 (tftp.socket) 상태 확인</b>
 <br>
 
-- PXE Boot Loader(`pxelinux.0`), 모듈(`ldlinux.c32`) 전달
-- Linux Kernel(`vmlinuz`) 및 Initial RAM Disk(`initrd.img`) 전달
-- PXE Boot 설정 파일(`pxelinux.cfg`) 제공
+- `systemctl status tftp.socket` → `active (listening)` 확인
+- 2026-03-04 05:58:09 기준 정상 기동 중
+- UDP 69번 포트 수신 대기 중 (`[::]:69 Datagram`)
 
-<img width="1033" alt="TFTP 서비스 동작 확인" src="https://github.com/user-attachments/assets/11a63520-200b-4346-99e5-d648c1215201" />
+<img width="1033" alt="TFTP 서비스 상태 확인" src="https://github.com/user-attachments/assets/11a63520-200b-4346-99e5-d648c1215201" />
 
 </details>
