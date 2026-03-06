@@ -27,13 +27,9 @@
 </details>
 
 <details>
-<summary>💬 Alertmanager Slack 알림 연동 확인</summary>
+<summary>💬 Alertmanager Slack 연동 확인</summary>
 </details>
 
 <details>
-<summary>🔴 장애 시뮬레이션 및 Slack 알림 수신 확인</summary>
-</details>
-
-<details>
-<summary>✅ 장애 해소 후 Slack 정상화 알림 확인</summary>
+<summary>🔴 장애 시뮬레이션 및 Slack 알림 발생/해소 확인</summary>
 </details>
