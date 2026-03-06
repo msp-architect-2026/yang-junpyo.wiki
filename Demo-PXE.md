@@ -37,6 +37,7 @@ PXE 부팅 환경 구성에 필요한 DHCP 서버와 TFTP 서버의 정상 동�
 <br>
 
 - `systemctl status dhcpd` → `active (running)` 확인
+  > PXE Client에 IP 주소 및 Boot 파일 경로 전달 → 클라이언트가 네트워크 부팅 시작 가능
 - 2026-03-04 05:58:10 기준 정상 기동 중
 - Status: `"Dispatching packets..."` — PXE Client 요청 처리 중
 
@@ -48,6 +49,7 @@ PXE 부팅 환경 구성에 필요한 DHCP 서버와 TFTP 서버의 정상 동�
 <br>
 
 - `systemctl status tftp.socket` → `active (listening)` 확인
+  > Boot Loader / Kernel / initrd 파일 전달 → 클라이언트가 OS 설치 진행 가능
 - 2026-03-04 05:58:09 기준 정상 기동 중
 - UDP 69번 포트 수신 대기 중 (`[::]:69 Datagram`)
 
