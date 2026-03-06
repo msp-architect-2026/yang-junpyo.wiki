@@ -95,15 +95,55 @@ ansible-playbook -i ~/ansible-k8s/inventory/inventory.ini ~/ansible-k8s/install-
 
 <details>
 <summary>⚙️ 공통 시스템 설정 자동화 (SELinux / Swap / 커널 모듈 / sysctl)</summary>
-<img width="216" height="30" alt="image" src="https://github.com/user-attachments/assets/b9ded9ad-f7f7-48e7-abcf-058a264388c9" />
-<img width="270" height="42" alt="image" src="https://github.com/user-attachments/assets/c6df8905-8e5d-46f8-8023-98dd321b0926" />
-<img width="756" height="122" alt="image" src="https://github.com/user-attachments/assets/7de04b87-bc2c-446d-b76e-19159e185bb8" />
-<img width="734" height="58" alt="image" src="https://github.com/user-attachments/assets/2c355f6e-193e-4b1e-8a5d-471656e64b82" />
+<br>
 
+Kubernetes 구동에 필요한 공통 시스템 설정을 Ansible이 전체 노드에 자동으로 적용한다.
 
+<br><br>
+
+<b>SELinux Permissive 설정 확인</b>
+<br>
+
+- `getenforce` → `Permissive` 확인
+  > SELinux 완화 모드 적용 → Kubernetes 구성 시 정책 충돌 방지
+
+<img width="216" alt="SELinux 상태 확인" src="https://github.com/user-attachments/assets/b9ded9ad-f7f7-48e7-abcf-058a264388c9" />
+
+<br><br>
+
+<b>Swap 비활성화 확인</b>
+<br>
+
+- `free -h` → `Swap: 0B 0B 0B` 확인
+  > Swap 완전 비활성화 → Kubernetes 메모리 관리 정책 충돌 방지
+
+<img width="270" alt="Swap 비활성화 확인" src="https://github.com/user-attachments/assets/c6df8905-8e5d-46f8-8023-98dd321b0926" />
+
+<br><br>
+
+<b>커널 모듈 로드 확인</b>
+<br>
+
+- `lsmod | grep -E 'overlay|br_netfilter'` → `overlay` / `br_netfilter` 로드 확인
+  > 컨테이너 파일시스템(`overlay`) 및 네트워크 브리지(`br_netfilter`) 모듈 활성화 → Pod 네트워크 통신 가능
+
+<img width="756" alt="커널 모듈 로드 확인" src="https://github.com/user-attachments/assets/7de04b87-bc2c-446d-b76e-19159e185bb8" />
+
+<br><br>
+
+<b>sysctl 네트워크 설정 확인</b>
+<br>
+
+- `net.bridge.bridge-nf-call-iptables = 1`
+  > 브리지 네트워크 트래픽 iptables 처리 활성화 → Pod 간 네트워크 정책 적용 가능
+- `net.bridge.bridge-nf-call-ip6tables = 1`
+  > IPv6 브리지 트래픽 처리 활성화
+- `net.ipv4.ip_forward = 1`
+  > IP 포워딩 활성화 → 노드 간 패킷 라우팅 가능
+
+<img width="734" alt="sysctl 설정 확인" src="https://github.com/user-attachments/assets/2c355f6e-193e-4b1e-8a5d-471656e64b82" />
 
 </details>
-
 <details>
 <summary>🐳 CRI-O 컨테이너 런타임 자동 설치</summary>
 </details>
