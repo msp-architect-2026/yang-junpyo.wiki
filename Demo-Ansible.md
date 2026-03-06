@@ -1,5 +1,94 @@
 <details>
 <summary>🚀 원클릭 전체 플랫폼 자동화 실행</summary>
+<br>
+
+단일 명령어 실행으로 Kubernetes 클러스터 구축부터 NFS 스토리지, GitLab CI/CD, 모니터링, ArgoCD, Ingress까지
+전체 플랫폼이 자동으로 구성된다.
+
+<br><br>
+
+<b>실행 명령어</b>
+<br>
+```bash
+ansible-playbook -i ~/ansible-k8s/inventory/inventory.ini ~/ansible-k8s/install-platform.yml
+```
+
+<br>
+
+<b>플레이북 자동화 흐름</b>
+<br>
+
+**🖥️ 클러스터 구성** — `01_prepare.yml` → `04_worker_join.yml`
+
+- SELinux 비활성화 / Swap 해제 / 커널 모듈 / sysctl 설정
+  > 전체 노드 Kubernetes 구동 환경 준비
+- CRI-O 컨테이너 런타임 / kubelet / kubeadm / kubectl 자동 설치
+  > Worker 노드 Kubernetes 실행 환경 구성
+- kubeadm init Control Plane 자동 초기화
+  > 클러스터 API 서버 / etcd / 스케줄러 구동
+- 동적 토큰 발급 및 Worker 노드 자동 Join
+  > 멀티 노드 클러스터 구성 완료
+
+<br>
+
+**💾 스토리지 구성** — `05_storage_server.yml` → `07_storage_dynamic.yml`
+
+- NFS 서버 설치 및 `/nfs` 공유 디렉토리 구성
+  > 클러스터 공유 스토리지 환경 준비
+- 전체 노드 NFS Client 자동 설치
+  > NFS 마운트 가능 상태로 구성
+- NFS Subdir External Provisioner 설치 / StorageClass 자동 생성
+  > PVC 요청 시 PV 동적 프로비저닝 가능
+
+<br>
+
+**🦊 GitLab CI/CD 구성** — `08_gitlab_server.yml` → `16_gitlab_runner_config.yml`
+
+- GitLab 서버 Docker 컨테이너 자동 설치
+  > CI/CD 파이프라인 환경 구성
+- GitLab HTTPS 전환 및 자체 서명 SSL 인증서 자동 적용
+  > 보안 통신 환경 구성
+- GitLab SSL 인증서 Worker 노드 자동 배포
+  > HTTPS 기반 Registry 연동 가능
+- GitLab Runner Kubernetes Executor 자동 설치 및 태그 설정
+  > CI/CD 파이프라인 실행 환경 완성
+
+<br>
+
+**📊 모니터링 구성** — `11_monitoring.yml` → `11-1_monitoring-alerts.yml`
+
+- Prometheus / Grafana / Node Exporter Helm 자동 설치
+  > 전체 노드 메트릭 수집 및 대시보드 구성
+- Alertmanager Slack 연동 및 Alert 정책 자동 설정
+  > 장애 발생 / 해소 시 Slack 자동 알림
+
+<br>
+
+**🔁 GitOps / Ingress 구성** — `12_argocd.yml` → `13_ingress_nginx.yml`
+
+- ArgoCD 자동 설치 및 GitOps 환경 구성
+  > GitLab Repository 연동 및 자동 배포 준비
+- Nginx Ingress Controller 자동 설치
+  > 도메인 기반 서비스 외부 노출 구성
+
+<br>
+
+**🩺 안정성 검증** — `09_healthcheck.yml` → `10_etcd_backup.yml`
+
+- CNI CrashLoop 자동 감지 및 복구 / Service CIDR 네트워크 헬스체크
+  > 클러스터 네트워크 안정성 검증
+- etcd 스냅샷 자동 백업
+  > 클러스터 데이터 보호
+
+<br>
+
+<b>실행 결과 (PLAY RECAP)</b>
+<br>
+
+> 전체 노드 `failed=0` 확인 → 플랫폼 자동화 구성 완료
+
+<img width="571" height="182" alt="image" src="https://github.com/user-attachments/assets/aabf7b42-9adb-4891-96a8-c27b4ee2eba6" />
+
 </details>
 
 <details>
