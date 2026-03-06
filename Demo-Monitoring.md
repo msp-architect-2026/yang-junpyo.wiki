@@ -165,10 +165,59 @@ Ansible이 Helm을 통해 Grafana를 자동으로 설치하고 NodePort `30300`�
 
 <details>
 <summary>📈 Node Exporter Full 대시보드 시각화 확인</summary>
+<br>
+
+Grafana에서 Node Exporter Full 대시보드를 통해 전체 노드의 시스템 메트릭을 시각화한다.
+CPU / 메모리 / 디스크 / 네트워크 메트릭이 실시간으로 수집되어 대시보드에 표시된다.
+
+<br><br>
+
+<b>Node Exporter Full 대시보드 확인</b>
+<br>
+
+- `CPU Usage` — 노드 CPU 사용률 실시간 시각화
+- `Load Average` — 1m / 5m / 15m 부하 평균 모니터링
+- `Memory Usage` — 메모리 사용률 `60.9%` 실시간 시각화
+- `Disk I/O` — 디스크 읽기/쓰기 속도 모니터링
+- `Disk Space Usage` — 디스크 사용량 및 여유 공간 확인
+- `Network` — 네트워크 수신/송신 트래픽 실시간 모니터링
+  > Prometheus 데이터 소스 기반 전체 노드 메트릭 시각화 완료
+
+<img width="700" alt="Node Exporter Full 대시보드 시각화 확인" src="https://github.com/user-attachments/assets/89e7e619-5671-40e5-a9be-183a9c2eb12d" />
+
 </details>
 
 <details>
 <summary>🔔 Alert 정책 확인 (CPU / Memory / CrashLoop / NodeNotReady)</summary>
+<br>
+
+Ansible이 Prometheus Alert 정책을 자동으로 구성한다.
+CPU / Memory / CrashLoop / NodeNotReady 장애 상황 발생 시 Alertmanager를 통해 자동으로 알림이 발송된다.
+
+<br><br>
+
+<b>커스텀 Alert 정책 확인</b>
+<br>
+
+- `NodeHighCPUUsage` — CPU 사용률 `80%` 초과 2분 지속 시 `warning` 알림
+  > `(100 - avg(rate(node_cpu_seconds_total{mode="idle"}[2m])) * 100) > 80`
+- `NodeHighMemoryUsage` — 메모리 사용률 `85%` 초과 2분 지속 시 `warning` 알림
+  > `(1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 85`
+- `PodCrashLooping` — Pod 재시작 횟수 임계값 초과 5분 지속 시 `critical` 알림
+  > `rate(kube_pod_container_status_restarts_total[5m]) * 300 > 1`
+
+<img width="700" alt="커스텀 Alert 정책 확인" src="https://github.com/user-attachments/assets/2ab94f74-a685-4121-b9e5-c6389c66800b" />
+
+<br><br>
+
+<b>NodeNotReady Alert 정책 확인</b>
+<br>
+
+- `KubeNodeNotReady` — 노드 `15분` 이상 NotReady 상태 지속 시 알림
+  > Prometheus Operator 기본 내장 Alert 정책 자동 적용
+
+<img width="700" alt="NodeNotReady Alert 정책 확인" src="https://github.com/user-attachments/assets/c252bd91-32a0-482c-b1b3-489fec8ad50a" />
+
 </details>
 
 <details>
