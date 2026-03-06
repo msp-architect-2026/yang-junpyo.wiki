@@ -109,31 +109,35 @@ Rocky Linux 9.3 설치부터 초기 운영 환경 구성까지 수동 입력 없
 
 - **디스크 파티셔닝 자동 적용 확인** (`lsblk`)
   > `autopart` 설정에 의해 디스크가 자동 파티셔닝되어 적용된 결과 확인
-<img width="1108" height="332" alt="스크린샷 2026-03-06 120150" src="https://github.com/user-attachments/assets/30be3c00-e34f-4188-a673-e22d927d9b1d" />
+
+<img width="700" alt="디스크 파티셔닝 확인" src="https://github.com/user-attachments/assets/30be3c00-e34f-4188-a673-e22d927d9b1d" />
 
 <br>
 
 - **운영 계정 및 wheel 그룹 자동 생성 확인** (`id yangpyo`)
   > `yangpyo` 계정이 생성되고 `wheel` 그룹에 자동 등록된 결과 확인
-<img width="267" height="24" alt="image" src="https://github.com/user-attachments/assets/c5de4b19-fcdf-4935-9557-eb2268ee9535" />
 
+<img width="600" alt="계정 생성 확인" src="https://github.com/user-attachments/assets/c5de4b19-fcdf-4935-9557-eb2268ee9535" />
 
 <br>
 
 - **SELinux Permissive 자동 설정 확인** (`cat /etc/selinux/config`)
   > `SELINUX=permissive` 로 자동 설정된 결과 확인
-<img width="355" height="67" alt="image" src="https://github.com/user-attachments/assets/618c34ea-81a5-428e-a94b-c2f429844d90" />
+
+<img width="600" alt="SELinux 설정 확인" src="https://github.com/user-attachments/assets/618c34ea-81a5-428e-a94b-c2f429844d90" />
 
 <br>
 
 - **SSH 공개키 자동 등록 확인** (`cat /home/yangpyo/.ssh/authorized_keys`)
   > `pxe-ansible` 서버의 ED25519 공개키가 자동 주입된 결과 확인
-<img width="331" height="117" alt="image" src="https://github.com/user-attachments/assets/08ddf806-b6ff-4848-8c73-63e944471785" />
+
+<img width="600" alt="SSH 공개키 확인" src="https://github.com/user-attachments/assets/08ddf806-b6ff-4848-8c73-63e944471785" />
 
 <br>
 
 - **방화벽 비활성화 확인** (`systemctl status firewalld`)
   > `firewalld` 가 비활성화된 결과 확인
-<img width="362" height="52" alt="image" src="https://github.com/user-attachments/assets/d2405c23-e36f-4cbf-9a70-14c030314cc6" />
+
+<img width="600" alt="방화벽 비활성화 확인" src="https://github.com/user-attachments/assets/d2405c23-e36f-4cbf-9a70-14c030314cc6" />
 
 </details>
