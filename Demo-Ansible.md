@@ -95,6 +95,13 @@ ansible-playbook -i ~/ansible-k8s/inventory/inventory.ini ~/ansible-k8s/install-
 
 <details>
 <summary>⚙️ 공통 시스템 설정 자동화 (SELinux / Swap / 커널 모듈 / sysctl)</summary>
+<img width="216" height="30" alt="image" src="https://github.com/user-attachments/assets/b9ded9ad-f7f7-48e7-abcf-058a264388c9" />
+<img width="270" height="42" alt="image" src="https://github.com/user-attachments/assets/c6df8905-8e5d-46f8-8023-98dd321b0926" />
+<img width="756" height="122" alt="image" src="https://github.com/user-attachments/assets/7de04b87-bc2c-446d-b76e-19159e185bb8" />
+<img width="734" height="58" alt="image" src="https://github.com/user-attachments/assets/2c355f6e-193e-4b1e-8a5d-471656e64b82" />
+
+
+
 </details>
 
 <details>
