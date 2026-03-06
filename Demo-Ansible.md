@@ -399,6 +399,31 @@ Calico CNI Pod 강제 삭제 시 ReplicaSet이 자동으로 감지하여 Pod를 
 
 <details>
 <summary>🩺 Service CIDR 네트워크 헬스체크 자동 실행</summary>
+<br>
+
+Worker 노드 Join 완료 후 Ansible이 자동으로 Service CIDR 네트워크 헬스체크를 실행하여
+클러스터 내부 서비스 통신 및 DNS 동작 여부를 검증한다.
+
+<br><br>
+
+<b>Service CIDR 내 ClusterIP 할당 확인</b>
+<br>
+
+- `kubectl get svc -A` → 전체 서비스 `10.96.x.x` / `10.97.x.x` 대역 ClusterIP 할당 확인
+  > Service CIDR(`10.96.0.0/12`) 범위 내 ClusterIP 정상 할당 → 서비스 내부 통신 가능
+
+<img width="700" alt="Service CIDR ClusterIP 할당 확인" src="https://github.com/user-attachments/assets/3e34f509-3cd8-4800-9b2f-0d069ed58666" />
+
+<br><br>
+
+<b>CoreDNS 동작 확인</b>
+<br>
+
+- `kubectl get pods -n kube-system | grep coredns` → CoreDNS Pod `Running` 확인
+  > 클러스터 내부 DNS 정상 동작 → Pod 간 서비스 이름 기반 통신 가능
+
+<img width="700" alt="CoreDNS 동작 확인" src="https://github.com/user-attachments/assets/b7ad20e8-616f-46b8-bcb2-ee32b7a203f9" />
+
 </details>
 
 <details>
