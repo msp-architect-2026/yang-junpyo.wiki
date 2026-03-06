@@ -37,3 +37,11 @@
 <details>
 <summary>✅ 파이프라인 전체 흐름 실행 결과 확인</summary>
 </details>
+
+<details>
+<summary>📁 [설계] 인프라 전용 Repository 구조 확인</summary>
+</details>
+
+<details>
+<summary>🌿 [설계] 브랜치 전략 및 커밋 정책 확인</summary>
+</details>
