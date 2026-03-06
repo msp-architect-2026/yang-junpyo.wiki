@@ -432,4 +432,28 @@ Worker 노드 Join 완료 후 Ansible이 자동으로 Service CIDR 네트워크 
 
 <details>
 <summary>✅ 전체 노드 클러스터 상태 확인</summary>
+<br>
+
+전체 플랫폼 자동화 구성 완료 후 클러스터 전체 노드 및 Pod 상태를 최종 확인한다.
+
+<br><br>
+
+<b>전체 노드 상태 확인</b>
+<br>
+
+- `kubectl get nodes` → 전체 노드 `Ready` 확인
+  > Control Plane 1대 + Worker 4대 모든 노드 정상 동작 중
+
+<img width="700" alt="전체 노드 상태 확인" src="https://github.com/user-attachments/assets/a4407f1c-34fb-4a15-ad16-62ffd98eb89c" />
+
+<br><br>
+
+<b>전체 Pod 상태 확인</b>
+<br>
+
+- `kubectl get pods -A` → 전체 네임스페이스 Pod `Running` 확인
+  > argocd / monitoring / ingress-nginx / gitlab-runner 전체 스택 정상 동작 중
+
+<img width="700" alt="전체 Pod 상태 확인" src="https://github.com/user-attachments/assets/2325e11b-711d-42f2-b14b-f3003d38d946" />
+
 </details>
