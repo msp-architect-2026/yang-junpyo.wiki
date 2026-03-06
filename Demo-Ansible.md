@@ -330,6 +330,32 @@ Ansible이 Control Plane에서 동적으로 Join 토큰을 발급하고 Worker �
 
 <details>
 <summary>🦅 Calico CNI 자동 배포 및 통신 검증</summary>
+<br>
+
+Ansible이 Calico CNI를 자동으로 배포하여 Pod 간 네트워크 통신 환경을 구성한다.
+전체 노드에 `calico-node` Pod가 배포되어 Pod 네트워크가 정상적으로 동작하는지 확인한다.
+
+<br><br>
+
+<b>Calico Pod 상태 확인</b>
+<br>
+
+- `kubectl get pods -n kube-system | grep calico` → 전체 노드 `Running` 확인
+  > calico-node 전체 노드 배포 완료 → Pod 간 네트워크 통신 가능
+
+<img width="700" alt="Calico Pod 상태 확인" src="https://github.com/user-attachments/assets/5a8a768c-38b2-4116-b1f6-1bab1bc76445" />
+
+<br><br>
+
+<b>Pod 네트워크 통신 검증</b>
+<br>
+
+- `kubectl get pods -o wide -A` → 전체 네임스페이스 Pod IP 할당 및 `Running` 확인
+  > Calico CNI를 통해 각 Pod에 `10.244.x.x` 대역 IP 자동 할당
+  > 전체 노드에 걸쳐 Pod 정상 배포 → 클러스터 네트워크 통신 검증 완료
+
+<img width="700" alt="Pod 네트워크 통신 검증" src="https://github.com/user-attachments/assets/dc7653f7-e2e1-4fd6-865e-29f1238d1e55" />
+
 </details>
 
 <details>
