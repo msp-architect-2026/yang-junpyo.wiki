@@ -360,6 +360,41 @@ Ansible이 Calico CNI를 자동으로 배포하여 Pod 간 네트워크 통신 �
 
 <details>
 <summary>🔄 CNI CrashLoop 자동 감지 및 복구</summary>
+<br>
+
+Calico CNI Pod 강제 삭제 시 ReplicaSet이 자동으로 감지하여 Pod를 재생성한다.
+장애 상황에서도 클러스터 네트워크가 자동으로 복구되는 흐름을 확인한다.
+
+<br><br>
+
+<b>① 삭제 전 — 정상 Running 상태 확인</b>
+<br>
+
+- 전체 calico-node Pod `Running` 상태 확인
+  > 클러스터 네트워크 정상 동작 중
+
+<img width="700" alt="CNI 정상 상태 확인" src="https://github.com/user-attachments/assets/4d26ee46-8cad-4956-8a45-72de64e2be36" />
+
+<br><br>
+
+<b>② 강제 삭제 후 — 자동 재생성 감지</b>
+<br>
+
+- `kubectl delete pod -n kube-system -l k8s-app=calico-node` 실행
+  > Pod 삭제 즉시 Kubernetes가 자동 감지 → 새 Pod 재생성 시작
+
+<img width="700" alt="CNI Pod 강제 삭제" src="https://github.com/user-attachments/assets/79b49ac9-16c7-435b-ab39-cfc690af7ad9" />
+
+<br><br>
+
+<b>③ 복구 완료 — Running 상태 복원 확인</b>
+<br>
+
+- 전체 calico-node Pod 다시 `Running` 상태 확인
+  > 수동 개입 없이 자동 복구 완료 → 클러스터 네트워크 정상 복원
+
+<img width="700" alt="CNI 자동 복구 완료" src="https://github.com/user-attachments/assets/6cc7f857-9832-4876-9bc8-40979343674a" />
+
 </details>
 
 <details>
