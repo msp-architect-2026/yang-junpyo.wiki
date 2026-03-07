@@ -30,90 +30,79 @@ Ansible이 ArgoCD를 Kubernetes 클러스터에 자동으로 설치하고 구성
 <summary>🔗 GitLab Repository 연동 확인</summary>
 <br>
 
-ArgoCD가 GitLab Repository와 정상적으로 연동되는지 확인한다.  
-Repository 연결 시 Personal Access Token을 사용하여 인증하며,
-Self-Signed TLS 환경을 고려하여 Skip server verification 옵션을 적용하였다.
+Ansible이 ArgoCD CLI를 자동 설치하고 GitLab Repository를 자동으로 등록한다.
+자체 서명 인증서(HTTPS) 환경에서도 insecure-skip-server-verification 옵션으로 자동 연동된다.
 
 <br><br>
 
-<b>GitLab Repository 연결 상태 확인</b>
+<b>GitLab Repository Connection Successful 확인</b>
 <br>
 
-- `infra-test.git` Repository 정상 등록
-- `Connection Status : Successful` — ArgoCD에서 Git Repository 접근 가능 상태
+- `https://192.168.0.112/root/infra-test.git` — GitLab Repository 자동 등록
+  > `--insecure-skip-server-verification` — 자체 서명 인증서 환경 자동 처리
+  > `Connection Status: Successful` — ArgoCD Repository 연결 정상 확인
 
-<img width="700" alt="GitLab Repository 연결 확인" src="https://github.com/user-attachments/assets/714d6e4b-3313-4369-87a6-db49e89ba0fc" />
+<img width="700" alt="GitLab Repository Successful 확인" src="https://github.com/user-attachments/assets/714d6e4b-3313-4369-87a6-db49e89ba0fc" />
 
 </details>
 
 <details>
 <summary>📋 Application 생성 및 설정 확인</summary>
+<br>
 
-### 증빙 1️⃣ ArgoCD Application 생성 확인
+Ansible이 ArgoCD Application을 자동으로 생성하고 GitLab Repository와 Kubernetes 클러스터를 연결한다.
+Git Repository에 정의된 Helm Chart를 기반으로 Kubernetes 리소스가 자동 배포된다.
 
-ArgoCD 대시보드에서 Git Repository 기반의 Application을 생성하였다.  
-Application 생성 시 Git Repository와 Kubernetes 클러스터를 연결하기 위해 다음과 같은 설정을 적용하였다.
+<br><br>
 
-- **Repository** : `https://192.168.0.112/root/infra-test.git`
-- **Target Revision** : `main`
-- **Path** : `app/helm/sample-app`
-- **Cluster** : `in-cluster`
-- **Namespace** : `sample-app`
+<b>ArgoCD Application 생성 확인</b>
+<br>
 
-이를 통해 Git Repository에 정의된 Helm Chart를 기반으로 Kubernetes 리소스를 자동으로 배포하도록 구성하였다.
+- Repository: `https://192.168.0.112/root/infra-test.git` / Target Revision: `main`
+  > Path: `app/helm/sample-app` — Helm Chart 경로 자동 설정
+  > Cluster: `in-cluster` / Namespace: `sample-app` — 배포 대상 자동 구성
 
-<img width="750" alt="ArgoCD Application 생성 확인" src="https://github.com/user-attachments/assets/5e74da0f-c4d3-420f-9e0a-a1242df32c4b" />
+<img width="700" alt="ArgoCD Application 생성 확인" src="https://github.com/user-attachments/assets/5e74da0f-c4d3-420f-9e0a-a1242df32c4b" />
 
----
+<br><br>
 
-### 증빙 2️⃣ Application 상세 및 Resource Tree 확인
+<b>Application Resource Tree 확인</b>
+<br>
 
-Application 생성 후 ArgoCD의 Application 상세 화면에서 배포 상태를 확인하였다.  
-ArgoCD는 Git Repository의 설정을 기반으로 Kubernetes 리소스를 자동으로 생성하며,  
-Resource Tree를 통해 다음과 같은 리소스 구성을 확인할 수 있다.
+- Git Repository 기반으로 Kubernetes 리소스 자동 생성
+  > `Service` / `Deployment` / `ReplicaSet` / `Pod` — 전체 리소스 자동 구성
 
-- **Service**
-- **Deployment**
-- **ReplicaSet**
-- **Pod**
-
-이를 통해 Git Repository → Kubernetes 클러스터로 이어지는 **GitOps 기반 배포 흐름**이 정상적으로 동작함을 확인하였다.
-
-<img width="750" alt="Application Resource Tree 확인" src="https://github.com/user-attachments/assets/7601b633-fbd7-4c89-815e-51cd95291546" />
+<img width="700" alt="Application Resource Tree 확인" src="https://github.com/user-attachments/assets/7601b633-fbd7-4c89-815e-51cd95291546" />
 
 </details>
 
 <details>
 <summary>🔄 Auto-Sync 및 Self-Heal 활성화 확인</summary>
+<br>
 
-### 증빙 1️⃣ Auto-Sync 및 Self-Heal 설정 확인
+Ansible이 ArgoCD Auto-Sync 정책을 자동으로 활성화한다.
+Git Repository 변경사항이 발생하면 수동 개입 없이 자동으로 Kubernetes 클러스터에 반영된다.
 
-ArgoCD Application 설정에서 **Auto-Sync 정책을 활성화**하였다.  
-이를 통해 Git Repository의 변경사항이 발생하면 **수동 개입 없이 자동으로 Kubernetes 클러스터에 반영**되도록 구성하였다.
+<br><br>
 
-또한 다음 옵션을 함께 활성화하였다.
+<b>Auto-Sync 및 Self-Heal 설정 확인</b>
+<br>
 
-- **Auto-Sync** : Git 변경 사항 자동 배포  
-- **Prune Resources** : Git에서 삭제된 리소스 자동 제거  
-- **Self-Heal** : 클러스터 리소스 변경 시 자동 복구  
+- `Auto-Sync` — Git 변경사항 자동 감지 및 배포
+  > `Prune Resources` — Git에서 삭제된 리소스 자동 제거
+  > `Self-Heal` — 클러스터 리소스 변경 시 자동 복구
 
-<img width="750" alt="Auto Sync 및 Self Heal 설정" src="https://github.com/user-attachments/assets/1067d8e3-ed4d-4663-a94f-d6834f8f08af" />
+<img width="700" alt="Auto-Sync 및 Self-Heal 설정 확인" src="https://github.com/user-attachments/assets/1067d8e3-ed4d-4663-a94f-d6834f8f08af" />
 
----
+<br><br>
 
-### 증빙 2️⃣ Auto-Sync 동작 결과 확인
+<b>Auto-Sync 동작 결과 확인</b>
+<br>
 
-Application Sync 상태 화면을 통해 **자동 Sync 정책에 의해 배포 작업이 수행된 것**을 확인하였다.
+- `Operation: Sync` / `Phase: Succeeded` — 자동 Sync 정책에 의한 배포 성공
+  > `Initiated By: automated sync policy` — 수동 개입 없이 자동 배포 완료
 
-다음 정보가 확인된다.
-
-- **Operation** : Sync  
-- **Phase** : Succeeded  
-- **Initiated By** : automated sync policy  
-
-이를 통해 Git Repository 변경 → Kubernetes 클러스터 반영까지의 **GitOps 자동 배포 흐름**이 정상적으로 동작함을 확인하였다.
-
-<img width="750" alt="Auto Sync 결과 확인" src="https://github.com/user-attachments/assets/29ceb382-04a0-4531-9234-678aa82e0650" />
+<img width="700" alt="Auto-Sync 동작 결과 확인" src="https://github.com/user-attachments/assets/29ceb382-04a0-4531-9234-678aa82e0650" />
 
 </details>
 
