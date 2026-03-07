@@ -108,6 +108,23 @@ Git Repository 변경사항이 발생하면 수동 개입 없이 자동으로 Ku
 
 <details>
 <summary>✅ [운영] Healthy / Synced 상태 확인</summary>
+<br>
+
+ArgoCD가 GitLab Repository의 최신 상태를 자동으로 감지하고
+Kubernetes 클러스터와 동기화하여 Healthy / Synced 상태를 유지한다.
+
+<br><br>
+
+<b>sample-app Healthy / Synced 상태 확인</b>
+<br>
+
+- `APP HEALTH: Healthy` — 전체 리소스 정상 동작 확인
+  > `SYNC STATUS: Synced to HEAD (55b14fb)` — GitLab 최신 커밋과 동기화 완료
+  > `Auto sync is enabled` — 자동 동기화 정책 활성화 확인
+  > `Sync OK` — Service / Deployment 전체 리소스 정상 배포 확인
+
+<img width="1137" height="561" alt="image" src="https://github.com/user-attachments/assets/d8d8e8c1-7a5c-4eb5-9641-8d4ace9e6701" />
+
 </details>
 
 <details>
