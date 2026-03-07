@@ -68,8 +68,30 @@ Pod가 강제 삭제되면 ReplicaSet Controller가 즉시 감지하여 새 Pod�
 
 <details>
 <summary>✅ 복구 후 서비스 정상 응답 확인</summary>
-<img width="416" height="109" alt="image" src="https://github.com/user-attachments/assets/05d61b92-a829-41bf-a9b7-c88334d2d97c" />
-<img width="664" height="122" alt="image" src="https://github.com/user-attachments/assets/4e5a4892-e684-4522-9ec0-bb26b935fa5c" />
+<br>
+
+Pod 강제 삭제 후 ReplicaSet이 새 Pod를 자동 재생성하고
+서비스가 중단 없이 정상 응답하는지 최종 확인한다.
+
+<br><br>
+
+<b>curl 서비스 응답 확인</b>
+<br>
+
+- `curl -H "Host: sample-app.local" http://192.168.0.120:30416` — 서비스 정상 응답 확인
+  > `MSP Infrastructure Platform CI/CD TEST` — Pod 복구 후 서비스 정상 서빙 확인
+
+<img width="700" alt="curl 서비스 응답 확인" src="https://github.com/user-attachments/assets/05d61b92-a829-41bf-a9b7-c88334d2d97c" />
+
+<br><br>
+
+<b>복구된 Pod Running 상태 확인</b>
+<br>
+
+- `sample-app-5cc7689fd4-xsstt` / `sample-app-5cc7689fd4-z646z` — 새 Pod Running 확인
+  > Pod 강제 삭제 후 ReplicaSet이 자동 재생성한 Pod가 정상 동작 중
+
+<img width="700" alt="복구된 Pod Running 상태 확인" src="https://github.com/user-attachments/assets/4e5a4892-e684-4522-9ec0-bb26b935fa5c" />
 
 </details>
 
