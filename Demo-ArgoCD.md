@@ -11,7 +11,7 @@ Ansible이 ArgoCD를 Kubernetes 클러스터에 자동으로 설치하고 구성
 <br>
 
 - `argocd-server` / `argocd-application-controller` / `argocd-repo-server` 전체 Running
-  > `argocd-server NodePort 80:30499/TCP,443:32597/TCP` — 외부 접속 자동 구성
+  > `argocd-server NodePort 80:30499/TCP, 443:32597/TCP` — 외부 접속 자동 구성
 
 <img width="700" alt="ArgoCD 전체 컴포넌트 Running 확인" src="https://github.com/user-attachments/assets/62577b83-c381-4006-9792-81c9be52f96c" />
 
@@ -31,7 +31,7 @@ Ansible이 ArgoCD를 Kubernetes 클러스터에 자동으로 설치하고 구성
 <br>
 
 Ansible이 ArgoCD CLI를 자동 설치하고 GitLab Repository를 자동으로 등록한다.
-자체 서명 인증서(HTTPS) 환경에서도 insecure-skip-server-verification 옵션으로 자동 연동된다.
+자체 서명 인증서(HTTPS) 환경에서도 `--insecure-skip-server-verification` 옵션으로 자동 연동된다.
 
 <br><br>
 
@@ -81,7 +81,7 @@ Git Repository에 정의된 Helm Chart를 기반으로 Kubernetes 리소스가 �
 <br>
 
 Ansible이 ArgoCD Auto-Sync 정책을 자동으로 활성화한다.
-Git Repository 변경사항이 발생하면 수동 개입 없이 자동으로 Kubernetes 클러스터에 반영된다.
+Git Repository 변경사항이 수동 개입 없이 Kubernetes 클러스터에 자동 반영된다.
 
 <br><br>
 
@@ -123,7 +123,7 @@ Kubernetes 클러스터와 동기화하여 Healthy / Synced 상태를 유지한�
   > `Auto sync is enabled` — 자동 동기화 정책 활성화 확인
   > `Sync OK` — Service / Deployment 전체 리소스 정상 배포 확인
 
-<img width="1137" height="561" alt="image" src="https://github.com/user-attachments/assets/d8d8e8c1-7a5c-4eb5-9641-8d4ace9e6701" />
+<img width="700" alt="sample-app Healthy Synced 상태 확인" src="https://github.com/user-attachments/assets/d8d8e8c1-7a5c-4eb5-9641-8d4ace9e6701" />
 
 </details>
 
