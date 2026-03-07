@@ -28,6 +28,22 @@ Ansible이 ArgoCD를 Kubernetes 클러스터에 자동으로 설치하고 구성
 
 <details>
 <summary>🔗 GitLab Repository 연동 확인</summary>
+<br>
+
+ArgoCD가 GitLab Repository와 정상적으로 연동되는지 확인한다.  
+Repository 연결 시 Personal Access Token을 사용하여 인증하며,
+Self-Signed TLS 환경을 고려하여 Skip server verification 옵션을 적용하였다.
+
+<br><br>
+
+<b>GitLab Repository 연결 상태 확인</b>
+<br>
+
+- `infra-test.git` Repository 정상 등록
+- `Connection Status : Successful` — ArgoCD에서 Git Repository 접근 가능 상태
+
+<img width="700" alt="GitLab Repository 연결 확인" src="https://github.com/user-attachments/assets/714d6e4b-3313-4369-87a6-db49e89ba0fc" />
+
 </details>
 
 <details>
