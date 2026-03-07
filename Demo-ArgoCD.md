@@ -129,4 +129,19 @@ Kubernetes 클러스터와 동기화하여 Healthy / Synced 상태를 유지한�
 
 <details>
 <summary>🧪 [운영] 코드 변경 후 자동 배포 반영 확인</summary>
+<br>
+
+GitLab Repository에 코드 변경이 발생하면 ArgoCD가 자동으로 감지하여
+수동 개입 없이 Kubernetes 클러스터에 자동 배포한다.
+
+<br><br>
+
+<b>values.yaml replicaCount 변경 확인</b>
+<br>
+
+- GitLab에서 `replicaCount: 1` → `replicaCount: 2` 변경 커밋
+  > ArgoCD Auto-Sync 정책에 의해 변경사항 자동 감지 및 배포 반영
+
+<img width="700" alt="values.yaml replicaCount 변경 확인" src="https://github.com/user-attachments/assets/7cbc9362-9942-4258-93ee-f26d4f859850" />
+
 </details>
