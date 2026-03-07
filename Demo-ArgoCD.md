@@ -48,6 +48,39 @@ Self-Signed TLS 환경을 고려하여 Skip server verification 옵션을 적용
 
 <details>
 <summary>📋 Application 생성 및 설정 확인</summary>
+
+### 증빙 1️⃣ ArgoCD Application 생성 확인
+
+ArgoCD 대시보드에서 Git Repository 기반의 Application을 생성하였다.  
+Application 생성 시 Git Repository와 Kubernetes 클러스터를 연결하기 위해 다음과 같은 설정을 적용하였다.
+
+- **Repository** : `https://192.168.0.112/root/infra-test.git`
+- **Target Revision** : `main`
+- **Path** : `app/helm/sample-app`
+- **Cluster** : `in-cluster`
+- **Namespace** : `sample-app`
+
+이를 통해 Git Repository에 정의된 Helm Chart를 기반으로 Kubernetes 리소스를 자동으로 배포하도록 구성하였다.
+
+<img width="1193" height="1020" alt="image" src="https://github.com/user-attachments/assets/5e74da0f-c4d3-420f-9e0a-a1242df32c4b" />
+
+---
+
+### 증빙 2️⃣ Application 상세 및 Resource Tree 확인
+
+Application 생성 후 ArgoCD의 Application 상세 화면에서 배포 상태를 확인하였다.  
+ArgoCD는 Git Repository의 설정을 기반으로 Kubernetes 리소스를 자동으로 생성하며,  
+Resource Tree를 통해 다음과 같은 리소스 구성을 확인할 수 있다.
+
+- **Service**
+- **Deployment**
+- **ReplicaSet**
+- **Pod**
+
+이를 통해 Git Repository → Kubernetes 클러스터로 이어지는 **GitOps 기반 배포 흐름**이 정상적으로 동작함을 확인하였다.
+
+<img width="1197" height="757" alt="image" src="https://github.com/user-attachments/assets/7601b633-fbd7-4c89-815e-51cd95291546" />
+
 </details>
 
 <details>
