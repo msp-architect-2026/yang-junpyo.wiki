@@ -62,7 +62,7 @@ Application 생성 시 Git Repository와 Kubernetes 클러스터를 연결하기
 
 이를 통해 Git Repository에 정의된 Helm Chart를 기반으로 Kubernetes 리소스를 자동으로 배포하도록 구성하였다.
 
-<img width="1193" height="1020" alt="image" src="https://github.com/user-attachments/assets/5e74da0f-c4d3-420f-9e0a-a1242df32c4b" />
+<img width="750" alt="ArgoCD Application 생성 확인" src="https://github.com/user-attachments/assets/5e74da0f-c4d3-420f-9e0a-a1242df32c4b" />
 
 ---
 
@@ -79,7 +79,7 @@ Resource Tree를 통해 다음과 같은 리소스 구성을 확인할 수 있�
 
 이를 통해 Git Repository → Kubernetes 클러스터로 이어지는 **GitOps 기반 배포 흐름**이 정상적으로 동작함을 확인하였다.
 
-<img width="1197" height="757" alt="image" src="https://github.com/user-attachments/assets/7601b633-fbd7-4c89-815e-51cd95291546" />
+<img width="750" alt="Application Resource Tree 확인" src="https://github.com/user-attachments/assets/7601b633-fbd7-4c89-815e-51cd95291546" />
 
 </details>
 
