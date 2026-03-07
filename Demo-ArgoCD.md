@@ -85,6 +85,36 @@ Resource Tree를 통해 다음과 같은 리소스 구성을 확인할 수 있�
 
 <details>
 <summary>🔄 Auto-Sync 및 Self-Heal 활성화 확인</summary>
+
+### 증빙 1️⃣ Auto-Sync 및 Self-Heal 설정 확인
+
+ArgoCD Application 설정에서 **Auto-Sync 정책을 활성화**하였다.  
+이를 통해 Git Repository의 변경사항이 발생하면 **수동 개입 없이 자동으로 Kubernetes 클러스터에 반영**되도록 구성하였다.
+
+또한 다음 옵션을 함께 활성화하였다.
+
+- **Auto-Sync** : Git 변경 사항 자동 배포  
+- **Prune Resources** : Git에서 삭제된 리소스 자동 제거  
+- **Self-Heal** : 클러스터 리소스 변경 시 자동 복구  
+
+<img width="750" alt="Auto Sync 및 Self Heal 설정" src="https://github.com/user-attachments/assets/1067d8e3-ed4d-4663-a94f-d6834f8f08af" />
+
+---
+
+### 증빙 2️⃣ Auto-Sync 동작 결과 확인
+
+Application Sync 상태 화면을 통해 **자동 Sync 정책에 의해 배포 작업이 수행된 것**을 확인하였다.
+
+다음 정보가 확인된다.
+
+- **Operation** : Sync  
+- **Phase** : Succeeded  
+- **Initiated By** : automated sync policy  
+
+이를 통해 Git Repository 변경 → Kubernetes 클러스터 반영까지의 **GitOps 자동 배포 흐름**이 정상적으로 동작함을 확인하였다.
+
+<img width="750" alt="Auto Sync 결과 확인" src="https://github.com/user-attachments/assets/29ceb382-04a0-4531-9234-678aa82e0650" />
+
 </details>
 
 <details>
