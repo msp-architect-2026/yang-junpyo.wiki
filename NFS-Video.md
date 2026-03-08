@@ -37,22 +37,33 @@ NFS는 네트워크 기반 공유 스토리지로 Kubernetes 클러스터의 영
 <summary>📹 StorageClass / PVC 자동 생성 및 Bound 확인</summary>
 <br>
 
-Helm으로 nfs-subdir-external-provisioner가 자동 배포되며 PVC 요청 즉시 NFS 기반 볼륨이 동적으로 생성됩니다.
+`07_storage_dynamic.yml` 플레이북 실행으로 Helm을 통해 nfs-subdir-external-provisioner가 자동 배포됩니다.
+StorageClass가 기본값으로 설정되어 PVC 요청만으로 NFS 기반 볼륨이 동적으로 생성되고 즉시 사용 가능한 상태가 됩니다.
+
+<br>
+
+| 운영 기능 | 내용 |
+|---|---|
+| Dynamic Provisioning | PVC 생성 즉시 NFS 서버에 볼륨 디렉토리 자동 생성 |
+| 기본 StorageClass | `nfs-client`가 default로 설정되어 별도 지정 없이 자동 할당 |
+| RWX 지원 | ReadWriteMany로 여러 Pod에서 동시 접근 가능 |
+| 볼륨 추적 | PVC 이름 기반으로 NFS 서버 내 디렉토리 자동 생성 및 관리 |
 
 <br>
 
 | 확인 항목 | 명령어 | 결과 |
 |---|---|---|
 | StorageClass 생성 | `kubectl get storageclass` | `nfs-client` 기본 StorageClass 자동 생성 확인 |
-| PVC Bound 상태 | `kubectl get pvc` | `auto-test-pvc` Bound 상태 자동 확인 |
-| Pod 마운트 확인 | `kubectl get pods` | `auto-test-pod` Running 및 `/data` 마운트 정상 확인 |
+| PVC Bound 상태 | `kubectl get pvc` | `auto-test-pvc` 1Gi RWX Bound 상태 확인 |
+| Pod 마운트 확인 | `kubectl get pods` | `auto-test-pod` Running 상태 확인 |
+| 마운트 경로 확인 | `kubectl exec auto-test-pod -- ls /data` | `/data` 경로 정상 마운트 확인 |
 
 <br>
 
-> PVC 요청만으로 NFS 볼륨이 동적으로 프로비저닝되어 별도 스토리지 설정 없이 운영이 가능합니다.
+> PVC 요청만으로 NFS 볼륨이 동적으로 프로비저닝되어 스토리지 수동 설정 없이 Kubernetes 워크로드에 영구 스토리지를 즉시 제공할 수 있습니다.
 
 <br>
 
-<!-- 영상 URL 삽입 -->
+[StorageClass PVC 자동 생성 및 Bound 확인.zip](https://github.com/user-attachments/files/25824661/StorageClass.PVC.Bound.zip)
 
 </details>
