@@ -3,6 +3,7 @@
 <br>
 
 `05_storage_server.yml` 플레이북 실행으로 k8s-storage-1(192.168.0.155)에 NFS 서버가 자동 구성됩니다.
+NFS는 네트워크 기반 공유 스토리지로 Kubernetes 클러스터의 영구 볼륨을 중앙에서 관리할 수 있게 해줍니다.
 
 <br>
 
@@ -27,12 +28,7 @@
 
 <br>
 
-[NFS 서버 구성 확인.zip](https://github.com/user-attachments/files/25824610/NFS.zip)
-
-
-</details>
-
-[NFS 서버 구성 확인.zip](https://github.com/user-attachments/files/25824598/NFS.zip)
+[NFS 서버 구성 확인.zip](https://github.com/user-attachments/files/25824647/NFS.zip)
 
 
 </details>
