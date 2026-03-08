@@ -38,6 +38,36 @@
 <summary>📹 코드 Push → 파이프라인 트리거 → 빌드/배포 → sample-app 응답 확인</summary>
 <br>
 
-<!-- 영상 URL 삽입 -->
+`main` 브랜치에 코드를 Push하는 순간 GitLab CI/CD가 자동으로 감지하여 빌드부터 배포까지 전 과정이 자동 실행됩니다.
+개발자는 코드 변경만 하면 되고 빌드, 이미지 생성, 클러스터 배포까지 수동 개입 없이 자동으로 처리됩니다.
+
+<br>
+
+| 운영 기능 | 내용 |
+|---|---|
+| 자동 트리거 | main 브랜치 Push 즉시 파이프라인 자동 실행 |
+| 컨테이너 빌드 자동화 | kaniko로 Docker 이미지 빌드 후 GitLab Registry(192.168.0.112:5050)에 자동 Push |
+| 자동 배포 | Helm으로 Kubernetes 클러스터에 sample-app 자동 배포 |
+| 무중단 배포 | `helm upgrade --install`로 기존 서비스 중단 없이 업데이트 |
+| 배포 추적 | 커밋 SHA 기반 이미지 태그로 어떤 커밋이 배포됐는지 추적 가능 |
+
+<br>
+
+| 단계 | 내용 |
+|---|---|
+| Push | `app/index.html` 수정 후 Commit → main 브랜치 Push |
+| build 잡 | kaniko로 Docker 이미지 빌드 → GitLab Registry Push |
+| deploy 잡 | Helm으로 `sample-app` Kubernetes 배포 → `gitlab-runner` 네임스페이스 |
+| 서비스 확인 | `http://192.168.0.120:30080` 접속 → "MSP Infrastructure Platform" 응답 확인 |
+| Pod/Service 확인 | `kubectl get pods/svc -n gitlab-runner` → sample-app Running / NodePort 30080 확인 |
+
+<br>
+
+> 코드 변경 하나로 빌드부터 배포까지 완전 자동화되어 운영자의 수동 개입 없이 안정적인 배포 사이클이 유지됩니다.
+> 커밋 단위로 이미지가 관리되어 문제 발생 시 이전 버전으로 즉시 롤백이 가능합니다.
+
+<br>
+
+[코드 Push → 파이프라인 트리거 → 빌드배포 → sample-app 응답 확인.zip](https://github.com/user-attachments/files/25825018/Push.sample-app.zip)
 
 </details>
