@@ -8,8 +8,13 @@ ISO 마운트나 수동 입력 없이 VM 전원 ON만으로 OS 설치 전 과정
 
 <br>
 
-VMware에서 VM 전원 ON 즉시 PXE 서버(192.168.0.101)로부터 부팅 이미지를 수신하여 Rocky Linux 자동 설치가 시작됩니다.
-별도의 ISO 마운트나 수동 입력 없이 설치가 완료되고 CLI 로그인 화면까지 자동으로 진행됩니다.
+| 단계 | 내용 |
+|---|---|
+| VM 전원 ON | VMware에서 전원 ON 즉시 PXE 서버(192.168.0.101)로부터 부팅 이미지 수신 |
+| Rocky Linux 자동 설치 | 별도 ISO 마운트 없이 네트워크 부팅만으로 설치 자동 진행 |
+| 설치 완료 | 수동 입력 없이 CLI 로그인 화면까지 자동 완료 |
+
+<br>
 
 > 네트워크 부팅만으로 OS 설치 전 과정이 완전 자동화됨을 증명합니다.
 
@@ -18,7 +23,6 @@ VMware에서 VM 전원 ON 즉시 PXE 서버(192.168.0.101)로부터 부팅 이�
 [pxe부팅.zip](https://github.com/user-attachments/files/25823558/pxe.zip)
 
 </details>
-
 
 <details>
 <summary>📹 Kickstart 자동 구성 확인</summary>
@@ -47,6 +51,10 @@ Kickstart `%post` 설정으로 OS 설치 완료 후 계정 생성, 네트워크 
 | 방화벽 비활성화 | `systemctl status firewalld` | `inactive (dead)` 자동 비활성화 확인 |
 | SELinux 설정 | `getenforce` | `Permissive` 자동 설정 확인 |
 | SSH 보안 정책 | `sudo cat /etc/ssh/sshd_config.d/99-security.conf` | root 차단 / 비밀번호 차단 / 공개키 인증만 허용 자동 구성 확인 |
+
+<br>
+
+> Kickstart 하나로 보안 정책부터 계정 생성, SSH 키 등록까지 운영 가능한 초기 상태가 완전 자동 구성됩니다.
 
 <br>
 
