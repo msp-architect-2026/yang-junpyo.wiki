@@ -11,4 +11,5 @@
 - [5️⃣ 모니터링 스택](Monitoring)
 - [6️⃣ ArgoCD GitOps 자동 배포](ArgoCD)
 - [7️⃣ Ingress 기반 외부 서비스 접근](Ingress)
-- [8️⃣ Self-Healing 장애 복구](Demo-Self-Healing)
+- [8️⃣ Self-Healing 장애 복구](Self-Healing)
+- [9️⃣ 플랫폼 기능 시연 영상](Videos)
