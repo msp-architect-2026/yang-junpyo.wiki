@@ -39,5 +39,5 @@
 </ul>
 <h2>🎬 기능 시연 및 검증</h2>
 <ul>
-<li><a href="Demo-Verification">플랫폼 기능 시연 및 증빙</a></li>
+<li><a href="Verification">플랫폼 기능 시연 및 증빙</a></li>
 </ul>
