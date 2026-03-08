@@ -5,7 +5,7 @@
 <br>
 
 `ansible-playbook install-platform.yml` 명령어 하나로 01~16번 플레이북이 순차 실행되며 전체 인프라가 자동 구성됩니다.
-<br>(영상 용량 관계로 플레이북 시작 및 최종 완료 구간만 편집하여 업로드)
+(영상 용량 관계로 플레이북 시작 및 최종 완료 구간만 편집하여 업로드)
 
 <br>
 
@@ -32,7 +32,6 @@
 https://github.com/user-attachments/assets/e2d3b32d-e154-4529-9e9b-5f448b85b63c
 
 </details>
-
 
 <details>
 <summary>📹 클러스터 구성 결과 확인</summary>
@@ -64,12 +63,12 @@ https://github.com/user-attachments/assets/e2d3b32d-e154-4529-9e9b-5f448b85b63c
 
 </details>
 
-
 <details>
 <summary>📹 Ansible 단일 명령으로 전체 노드 동시 적용 확인</summary>
 <br>
 
 pxe-ansible 서버에서 명령어 하나로 전체 워커 노드에 동시 적용되며, 각 노드에서 직접 결과를 확인합니다.
+노드가 추가되더라도 인벤토리 등록만으로 동일하게 적용되어 대규모 환경에서도 운영 효율이 유지됩니다.
 
 <br>
 
@@ -83,7 +82,8 @@ pxe-ansible 서버에서 명령어 하나로 전체 워커 노드에 동시 적�
 
 <br>
 
-> Ansible 명령어 하나로 전체 노드에 동시 적용됨을 증명합니다.
+> 단일 명령어로 전체 노드에 동시 적용되어 수동 반복 작업 없이 운영 자동화가 가능합니다.
+> 설정 변경, 패키지 배포, 파일 전송 등 모든 운영 작업을 동일한 방식으로 확장 적용할 수 있습니다.
 
 <br>
 
