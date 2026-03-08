@@ -38,11 +38,29 @@ https://github.com/user-attachments/assets/e2d3b32d-e154-4529-9e9b-5f448b85b63c
 <summary>📹 클러스터 구성 결과 확인</summary>
 <br>
 
-통합 플레이북 실행 후 전체 노드 상태, CNI, Service-CIDR, etcd 백업까지 정상 구성 여부를 확인합니다.
+통합 플레이북 실행 후 전체 노드 상태부터 각 구성 요소까지 정상 구성 여부를 한번에 확인합니다.
 
 <br>
 
-<!-- 영상 URL 삽입 -->
+| 확인 항목 | 명령어 | 결과 |
+|---|---|---|
+| 전체 노드 Ready 상태 | `kubectl get nodes` | Control 1대 + Worker 4대 Ready 확인 |
+| 전체 Pod 정상 기동 | `kubectl get pods -A` | 전체 네임스페이스 Pod Running 확인 |
+| NFS StorageClass 생성 | `kubectl get storageclass` | `nfs-client` 기본 StorageClass 자동 생성 확인 |
+| PVC Bound 상태 | `kubectl get pvc` | `auto-test-pvc` Bound 상태 확인 |
+| 모니터링 스택 | `kubectl get pods -n monitoring` | Prometheus / Grafana / Alertmanager Pod Running 확인 |
+| ArgoCD | `kubectl get pods -n argocd` | ArgoCD 전체 Pod Running 확인 |
+| Ingress Controller | `kubectl get pods -n ingress-nginx` | Nginx Ingress Controller Pod Running 확인 |
+| GitLab Runner | `kubectl get pods -n gitlab-runner` | Runner Pod Running 확인 |
+| etcd 스냅샷 백업 | `ls /var/lib/etcd/` | 타임스탬프 기반 스냅샷 파일 자동 생성 확인 |
+
+<br>
+
+> 플레이북 한 번 실행으로 7대 노드 전체 구성 요소가 정상 기동됨을 증명합니다.
+
+<br>
+
+[클러스터 구성 결과 확인.zip](https://github.com/user-attachments/files/25824460/default.zip)
 
 </details>
 
