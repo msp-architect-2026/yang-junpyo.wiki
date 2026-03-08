@@ -4,11 +4,11 @@
 
 ---
 
-- [1️⃣ PXE 기반 자동 OS 설치](Demo-PXE)
-- [2️⃣ Ansible 기반 Kubernetes 클러스터 자동화](Demo-Ansible)
-- [3️⃣ NFS 스토리지 자동 구성](Demo-NFS-Storage)
-- [4️⃣ GitLab CI/CD 파이프라인](Demo-GitLab-CICD)
-- [5️⃣ 모니터링 스택](Demo-Monitoring)
-- [6️⃣ ArgoCD GitOps 자동 배포](Demo-ArgoCD)
-- [7️⃣ Ingress 기반 외부 서비스 접근](Demo-Ingress)
+- [1️⃣ PXE 기반 자동 OS 설치](PXE)
+- [2️⃣ Ansible 기반 Kubernetes 클러스터 자동화](Ansible)
+- [3️⃣ NFS 스토리지 자동 구성](NFS-Storage)
+- [4️⃣ GitLab CI/CD 파이프라인](GitLab-CICD)
+- [5️⃣ 모니터링 스택](Monitoring)
+- [6️⃣ ArgoCD GitOps 자동 배포](ArgoCD)
+- [7️⃣ Ingress 기반 외부 서비스 접근](Ingress)
 - [8️⃣ Self-Healing 장애 복구](Demo-Self-Healing)
