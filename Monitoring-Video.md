@@ -4,7 +4,44 @@
 <summary>📹 Prometheus / Grafana / Alertmanager UI 접속 확인</summary>
 <br>
 
-<!-- 영상 URL 삽입 -->
+`11_monitoring.yml` 플레이북으로 kube-prometheus-stack이 Helm으로 자동 배포되며 Prometheus, Grafana, Alertmanager가 한번에 구성됩니다.
+클러스터 전체 메트릭 수집부터 시각화, 알림 전송까지 모니터링 전 스택이 자동화됩니다.
+
+<br>
+
+| 운영 기능 | 내용 |
+|---|---|
+| 메트릭 수집 | Prometheus가 전체 노드 및 Pod 메트릭 자동 수집 |
+| 시각화 | Grafana 대시보드로 클러스터 상태 실시간 모니터링 |
+| 알림 관리 | Alertmanager가 Alert 룰 기반으로 Slack 알림 자동 전송 |
+| Node Exporter | 전체 워커 노드 CPU / 메모리 / 디스크 메트릭 자동 수집 |
+| kube-state-metrics | Pod / Deployment / Node 등 Kubernetes 리소스 상태 메트릭 수집 |
+
+<br>
+
+| 서비스 | 접속 주소 | 확인 내용 |
+|---|---|---|
+| Prometheus | `http://192.168.0.120:30860` | 메트릭 수집 현황 및 Alert 룰 3개 적용 확인 |
+| Grafana | `http://192.168.0.120:30300` | Kubernetes 클러스터 / 노드 / Pod / CoreDNS 대시보드 확인 |
+| Alertmanager | `http://192.168.0.120:31257` | Alert 그룹 및 Slack 알림 라우팅 설정 확인 |
+
+<br>
+
+| Grafana 주요 대시보드 | 내용 |
+|---|---|
+| Kubernetes / Compute Resources / Cluster | 전체 클러스터 CPU / 메모리 사용률 |
+| Kubernetes / Compute Resources / Node | 노드별 리소스 사용 현황 |
+| Kubernetes / Compute Resources / Pod | Pod별 리소스 사용 현황 |
+| Node Exporter / Nodes | 워커 노드 시스템 메트릭 |
+| CoreDNS | 클러스터 DNS 요청 및 응답 상태 |
+
+<br>
+
+> Ansible 플레이북 하나로 모니터링 전 스택이 자동 배포되어 별도 구성 없이 즉시 클러스터 전체 상태 모니터링이 가능합니다.
+
+<br>
+
+[Prometheus Grafana Alertmanager UI 접속 확인.zip](https://github.com/user-attachments/files/25825187/Prometheus.Grafana.Alertmanager.UI.zip)
 
 </details>
 
