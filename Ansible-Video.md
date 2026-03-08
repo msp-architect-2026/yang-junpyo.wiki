@@ -69,10 +69,24 @@ https://github.com/user-attachments/assets/e2d3b32d-e154-4529-9e9b-5f448b85b63c
 <summary>📹 Ansible 단일 명령으로 전체 노드 동시 적용 확인</summary>
 <br>
 
-pxe-ansible 서버에서 명령어 하나로 전체 노드에 파일을 생성하고 각 노드에서 정상 적용 여부를 확인합니다.
+pxe-ansible 서버에서 명령어 하나로 전체 워커 노드에 동시 적용되며, 각 노드에서 직접 결과를 확인합니다.
 
 <br>
 
-<!-- 영상 URL 삽입 -->
+| 단계 | 명령어 | 설명 |
+|---|---|---|
+| 파일 생성 | `ansible k8s_workers -m file -a "path=/tmp/ansible-test.txt state=touch"` | pxe-ansible에서 워커 4대에 동시 파일 생성 |
+| worker-1 확인 | `ssh yangpyo@192.168.0.118` → `ls -la /tmp/ansible-test.txt` | k8s-worker-1 파일 생성 확인 |
+| worker-2 확인 | `ssh yangpyo@192.168.0.181` → `ls -la /tmp/ansible-test.txt` | k8s-worker-2 파일 생성 확인 |
+| worker-3 확인 | `ssh yangpyo@192.168.0.166` → `ls -la /tmp/ansible-test.txt` | k8s-worker-3 파일 생성 확인 |
+| worker-4 확인 | `ssh yangpyo@192.168.0.156` → `ls -la /tmp/ansible-test.txt` | k8s-worker-4 파일 생성 확인 |
+
+<br>
+
+> Ansible 명령어 하나로 전체 노드에 동시 적용됨을 증명합니다.
+
+<br>
+
+[Ansible 단일 명령으로 전체 노드 동시 적용 확인.zip](https://github.com/user-attachments/files/25824501/Ansible.zip)
 
 </details>
