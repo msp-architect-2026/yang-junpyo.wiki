@@ -15,7 +15,6 @@ VMware에서 VM 전원 ON 즉시 PXE 서버(192.168.0.101)로부터 부팅 이�
 
 </details>
 
-<br><br>
 
 <details>
 <summary>📹 Kickstart 자동 구성 확인</summary>
