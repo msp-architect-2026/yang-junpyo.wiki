@@ -1,10 +1,17 @@
-# 🎬 NFS 스토리지 자동 구성
-
 <details>
 <summary>📹 NFS 서버 구성 확인</summary>
 <br>
 
-Ansible로 k8s-storage-1(192.168.0.155)에 NFS 서버가 자동 구성되며 전체 노드에서 마운트 가능한 공유 스토리지가 만들어집니다.
+`05_storage_server.yml` 플레이북 실행으로 k8s-storage-1(192.168.0.155)에 NFS 서버가 자동 구성됩니다.
+
+<br>
+
+| 운영 기능 | 내용 |
+|---|---|
+| Dynamic Provisioning | PVC 요청만으로 NFS 볼륨 자동 생성 |
+| ReadWriteMany | 여러 Pod이 동시에 같은 볼륨에 접근 가능 |
+| 데이터 영속성 | Pod 재시작 / 노드 이동 시에도 NFS 서버에 데이터 유지 |
+| 노드 독립성 | 어느 워커 노드에 Pod이 뜨든 동일한 데이터 접근 가능 |
 
 <br>
 
@@ -12,15 +19,21 @@ Ansible로 k8s-storage-1(192.168.0.155)에 NFS 서버가 자동 구성되며 전
 |---|---|---|
 | NFS 디렉토리 생성 | `ls -la /nfs` | `/nfs` 디렉토리 `nobody:nobody` 권한으로 자동 생성 확인 |
 | exports 설정 | `cat /etc/exports` | `/nfs *(rw,sync,no_subtree_check,no_root_squash)` 자동 설정 확인 |
-| nfs-server 서비스 | `systemctl status nfs-server` | `active (running)` 자동 기동 확인 |
+| nfs-server 서비스 | `systemctl status nfs-server` | `active (exited)` 자동 기동 및 enabled 확인 |
 
 <br>
 
-> Ansible 하나로 NFS 서버 구성부터 exports 설정까지 완전 자동화됩니다.
+> Ansible 플레이북 하나로 NFS 서버 구성부터 exports 설정, 서비스 기동까지 완전 자동화되어 별도 스토리지 서버 구성 없이 운영이 가능합니다.
 
 <br>
 
-<!-- 영상 URL 삽입 -->
+[NFS 서버 구성 확인.zip](https://github.com/user-attachments/files/25824610/NFS.zip)
+
+
+</details>
+
+[NFS 서버 구성 확인.zip](https://github.com/user-attachments/files/25824598/NFS.zip)
+
 
 </details>
 
