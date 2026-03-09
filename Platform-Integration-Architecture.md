@@ -1,5 +1,5 @@
 <p align="center">
-<img src="https://github.com/user-attachments/assets/fea7368e-ffec-46c1-b087-6d396b817020" width="900">
+<img width="964" height="449" alt="image" src="https://github.com/user-attachments/assets/50c09f7f-9906-4579-994e-3d2e26f37262" />
 </p>
 <h1>🌐 Platform Integration Architecture</h1>
 
