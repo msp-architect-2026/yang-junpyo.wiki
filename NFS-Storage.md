@@ -261,7 +261,9 @@ NFS 서버 복구 후 자동으로 정상 동작이 재개되는 흐름을 확�
 <b>④ 복구 후 파일 쓰기 / 읽기 정상 확인</b>
 <br>
 
-- `kubectl exec auto-test-pod -- cat /data/testfile` → `test` 출력 확인
+- `kubectl exec -it auto-test-pod -- sh -c "echo test > /data/testfile"
+kubectl exec -it auto-test-pod -- cat /data/testfile` 
+  → `test` 출력 확인
   > NFS 복구 후 파일 I/O 자동 재개 → 데이터 정상 읽기/쓰기 확인
 
 <img width="700" alt="NFS 복구 후 파일 쓰기 읽기 확인" src="https://github.com/user-attachments/assets/4f41996e-c0d7-4531-8465-9754f7813dbb" />
