@@ -23,7 +23,6 @@ Kubernetes 클러스터를 구성하기 위해 여러 대의 노드에 운영체
 그렇게 프로젝트는 하나씩 확장되었다.
 
 - **GitLab Self-hosted** — 코드 저장소와 CI/CD 파이프라인 구성
-- **Kaniko + Container Registry** — Git Push 한 번으로 빌드부터 배포까지
 - **Prometheus + Grafana** — 클러스터 상태 실시간 시각화
 - **Alertmanager + Slack** — 장애 발생 시 자동 알림
 - **ArgoCD** — GitLab 저장소 변경이 클러스터에 자동 반영되는 GitOps 환경
