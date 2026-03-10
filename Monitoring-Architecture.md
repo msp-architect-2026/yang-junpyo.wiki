@@ -344,5 +344,4 @@ monitoring   monitoring-prometheus-node-exporter-xvkp6   1/1   Running
 | 신규 노드 모니터링 | 수동 설정 필요 | DaemonSet 자동 배포 |
 
 ---
-# 모니터링 및 관측 페이지 맨 아래 추가
-> 📹 실제 동작 증빙 → [Verification - 모니터링 스택](Verification#5️⃣-모니터링-스택)
+> 📹 실제 동작 증빙 → [Verification](Verification)
