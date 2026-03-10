@@ -5,7 +5,7 @@
 <li><a href="Tech-Stack-Decision">기술 스택 선정 근거</a></li>
 <li><a href="Requirements">요구사항 및 제약</a></li>
 <li><a href="Overall-Architecture">전체 아키텍처</a></li>
-<li><a href="Install-Guide">설치 가이드</a></li>
+
 </ul>
 
 <h2>📝 2. 기획 문서</h2>
