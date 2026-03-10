@@ -351,3 +351,7 @@ Service CIDR Healthcheck 자동 실행
 | 장애 복구 | 수동 reset → 수동 조인 | Playbook 실행으로 자동 복구 |
 | 설정값 관리 | 코드에 하드코딩 | group_vars로 분리 관리 |
 
+---
+
+# Ansible 자동화 페이지 맨 아래 추가
+> 📹 실제 동작 증빙 → [Verification - Ansible 기반 Kubernetes 클러스터 자동화](Verification#2️⃣-ansible-기반-kubernetes-클러스터-자동화)
