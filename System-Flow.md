@@ -1,264 +1,215 @@
-<h1>🖥️ 시스템 전체 흐름 (System Flow)</h1>
-
-<p>
-본 프로젝트의 시스템 흐름은 단순 Kubernetes 설치 절차가 아니라
-<strong>프로비저닝 → 자동화 → 클러스터 구성 → 네트워크 → 스토리지 → 모니터링 → 형상 관리 → 복구</strong>
-까지 이어지는 인프라 생명주기 관점에서 설계하였다.
-</p>
-
-<p>
-단순 구축 완료를 목표로 하는 것이 아니라,
-<strong>재현 가능한 자동화 기반 인프라 환경과 운영 확장 및 복구 전략</strong>을 포함한
-운영 지향 인프라 구조로 구성하였다.
-</p>
-
-<hr>
-
-<h2>1️⃣ 전체 인프라 생명주기 흐름</h2>
-
-<pre>
-PXE Boot
-→ Kickstart 기반 OS 자동 설치
-→ Ansible 공통 시스템 설정
-→ Kubernetes Control Plane 구성
-→ Worker 노드 자동 Join
-→ CNI 적용 (Calico)
-→ NFS 스토리지 연동
-→ Prometheus / Grafana 모니터링 구성
-→ Git 기반 형상 관리
-→ 재현성 검증 및 복구 전략 적용
-</pre>
-
-<p>
-위 흐름을 통해 서버 설치부터 클러스터 운영 환경까지
-자동화 기반 인프라 생명주기를 구성하였다.
-</p>
-
-<hr>
-
-<details>
-<summary><strong>2️⃣ 프로비저닝 계층 (PXE 기반 자동 설치)</strong></summary>
-
-<h4>🎯 설계 목적</h4>
-<ul>
-<li>수동 OS 설치 과정 제거</li>
-<li>동일한 서버 환경 재현</li>
-<li>설치 과정 표준화</li>
-</ul>
-
-<h4>📦 구성 요소</h4>
-<ul>
-<li>DHCP 서버</li>
-<li>TFTP 서버</li>
-<li>Kickstart 자동 설치 파일</li>
-<li>Rocky Linux 설치 이미지</li>
-</ul>
-
-<h4>🔁 동작 흐름</h4>
-<ul>
-<li>서버 PXE 부팅</li>
-<li>DHCP 서버에서 부팅 정보 전달</li>
-<li>TFTP 서버에서 커널 및 initrd 로드</li>
-<li>Kickstart 기반 자동 설치 수행</li>
-<li>네트워크 및 기본 패키지 자동 구성</li>
-</ul>
-
-<p><strong>결과 :</strong> 표준화된 Kubernetes 노드 환경 자동 생성 기반 확보</p>
-
-</details>
-
-<hr>
-
-<details>
-<summary><strong>3️⃣ 시스템 구성 자동화 계층 (Ansible)</strong></summary>
-
-<h4>📌 공통 시스템 설정 자동화</h4>
-
-<ul>
-<li>Swap 비활성화</li>
-<li>br_netfilter 모듈 활성화</li>
-<li>sysctl 네트워크 설정 적용</li>
-<li>SELinux 및 방화벽 정책 조정</li>
-<li>CRI-O 컨테이너 런타임 설치 및 활성화</li>
-<li>kubelet 설치 및 서비스 활성화</li>
-</ul>
-
-<p>
-<strong>목표 :</strong> Kubernetes 실행을 위한 노드 환경을 코드 기반으로 자동 구성
-</p>
-
-</details>
-
-<hr>
-
-<details>
-<summary><strong>4️⃣ 클러스터 구성 계층 (Cluster Formation)</strong></summary>
-
-<h4>🔷 Control Plane 구성</h4>
-
-<ul>
-<li>Kubernetes 저장소 자동 등록</li>
-<li>kubeadm init 자동 실행</li>
-<li>admin.conf 자동 배포</li>
-<li>Pod CIDR 설정</li>
-</ul>
-
-<h4>📌 설계 고려사항</h4>
-
-<ul>
-<li>Kubernetes Minor 버전 통일</li>
-<li>물리 네트워크와 Pod CIDR 충돌 방지</li>
-</ul>
-
-<h4>🔷 Worker 노드 자동 Join</h4>
-
-<ul>
-<li>kubeadm token 동적 생성</li>
-<li>노드 Join 여부 조건 검사</li>
-<li>필요 시 reset 전략 적용</li>
-<li>노드 Ready 상태까지 대기</li>
-</ul>
-
-<p><strong>검증 결과 :</strong> 모든 노드 Ready 상태 확인</p>
-
-</details>
-
-<hr>
-
-<details>
-<summary><strong>5️⃣ 클러스터 네트워크 계층</strong></summary>
-
-<h4>📌 Pod 네트워크 설계</h4>
-
-<ul>
-<li>Pod CIDR : 10.244.0.0/16</li>
-<li>물리 네트워크(192.168.x.x)와 충돌 방지</li>
-</ul>
-
-<h4>📌 Calico CNI 적용</h4>
-
-<ul>
-<li>calico-node DaemonSet 배포</li>
-<li>Pod 간 네트워크 통신 검증</li>
-<li>CoreDNS 정상 동작 확인</li>
-</ul>
-
-<h4>🔎 실제 장애 경험</h4>
-
-<ul>
-<li>Container Runtime 불일치로 인한 CNI 초기화 실패</li>
-<li>Kubernetes 버전 차이로 Node NotReady 발생</li>
-<li>환경 재설정 후 정상화</li>
-</ul>
-
-<p>네트워크 계층 문제에 대한 복구 전략을 검증하였다.</p>
-
-</details>
-
-<hr>
-
-<details>
-<summary><strong>6️⃣ 스토리지 연동 계층</strong></summary>
-
-<h4>📌 NFS 스토리지 서버 구성</h4>
-
-<ul>
-<li>nfs-utils 설치</li>
-<li>/nfs 공유 디렉토리 export 설정</li>
-<li>exportfs 적용</li>
-</ul>
-
-<h4>📌 Kubernetes 스토리지 연동</h4>
-
-<ul>
-<li>StorageClass 생성</li>
-<li>PersistentVolume 생성</li>
-<li>PersistentVolumeClaim 생성</li>
-<li>Pod 볼륨 마운트 테스트</li>
-</ul>
-
-<p><strong>결과 :</strong> 영속 스토리지 정상 동작 검증 완료</p>
-
-</details>
-
-<hr>
-
-<details>
-<summary><strong>7️⃣ 모니터링 및 관측 계층</strong></summary>
-
-<ul>
-<li>Prometheus 모니터링 시스템 배포</li>
-<li>Node Exporter 적용</li>
-<li>Grafana 대시보드 구성</li>
-<li>노드 리소스 및 Pod 상태 시각화</li>
-</ul>
-
-<p>
-<strong>목표 :</strong> 운영 관점에서 클러스터 상태를 관측할 수 있는 환경 구축
-</p>
-
-<p>※ Alert 자동화 및 고급 운영 정책은 확장 단계에서 적용 예정</p>
-
-</details>
-
-<hr>
-
-<details>
-<summary><strong>8️⃣ 형상 관리 계층 (Git)</strong></summary>
-
-<ul>
-<li>인프라 코드 저장소 관리</li>
-<li>브랜치 전략 수립</li>
-<li>마일스톤 및 이슈 관리</li>
-<li>변경 이력 추적</li>
-</ul>
-
-<p>
-<strong>목표 :</strong> 코드 기반 인프라 형상 관리 체계 구축
-</p>
-
-</details>
-
-<hr>
-
-<details>
-<summary><strong>9️⃣ 복구 및 재현 전략</strong></summary>
-
-<ul>
-<li>kubeadm reset 기반 노드 재조인 전략</li>
-<li>TLS 인증 오류 대응 경험</li>
-<li>CNI 재설치 전략 검증</li>
-<li>Ansible 플레이북 재실행 검증</li>
-</ul>
-
-<p>
-<strong>핵심 의미 :</strong> 재구성 및 재배포가 가능한 자동화 인프라 환경 확보
-</p>
-
-</details>
-
-<hr>
-
-<details>
-<summary><strong>🔟 시스템 설계 의의</strong></summary>
-
-<ul>
-<li>자동화 기반 인프라 구성</li>
-<li>형상 관리 기반 운영 체계 수립</li>
-<li>네트워크 및 스토리지 통합 설계</li>
-<li>모니터링 기반 운영 관측 구조 확보</li>
-<li>실제 장애 대응 경험 반영</li>
-</ul>
-
-<p>
-
-설계 → 자동화 → 검증 → 장애 대응 → 운영 확장
-
-</p>
-
-<p>
-위와 같은 인프라 생명주기 흐름을 기반으로
-재현 가능한 자동화 인프라 플랫폼을 구현하였다.
-</p>
-
-</details>
+# 🖥️ 시스템 전체 흐름
+
+본 플랫폼은 **VM 전원 인가부터 애플리케이션 배포·장애 복구까지**  
+전 과정이 코드로 정의된 자동화 인프라다.  
+아래는 각 단계별 실제 동작 흐름이다.
+
+---
+
+## ▍전체 흐름 한눈에 보기
+```
+[ VM 전원 ON ]
+      │
+      ▼
+[ PXE 부팅 ]  ─────────────────────────────────────────┐
+  DHCP → TFTP → Kickstart                              │
+  Rocky Linux 9.3 무인 설치                             │ Provisioning
+  재부팅 후 SSH 접속 가능 상태                           │
+      │                                                 └─────────────
+      ▼
+[ Ansible 자동 구성 ]  ────────────────────────────────┐
+  ansible-playbook install-platform.yml                │
+      │                                                │
+      ├─ 01 공통 환경 구성                              │
+      │   swap off / SELinux / kernel / hosts           │
+      │                                                │
+      ├─ 02~04 Kubernetes 클러스터 구성                 │ Configuration
+      │   CRI-O → kubeadm init → Worker Join           │
+      │   Calico CNI → node-ip 고정                    │
+      │                                                │
+      ├─ 05~07 NFS 스토리지 연동                        │
+      │   NFS Server → Client → Dynamic Provisioning   │
+      │                                                │
+      ├─ 08~16 운영 플랫폼 구성                         │
+      │   GitLab → Monitoring → ArgoCD → Ingress       │
+      │   GitLab Runner → HTTPS + CA 배포              │
+      │                                                └─────────────
+      ▼
+[ ✅ Platform Ready ]
+      │
+      ├─────────────────────────────────────────────────┐
+      ▼                                                 ▼
+[ CI/CD + GitOps 흐름 ]                      [ 모니터링 + 복구 흐름 ]
+```
+
+---
+
+## 1️⃣ Provisioning 흐름
+```
+VM 전원 ON
+   │  DHCP Broadcast → PXE 서버(192.168.0.101) 응답
+   ▼
+TFTP 서버
+   │  pxelinux.0 / vmlinuz / initrd.img 전송
+   ▼
+Kickstart 자동 실행 (ftp://192.168.0.101/pub/rockypxe.ks)
+   │  파티션 설정 / 네트워크 구성 / 패키지 설치 / root 계정 설정
+   ▼
+Rocky Linux 9.3 설치 완료 → 자동 재부팅
+   │
+   ▼
+SSH 접속 가능 ✅  →  Ansible 단계로 진입
+```
+
+> 노드 1대 설치 시간: 약 5~10분  
+> 전체 7대 동시 부팅 가능
+
+---
+
+## 2️⃣ Ansible 자동 구성 흐름
+```
+ansible-playbook install-platform.yml
+   │
+   ├─ [01] prepare ──────────────────────────────────────────────────┐
+   │   모든 노드 공통                                                  │
+   │   swapoff -a + fstab 제거                                        │
+   │   SELinux → Permissive                                           │  노드
+   │   br_netfilter / overlay 커널 모듈 로드                           │  환경
+   │   sysctl ip_forward=1 / bridge-nf-call-iptables=1               │  표준화
+   │   /etc/hosts 전체 노드 동기화                                     │
+   │   CRI-O v1.30 설치 / kubelet 설치                                │
+   │                                                                  └──────
+   ├─ [03] control_plane
+   │   kubeadm init --apiserver-advertise-address=192.168.0.120
+   │              --pod-network-cidr=10.244.0.0/16
+   │   /root/.kube/config 복사
+   │   Calico v3.27.5 적용
+   │
+   ├─ [04] worker_join
+   │   이미 Ready → skip (멱등성)
+   │   kubeadm token create --print-join-command
+   │   join --cri-socket=unix:///var/run/crio/crio.sock
+   │   Ready 대기 (retries=20, delay=10)
+   │
+   ├─ [05~07] storage
+   │   NFS Server: /nfs export (192.168.0.155)
+   │   Worker 노드 NFS Client 마운트
+   │   nfs-subdir-external-provisioner Helm 배포
+   │   StorageClass: nfs-client (default)
+   │
+   ├─ [08~15] GitLab
+   │   Docker 기반 GitLab CE 배포
+   │   Self-signed CA 생성 → HTTPS 구성
+   │   Worker 노드 전체 CA 배포 → update-ca-trust
+   │
+   ├─ [11~11-1] Monitoring
+   │   kube-prometheus-stack Helm 배포
+   │   Slack Webhook 주입 (Jinja2 템플릿)
+   │   PrometheusRule 알림 규칙 적용
+   │
+   ├─ [12] ArgoCD
+   │   stable manifests 배포
+   │   GitLab repo 연동
+   │   admin 비밀번호 설정
+   │
+   └─ [16] GitLab Runner
+       K8s Executor / privileged=true
+       certsSecretName=gitlab-tls
+```
+
+---
+
+## 3️⃣ CI/CD + GitOps 흐름
+```
+개발자 Git Push (feature → dev → main)
+   │
+   ▼
+GitLab CE (192.168.0.112 HTTPS)
+   │  .gitlab-ci.yml 트리거
+   ▼
+GitLab Runner (K8s Executor)
+   │  Kaniko v1.23.0 빌드
+   │  --insecure / --skip-tls-verify (Self-signed 환경)
+   ▼
+Container Registry (192.168.0.112:5050)
+   │  image: {IMAGE}:{CI_COMMIT_SHORT_SHA} + :latest push
+   ▼
+Helm values.yaml 업데이트
+   │  ArgoCD가 변경 감지
+   ▼
+ArgoCD (192.168.0.120:30499)
+   │  Helm upgrade --install sample-app
+   ▼
+Application Pod 배포 완료 ✅
+   │  NodePort :30080
+```
+
+---
+
+## 4️⃣ 모니터링 + 알림 흐름
+```
+Worker Node / Control Plane
+   │  Node Exporter (DaemonSet) 메트릭 수집
+   ▼
+Prometheus (192.168.0.120:30860)
+   │  scrape interval: 30s
+   │  kube-state-metrics / node-exporter / GitLab :9100
+   ▼
+   ├─ Grafana (192.168.0.120:30300)
+   │   Node Exporter Full 대시보드
+   │   Kubernetes Cluster Overview 대시보드
+   │
+   └─ Alertmanager (192.168.0.120:31257)
+       │  알림 규칙 판단
+       │  NodeHighCPUUsage  → CPU > 80%, 1분 → warning
+       │  NodeHighMemory    → Memory > 85%, 1분 → warning
+       │  PodCrashLooping   → restart rate 초과, 1분 → critical
+       ▼
+      Slack #qwe 실시간 알림 ✅
+```
+
+---
+
+## 5️⃣ 장애 감지 + 자동 복구 흐름
+```
+장애 발생
+   │
+   ├─ CNI CrashLoop ──────────────────────────────────────────────┐
+   │   calico-node CrashLoopBackOff 감지                          │
+   │   09_healthcheck.yml 실행                                    │
+   │   비정상 Pod 자동 삭제 → DaemonSet rollout 대기              │
+   │   정상화 확인 ✅                                              │
+   │                                                              │
+   ├─ Service CIDR 장애 ──────────────────────────────────────── │
+   │   10.96.0.1:443/readyz curl 테스트                           │  자동
+   │   실패 시 kube-proxy rollout restart                         │  복구
+   │   2회 실패 시 playbook fail 처리                             │
+   │                                                              │
+   └─ Worker 노드 이탈 ───────────────────────────────────────── │
+       99_reset_recovery.yml 실행                                 │
+       NFS umount -f → kubeadm reset -f                          │
+       iptables flush → CRI-O / kubelet 재시작                   │
+       kubeadm join → Ready 대기 (retries=20, delay=10)          │
+       정상화 확인 ✅                                              └──────
+```
+
+---
+
+## ▍흐름 요약
+
+| 단계 | 자동화 수준 | 사람 개입 |
+|------|------------|-----------|
+| OS 설치 | ✅ 완전 자동 | 전원 ON만 |
+| 클러스터 구성 | ✅ 완전 자동 | 명령어 1회 |
+| 스토리지 연동 | ✅ 완전 자동 | 없음 |
+| CI/CD 파이프라인 | ✅ 완전 자동 | Git Push만 |
+| 장애 감지 | ✅ 완전 자동 | Slack 알림 수신 |
+| 장애 복구 | ✅ 완전 자동 | 없음 |
+| 배포 | ✅ 완전 자동 | Git Push만 |
+
+> **사람이 해야 할 일은 딱 두 가지 — VM 전원 ON, Git Push**
+
+---
+
+> 운영 시나리오 → [Operation-Scenario](Operation-Scenario)  
+> 설계 기획 및 의사결정 → [Design-Planning-and-Architectural-Decision](Design-Planning-and-Architectural-Decision)
