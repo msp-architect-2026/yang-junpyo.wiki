@@ -459,6 +459,3 @@ Playbook 실행 시 자동으로 타임스탬프 기반 스냅샷이 생성되�
 | etcd 백업 누락 | 수동 백업 또는 미실행 | Playbook 실행 시 자동 스냅샷 생성 |
 | CNI 장애 | CrashLoop 수동 확인 후 재시작 | 자동 감지 및 DaemonSet 자동 복구 |
 
----
-
-> 스토리지 아키텍처 → [Storage-Architecture](Storage-Architecture)
