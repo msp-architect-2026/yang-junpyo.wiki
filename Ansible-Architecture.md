@@ -1,7 +1,7 @@
 # Ansible 기반 구성 자동화 아키텍처
 
 <p align="center">
-<img width="700" alt="Ansible Architecture" src="https://github.com/user-attachments/assets/a5a35242-5cc1-40da-98c1-3f559a8ec830" />
+<img width="900" alt="Ansible Architecture" src="https://github.com/user-attachments/assets/a5a35242-5cc1-40da-98c1-3f559a8ec830" />
 </p>
 
 본 구조는 Role 기반 계층형 아키텍처로 설계되었다.  
