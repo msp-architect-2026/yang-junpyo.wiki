@@ -1,187 +1,139 @@
-<h1>운영 정책</h1>
+# 운영 정책
 
-<h2>Kubernetes 기반 인프라 운영 관리 정책</h2>
+---
 
-<p>
-본 페이지에서는 Kubernetes 기반 인프라 환경을 안정적으로 운영하기 위한
-운영 정책(Operation Policy)을 설명한다.
-</p>
+## 1️⃣ 개요
 
-<p>
-클러스터 운영 환경에서는 서비스 안정성, 보안, 변경 관리,
-장애 대응 등을 체계적으로 관리하는 운영 정책이 필요하다.
-</p>
+이 프로젝트의 운영 정책은 실제 구현된 자동화 코드를 기반으로 정의된다.  
+모든 정책은 Ansible Playbook / GitLab CI / Kubernetes 설정으로 강제되며  
+운영자의 실수나 누락을 코드 레벨에서 방지한다.
 
-<p>
-본 인프라에서는 Infrastructure as Code 기반 자동화 환경과
-모니터링 및 형상관리 시스템을 활용하여
-체계적인 운영 정책을 수립하였다.
-</p>
+---
 
-<hr>
+## 2️⃣ Playbook 실행 정책
 
-<h2>인프라 변경 관리 정책</h2>
+| 정책 | 내용 |
+|------|------|
+| 전체 구성 | `ansible-playbook ~/ansible-k8s/install-platform.yml` 단일 명령으로 실행 |
+| 멱등성 보장 | 이미 구성된 단계는 skip, 실패하거나 누락된 단계만 재실행 |
+| 변경 전 백업 | 클러스터 변경 전 `10_etcd_backup.yml` 실행으로 etcd 스냅샷 생성 |
+| 단독 실행 | 특정 Playbook만 단독 실행 가능 (모니터링 / 백업 / 알림 규칙 등) |
+| 특정 노드 | `--limit` 옵션으로 특정 노드만 대상으로 실행 가능 |
 
-<p>
-모든 인프라 구성 변경은 Git 기반 형상관리를 통해 수행한다.
-</p>
+**Playbook 실행 순서 원칙**
+```
+변경 전
+   └─ ansible-playbook playbooks/10_etcd_backup.yml  ← etcd 백업 먼저
 
-<ul>
-<li>Infrastructure as Code 기반 인프라 관리</li>
-<li>GitLab Repository를 통한 코드 변경 관리</li>
-<li>Merge Request 기반 변경 승인 절차</li>
-<li>변경 이력 기록 및 추적</li>
-</ul>
+변경 후
+   └─ ansible-playbook install-platform.yml          ← 전체 재구성 또는 단독 Playbook
+```
 
-<pre>
-코드 변경
-   ↓
-Feature Branch 생성
-   ↓
-Merge Request 생성
-   ↓
-Code Review
-   ↓
-main 브랜치 병합
-</pre>
+---
 
-<p>
-이를 통해 인프라 변경 사항을 체계적으로 관리하고
-운영 환경 안정성을 확보한다.
-</p>
+## 3️⃣ 배포 정책
 
-<hr>
+| 정책 | 내용 |
+|------|------|
+| 배포 트리거 | main 브랜치 Push 시에만 배포 실행 |
+| 빌드 트리거 | 모든 브랜치 Push 시 빌드 실행 |
+| 이미지 태그 | CI_COMMIT_SHORT_SHA로 커밋 기반 태그 사용 |
+| 배포 방식 | Helm upgrade --install (멱등성 보장) |
+| GitOps | ArgoCD가 GitLab 저장소 변경 감지 → 자동 Sync |
+```yaml
+# .gitlab-ci.yml
+deploy:
+  only:
+    - main
+```
 
-<h2>클러스터 운영 관리 정책</h2>
+> main 브랜치 외 브랜치는 빌드만 실행되고 배포는 트리거되지 않는다.
 
-<p>
-Kubernetes 클러스터는 지속적인 상태 확인과 모니터링을 통해 운영된다.
-</p>
+---
 
-<ul>
-<li>Node 상태 모니터링</li>
-<li>Pod 상태 모니터링</li>
-<li>리소스 사용량 분석</li>
-<li>장애 발생 시 자동 복구(Self-Healing)</li>
-</ul>
+## 4️⃣ 변경 관리 정책
 
-<p>
-Kubernetes의 Scheduler 및 Controller 기능을 활용하여
-클러스터 상태를 안정적으로 유지하도록 구성하였다.
-</p>
+| 정책 | 내용 |
+|------|------|
+| 인프라 코드 | GitLab Self-hosted 저장소에서 버전 관리 |
+| 민감 정보 | group_vars/all.yml에서만 관리 (Slack Webhook / GitLab Token) |
+| 설정 변경 | 코드 수정 → Git Push → Playbook 재실행으로 적용 |
+| 이력 관리 | 모든 배포 이력이 GitLab CI 로그로 자동 기록 |
 
-<hr>
+**민감 정보 관리**
+```yaml
+# ~/ansible-k8s/group_vars/all.yml
+slack_webhook_url: "https://hooks.slack.com/..."
+gitlab_token: "glpat-..."
+```
 
-<h2>모니터링 및 장애 대응 정책</h2>
+> 민감 정보는 group_vars/all.yml 한 곳에서만 관리한다.  
+> 변경 시 이 파일만 수정하고 Playbook을 재실행하면 전체 노드에 자동 반영된다.
 
-<p>
-클러스터 운영 상태는 Prometheus 기반 모니터링 시스템을 통해
-지속적으로 관측된다.
-</p>
+---
 
-<ul>
-<li>Node 리소스 사용량 모니터링</li>
-<li>Pod 상태 모니터링</li>
-<li>CPU 및 Memory 사용량 분석</li>
-<li>Alertmanager 기반 장애 알림</li>
-</ul>
+## 5️⃣ 모니터링 및 알림 정책
 
-<pre>
-Node / Pod 상태 발생
-        ↓
-Prometheus 메트릭 수집
-        ↓
-Grafana 대시보드 시각화
-        ↓
-Alertmanager 알림
-</pre>
+| 정책 | 내용 |
+|------|------|
+| 알림 채널 | Slack #qwe |
+| 장애 알림 | 자동 감지 → 즉시 Slack 전송 |
+| 해소 알림 | 장애 해소 시 자동 Slack 전송 (send_resolved: true) |
+| 알림 규칙 변경 | `11-1_monitoring-alerts.yml` 단독 실행으로 즉시 반영 |
+| 메트릭 보존 | 7일 (Prometheus retention: 7d) |
 
-<p>
-장애 발생 시 운영자는 즉시 알림을 받고
-신속한 대응을 수행할 수 있도록 설계하였다.
-</p>
+**알림 규칙**
 
-<hr>
+| 알림 | 조건 | 심각도 |
+|------|------|--------|
+| NodeHighCPUUsage | CPU > 80% / 1분 지속 | warning |
+| NodeHighMemoryUsage | Memory > 85% / 1분 지속 | warning |
+| PodCrashLooping | restart rate 초과 / 1분 지속 | critical |
 
-<h2>보안 관리 정책</h2>
+---
 
-<p>
-클러스터 보안을 위해 다음과 같은 정책을 적용하였다.
-</p>
+## 6️⃣ 접근 권한 정책
 
-<ul>
-<li>RBAC 기반 권한 관리</li>
-<li>Kubernetes Secret 기반 인증 정보 관리</li>
-<li>네트워크 분리 및 접근 제한</li>
-<li>Private Container Registry 사용</li>
-</ul>
+| 정책 | 내용 |
+|------|------|
+| SSH 인증 | 키 기반 인증만 허용 |
+| Ansible 접속 | pxe-ansible(192.168.0.101)에서만 실행 |
+| Control Plane 접속 | root@pxe-ansible / yangpyo@pxe-ansible 키만 허용 |
+| Worker 노드 접속 | yangpyo@pxe-ansible 키만 허용 |
+| sudo 권한 | yangpyo NOPASSWD:ALL (Ansible 자동화 필수) |
+| GitLab 접속 | https://192.168.0.112 (Self-signed 인증서) |
+| ArgoCD 접속 | http://192.168.0.120:30499 (admin / password) |
 
-<p>
-이를 통해 클러스터 내부 리소스에 대한 접근을 제한하고
-보안성을 강화하였다.
-</p>
+---
 
-<hr>
+## 7️⃣ 백업 정책
 
-<h2>백업 및 복구 정책</h2>
+| 정책 | 내용 |
+|------|------|
+| 백업 대상 | etcd 스냅샷 |
+| 백업 위치 | /var/backups/etcd/ (k8s-control-1) |
+| 백업 방식 | 온디맨드 (Playbook 실행 시) |
+| 파일명 형식 | etcd-snapshot-YYYY-MM-DD-HHmmss.db |
+| 검증 | 스냅샷 파일 존재 여부 자동 확인 |
+| 실패 처리 | 파일 없으면 즉시 Playbook fail |
+```bash
+# 백업 실행
+ansible-playbook ~/ansible-k8s/playbooks/10_etcd_backup.yml
+```
 
-<p>
-클러스터 장애 또는 데이터 손실 상황에 대비하여
-백업 및 복구 정책을 적용하였다.
-</p>
+---
 
-<ul>
-<li>etcd snapshot 기반 클러스터 상태 백업</li>
-<li>NFS 기반 스토리지 데이터 백업</li>
-<li>GitLab 기반 인프라 코드 관리</li>
-<li>PXE + Ansible 기반 클러스터 재구성</li>
-</ul>
+## 8️⃣ 장애 대응 정책
 
-<p>
-이를 통해 장애 발생 시에도 클러스터를 빠르게 복구할 수 있도록 설계하였다.
-</p>
+| 상황 | 대응 | Playbook |
+|------|------|----------|
+| CNI CrashLoopBackOff | 자동 복구 | 09_healthcheck.yml |
+| Service CIDR 장애 | 자동 복구 | 09_healthcheck.yml |
+| Worker 노드 이탈 | Playbook 실행 | 99_reset_recovery.yml |
+| 전체 클러스터 장애 | Playbook 실행 | install-platform.yml |
 
-<hr>
+> 자동 복구가 2회 실패할 경우 Slack 알림 확인 후 운영자가 직접 Playbook을 실행한다.
 
-<h2>클러스터 확장 정책</h2>
+---
 
-<p>
-서비스 확장 및 리소스 증가에 대비하여
-클러스터 확장 전략을 수립하였다.
-</p>
-
-<ul>
-<li>Worker Node 추가 확장 가능 구조</li>
-<li>Pod Replica 확장</li>
-<li>Horizontal Pod Autoscaler(HPA) 적용 가능</li>
-</ul>
-
-<p>
-서비스 트래픽 증가 시 Pod Replica 수를 확장하여
-서비스 처리 능력을 확장할 수 있다.
-</p>
-
-<hr>
-
-<h2>운영 정책 요약</h2>
-
-<pre>
-GitLab 형상관리
-        ↓
-Infrastructure as Code
-        ↓
-PXE 기반 OS 자동 설치
-        ↓
-Ansible 기반 인프라 구성
-        ↓
-Kubernetes 클러스터 운영
-        ↓
-Prometheus 기반 모니터링
-        ↓
-백업 및 복구 전략 적용
-</pre>
-
-<p>
-본 운영 정책을 통해 Kubernetes 기반 인프라 환경을
-안정적으로 운영하고 관리할 수 있도록 설계하였다.
-</p>
+> 릴리즈 기록 → [Release-Log](Release-Log)
