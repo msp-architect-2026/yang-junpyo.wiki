@@ -110,7 +110,3 @@
   → HA 미구성 → etcd 자동 백업으로 보완
 ```
 
----
-
-> 전체 아키텍처 → [Overall-Architecture](Overall-Architecture)  
-> 기술 스택 선정 근거 → [Tech-Stack-Decision](Tech-Stack-Decision)
