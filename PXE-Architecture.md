@@ -235,5 +235,4 @@ Rocky Linux 버전을 변경해야 할 경우 FTP 저장소만 교체하면
 
 ---
 
-# PXE 기반 자동 프로비저닝 페이지 맨 아래 추가
-> 📹 실제 동작 증빙 → [Verification - PXE 기반 자동 OS 설치](Verification#1️⃣-pxe-기반-자동-os-설치)
+> 📹 실제 동작 증빙 → [Verification](Verification)
