@@ -14,8 +14,8 @@ Ansible은 SSH 기반 Agentless 구성 자동화 도구다.
 ansible-playbook ~/ansible-k8s/install-platform.yml
 ```
 
-> 명령어 하나로 Control Plane 1대 + Worker 5대 + Storage 1대 + GitLab 1대  
-> 총 8개 노드가 동시에 동일한 환경으로 자동 구성된다.
+> 명령어 하나로 Control Plane 1대 + Worker 4대 + Storage 1대 + GitLab 1대  
+> 총 7개 노드가 동시에 동일한 환경으로 자동 구성된다.
 
 ---
 
@@ -79,7 +79,6 @@ k8s-worker-1 ansible_host=192.168.0.118 ansible_user=yangpyo
 k8s-worker-2 ansible_host=192.168.0.181 ansible_user=yangpyo
 k8s-worker-3 ansible_host=192.168.0.166 ansible_user=yangpyo
 k8s-worker-4 ansible_host=192.168.0.156 ansible_user=yangpyo
-k8s-worker-5 ansible_host=192.168.0.180 ansible_user=yangpyo
 
 [storageServers]
 k8s-storage-1 ansible_host=192.168.0.155 ansible_user=yangpyo
@@ -162,26 +161,26 @@ Role은 기능 단위로 모듈화된 자동화 단위다.
 Playbook에서 Role을 호출하는 구조로 재사용성과 유지보수성을 확보했다.
 ```
 roles/
- ├── common                  ← swap / SELinux / kernel / hosts 공통 설정
- ├── container-runtime       ← CRI-O 설치 및 활성화
- ├── kubernetes-install      ← kubeadm / kubelet / kubectl 설치
- ├── kubelet-config          ← kubelet node-ip 고정 설정
- ├── control-plane-init      ← kubeadm init / admin.conf 배포
- ├── cni-calico              ← Calico CNI 적용
- ├── worker-join             ← Worker 노드 클러스터 조인 (멱등성 포함)
- ├── nfs-server              ← NFS Server 구성 및 export
- ├── nfs-client              ← Worker 노드 NFS 마운트
- ├── nfs-dynamic             ← StorageClass / Dynamic Provisioning
- ├── gitlab-server           ← GitLab CE Docker 배포
- ├── gitlab-https            ← Self-signed CA / HTTPS 구성
- ├── gitlab-runner-config    ← K8s Executor Runner 등록
- ├── monitoring-stack        ← kube-prometheus-stack Helm 배포
- ├── monitoring-alerts       ← PrometheusRule / Slack Webhook 주입
- ├── cni-healthcheck         ← Calico CrashLoop 자동 복구
+ ├── common                   ← swap / SELinux / kernel / hosts 공통 설정
+ ├── container-runtime        ← CRI-O 설치 및 활성화
+ ├── kubernetes-install       ← kubeadm / kubelet / kubectl 설치
+ ├── kubelet-config           ← kubelet node-ip 고정 설정
+ ├── control-plane-init       ← kubeadm init / admin.conf 배포
+ ├── cni-calico               ← Calico CNI 적용
+ ├── worker-join              ← Worker 노드 클러스터 조인 (멱등성 포함)
+ ├── nfs-server               ← NFS Server 구성 및 export
+ ├── nfs-client               ← Worker 노드 NFS 마운트
+ ├── nfs-dynamic              ← StorageClass / Dynamic Provisioning
+ ├── gitlab-server            ← GitLab CE Docker 배포
+ ├── gitlab-https             ← Self-signed CA / HTTPS 구성
+ ├── gitlab-runner-config     ← K8s Executor Runner 등록
+ ├── monitoring-stack         ← kube-prometheus-stack Helm 배포
+ ├── monitoring-alerts        ← PrometheusRule / Slack Webhook 주입
+ ├── cni-healthcheck          ← Calico CrashLoop 자동 복구
  ├── service-cidr-healthcheck ← kube-proxy 자동 재시작
- ├── etcd-backup             ← etcd 스냅샷 자동 백업
- ├── argocd                  ← ArgoCD 배포 / GitLab 연동
- └── ingress-nginx           ← Ingress Controller 배포
+ ├── etcd-backup              ← etcd 스냅샷 자동 백업
+ ├── argocd                   ← ArgoCD 배포 / GitLab 연동
+ └── ingress-nginx            ← Ingress Controller 배포
 ```
 
 **운영 관점**  
@@ -205,7 +204,7 @@ slack_webhook_url: "https://hooks.slack.com/services/..."
 gitlab_token: "glpat-..."
 ```
 
-- `slack_webhook_url` — Alertmanager Slack 알림 Webhook 주입  
+- `slack_webhook_url` — Alertmanager Slack 알림 Webhook 주입
 - `gitlab_token` — ArgoCD GitLab Repository 연동 토큰
 
 **운영 관점**  
