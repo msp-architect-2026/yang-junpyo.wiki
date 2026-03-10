@@ -208,6 +208,3 @@ inst.repo=https://192.168.0.101/pub
 | 8 | Ansible AWX 도입 | 높음 | 운영 효율 향상 |
 | 9 | Control Plane HA 구성 | 높음 | 고가용성 확보 |
 
----
-
-> 검증 → [Verification](Verification)
