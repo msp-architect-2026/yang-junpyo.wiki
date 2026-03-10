@@ -11,7 +11,6 @@ Git Push 한 번으로 빌드 → 배포까지 자동화된 CI/CD 파이프라�
 | 서비스 | 접속 주소 | 용도 |
 |--------|-----------|------|
 | GitLab CE | https://192.168.0.112 | 코드 저장소 / CI/CD / Registry |
-| Container Registry | 192.168.0.112:5050 | Docker 이미지 저장 |
 | ArgoCD | http://192.168.0.120:30499 | GitOps 기반 자동 배포 |
 | sample-app | http://192.168.0.120:30080 | 배포 검증용 애플리케이션 |
 
