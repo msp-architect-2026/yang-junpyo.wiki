@@ -209,7 +209,3 @@ Prometheus (192.168.0.120:30860)
 
 > **사람이 해야 할 일은 딱 두 가지 — VM 전원 ON, Git Push**
 
----
-
-> 운영 시나리오 → [Operation-Scenario](Operation-Scenario)  
-> 설계 기획 및 의사결정 → [Design-Planning-and-Architectural-Decision](Design-Planning-and-Architectural-Decision)
