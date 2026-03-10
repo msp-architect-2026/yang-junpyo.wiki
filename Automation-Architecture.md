@@ -337,7 +337,7 @@ Service CIDR Healthcheck 자동 실행
 - 신규 노드 투입 시 `inventory.ini` 1줄 추가 → Playbook 재실행으로 자동 구성
 - 특정 기능만 재적용 시 해당 Playbook 단독 실행 가능
 - 장애 복구 시 `99_reset_recovery.yml` 실행으로 노드 자동 재조인
-- 설정 변경 시 `group_vars/all.yml` 수정 → 재실행으로 전체 반영
+- Slack Webhook URL / GitLab Token 변경 시 `group_vars/all.yml` 수정 → 재실행으로 전체 반영
 
 ---
 
