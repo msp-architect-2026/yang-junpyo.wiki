@@ -309,7 +309,6 @@ nodeExporter:
 **실제 클러스터 상태**
 ```
 monitoring   monitoring-prometheus-node-exporter-4f7sd   1/1   Running
-monitoring   monitoring-prometheus-node-exporter-gw6dn   1/1   Running
 monitoring   monitoring-prometheus-node-exporter-tzjhx   1/1   Running
 monitoring   monitoring-prometheus-node-exporter-vx5bf   1/1   Running
 monitoring   monitoring-prometheus-node-exporter-wd294   1/1   Running
