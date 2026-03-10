@@ -11,7 +11,7 @@
 <h2>📝 2. 기획 문서</h2>
 <ul>
 <li><a href="Problem-Definition">문제 정의</a></li>
-<li><a href="Design-Planning-&-Architectural-Decision">설계 기획 및 아키텍처 의사결정</a></li>
+<li><a href="Design-Planning-and-Architectural-Decision">설계 기획 및 아키텍처 의사결정</a></li>
 <li><a href="System-Flow">시스템 전체 흐름</a></li>
 <li><a href="Operation-Scenario">운영 시나리오</a></li>
 </ul>
@@ -31,7 +31,7 @@
 <h2>🛠 4. 운영</h2>
 <ul>
 <li><a href="Incident-Response">장애 대응 절차서</a></li>
-<li><a href="Backup-&-Recovery">백업 및 복구 전략</a></li>
+<li><a href="Backup-and-Recovery">백업 및 복구 전략</a></li>
 <li><a href="Operational-Policy">운영 정책</a></li>
 <li><a href="Release-Log">릴리즈 기록</a></li>
 </ul>
