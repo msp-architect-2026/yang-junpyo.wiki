@@ -287,16 +287,21 @@ calico-node CrashLoopBackOff 감지 → Pod 자동 삭제 → DaemonSet rollout 
 ---
 
 **Worker 노드 초기화 및 재조인 (99_reset_recovery.yml)**
-```yaml
-# 1. Node 객체 삭제 (Control Plane에서)
-# 2. kubelet 정지
-# 3. kubeadm reset -f
-# 4. CNI config / kubelet 데이터 정리
-# 5. iptables 전체 flush
-# 6. CRI-O / kubelet 재시작
-# 7. kubeadm join 재실행
-# 8. Node Ready 상태 대기 (retries=20, delay=10)
-```
+
+| 순서 | 작업 |
+|------|------|
+| 1 | Node 객체 삭제 (Control Plane에서) |
+| 2 | kubelet 정지 |
+| 3 | kubeadm reset -f |
+| 4 | CNI config / kubelet 데이터 정리 |
+| 5 | iptables 전체 flush |
+| 6 | CRI-O / kubelet 재시작 |
+| 7 | kubeadm join 재실행 (운영 고정 토큰 방식) |
+| 8 | Node Ready 상태 대기 (retries=20, delay=10) |
+| 9 | Service CIDR Healthcheck 자동 실행 |
+
+> **04_worker_join** — `kubeadm token create`로 동적 토큰 생성  
+> **99_reset_recovery** — 운영 고정 토큰 방식으로 즉각 재조인
 ```
 노드 이탈 감지
    │
@@ -307,7 +312,7 @@ Node 객체 삭제 → kubelet 정지 → kubeadm reset -f
 CNI / kubelet 데이터 정리 → iptables flush
    │
    ▼
-CRI-O / kubelet 재시작 → kubeadm join
+CRI-O / kubelet 재시작 → kubeadm join (고정 토큰)
    │
    ▼
 Ready 대기 (최대 200초)
