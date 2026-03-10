@@ -1,201 +1,252 @@
-<h1>💾 9. Storage Architecture</h1>
-<h2>NFS 기반 스토리지 자동 구성 및 Kubernetes 연동</h2>
+# 스토리지 아키텍처
 
-<p>
-본 장에서는 Kubernetes 클러스터에서 사용할 외부 스토리지(NFS) 자동 구성 및 연동 아키텍처를 설명한다.
-</p>
+---
 
-<p>
-단순 수동 NFS 연결이 아닌, Ansible 기반 완전 자동화 및 Kubernetes 연동까지 포함한
-운영형 스토리지 계층을 목표로 설계하였다.
-</p>
+## 1️⃣ 개요
 
-<hr>
+이 프로젝트의 스토리지는 NFS 기반 외부 스토리지 서버로 구성된다.  
+Kubernetes 클러스터와 독립된 VM(192.168.0.155)에서 NFS 서버를 운영해  
+클러스터 장애 시에도 데이터가 보존된다.
 
-<h2>1️⃣ 전체 스토리지 아키텍처 구조</h2>
+nfs-subdir-external-provisioner를 통해 Dynamic Provisioning을 지원하며  
+PVC 요청 시 PV가 자동 생성된다.
 
-<pre>
-NFS Storage Server
-        │
-        ▼
-Ansible 기반 자동 구성
-        │
-        ▼
-Kubernetes Worker Node NFS Client 연결
-        │
-        ▼
-StorageClass 생성
-        │
-        ▼
-PersistentVolumeClaim 생성
-        │
-        ▼
-PersistentVolume 동적 생성
-        │
-        ▼
-Pod Volume Mount
-</pre>
+> 스토리지를 클러스터 외부에 분리한 이유 —  
+> 클러스터를 재구성하거나 초기화해도 NFS 서버의 데이터는 영향을 받지 않는다.
 
-<p>
-외부 NFS 서버를 Kubernetes 클러스터와 연동하여
-Pod에서 사용할 수 있는 영속 스토리지(Persistent Storage)를 제공한다.
-</p>
+---
 
-<hr>
+## 2️⃣ 구성 요소
 
-<h2>2️⃣ NFS 서버 자동 구축 (Ansible 기반)</h2>
+| 구성 요소 | 역할 | 위치 |
+|-----------|------|------|
+| NFS Server | 공유 스토리지 제공 | k8s-storage-1 (192.168.0.155) |
+| NFS Client | NFS 마운트를 위한 nfs-utils 설치 | k8s-control-1 / k8s-worker-1~4 |
+| nfs-subdir-external-provisioner | Dynamic PV 자동 생성 | 클러스터 내부 |
+| StorageClass (nfs-client) | PVC 요청 시 PV 자동 바인딩 | 클러스터 기본값 |
 
-<ul>
-<li>inventory 내 <strong>storageServers</strong> 그룹 정의</li>
-<li><strong>nfs-utils</strong> 패키지 자동 설치</li>
-<li><strong>/nfs</strong> 공유 디렉토리 자동 생성</li>
-<li><strong>/etc/exports</strong> 자동 구성</li>
-<li><strong>nfs-server</strong> 서비스 enable 및 start</li>
-<li><strong>exportfs</strong> 자동 적용</li>
-<li>필요 시 방화벽 및 SELinux 정책 자동 반영</li>
-</ul>
+---
 
-<p>
-Ansible Playbook 실행만으로 NFS 스토리지 서버가 자동 구성되도록 설계하였다.
-</p>
+## 3️⃣ 동작 흐름
+```
+[05_storage_server.yml]
+   └─ nfs-server → /nfs 디렉토리 생성 / exports 설정 / nfs-server 시작
 
-<hr>
+[06_nfs_client.yml]
+   └─ nfs-client → Control Plane + Worker 노드 nfs-utils 설치
 
-<h2>3️⃣ Kubernetes NFS Client 구성</h2>
+[07_storage_dynamic.yml]
+   └─ nfs-dynamic
+         │
+         ├─ Helm 설치
+         ├─ nfs-subdir-external-provisioner 배포
+         │   nfs.server=192.168.0.155
+         │   nfs.path=/nfs
+         │   storageClass.defaultClass=true
+         │
+         ├─ test PVC 생성 (auto-test-pvc / 1Gi / ReadWriteMany)
+         ├─ test Pod 생성 (auto-test-pod / busybox / /data 마운트)
+         └─ PVC Bound 상태 자동 검증 ✅
+```
 
-<ul>
-<li>Worker Node에 <strong>nfs-utils</strong> 패키지 자동 설치</li>
-<li>NFS Client 기반 스토리지 마운트 환경 구성</li>
-<li>Kubernetes Pod에서 외부 NFS 스토리지 접근 가능</li>
-</ul>
+---
 
-<p>
-이를 통해 Kubernetes Worker Node가 NFS 서버에 접근할 수 있는 환경을 준비한다.
-</p>
+아래는 각 구성 요소의 상세 설정이다.
 
-<hr>
+<details>
+<summary><strong>NFS 서버 구성</strong></summary>
 
-<h2>4️⃣ Dynamic Provisioning 구조</h2>
+NFS 서버는 Kubernetes 클러스터 외부 독립 VM(192.168.0.155)에서 운영된다.  
+클러스터와 분리된 구조로 클러스터 재구성 시에도 데이터가 보존된다.
+```yaml
+- name: Install nfs-utils package
+  dnf:
+    name: nfs-utils
+    state: present
 
-<p>
-Kubernetes에서는 StorageClass 기반 Dynamic Provisioning을 사용하여
-PVC 생성 시 자동으로 PersistentVolume이 생성되도록 구성한다.
-</p>
+- name: Create NFS shared directory
+  file:
+    path: /nfs
+    state: directory
+    owner: nobody
+    group: nobody
+    mode: '0777'
 
-<ul>
-<li><strong>nfs-subdir-external-provisioner</strong> 사용</li>
-<li>PVC 요청 시 NFS 서버에 하위 디렉토리 자동 생성</li>
-<li>PersistentVolume 자동 생성</li>
-<li>Pod에서 동적 스토리지 사용 가능</li>
-</ul>
+- name: Configure /etc/exports
+  lineinfile:
+    path: /etc/exports
+    line: "/nfs *(rw,sync,no_subtree_check,no_root_squash)"
+    create: yes
 
-<p>
-이를 통해 수동 PV 생성 없이 자동 스토리지 할당이 가능하도록 구성하였다.
-</p>
+- name: Apply NFS export configuration
+  command: exportfs -ra
+```
 
-<hr>
+**exports 옵션 설명**
 
-<h2>5️⃣ Kubernetes Storage 리소스 구성</h2>
+| 옵션 | 의미 |
+|------|------|
+| rw | 읽기/쓰기 허용 |
+| sync | 데이터 즉시 디스크 동기화 |
+| no_subtree_check | 하위 디렉토리 검사 생략 (성능 향상) |
+| no_root_squash | 클라이언트 root 권한 유지 |
 
-<ul>
-<li>StorageClass 리소스 생성</li>
-<li>PersistentVolumeClaim(PVC) 생성</li>
-<li>PVC 요청에 따라 PersistentVolume(PV) 자동 생성</li>
-<li>Pod에서 Volume Mount</li>
-</ul>
+**운영 관점**  
+NFS 서버가 클러스터 외부에 있어 클러스터를 완전히 초기화해도  
+`/nfs` 디렉토리의 데이터는 그대로 보존된다.  
+클러스터 재구성 후 Dynamic Provisioner만 재배포하면 기존 데이터에 바로 접근 가능하다.
 
-<p>
-StorageClass는 Kubernetes 클러스터에서 사용할 스토리지 정책을 정의하며,
-PVC 요청 시 동적 프로비저닝을 통해 PV가 자동 생성된다.
-</p>
+</details>
 
-<hr>
+<br>
 
-<h2>6️⃣ 볼륨 마운트 검증 전략</h2>
+<details>
+<summary><strong>NFS 클라이언트 구성</strong></summary>
 
-<ul>
-<li>테스트 Pod 자동 배포</li>
-<li>PVC 기반 Volume Mount 확인</li>
-<li>파일 생성 테스트</li>
-<li>데이터 쓰기 및 읽기 검증</li>
-</ul>
+Control Plane과 Worker 노드 전체에 nfs-utils를 설치해 NFS 마운트를 가능하게 한다.  
+Pod이 NFS PV를 마운트하려면 해당 노드에 nfs-utils가 설치되어 있어야 한다.
+```yaml
+- name: Install nfs-utils on worker nodes
+  dnf:
+    name: nfs-utils
+    state: present
+```
 
-<p>
-스토리지 연동이 단순 리소스 생성에 그치지 않고,
-실제 데이터 저장 및 읽기 동작까지 검증하였다.
-</p>
+**대상 노드:** k8s-control-1 / k8s-worker-1 / k8s-worker-2 / k8s-worker-3 / k8s-worker-4
 
-<hr>
+**운영 관점**  
+신규 Worker 노드 투입 시 `06_nfs_client.yml`이 자동으로 nfs-utils를 설치한다.  
+수동으로 패키지를 설치할 필요 없이 Playbook 재실행으로 처리된다.
 
-<h2>7️⃣ 데이터 영속성(Persistence) 검증</h2>
+</details>
 
-<ul>
-<li>Pod 재시작 시 데이터 유지 확인</li>
-<li>Pod 삭제 후 재생성 시 데이터 유지 확인</li>
-<li>클러스터 재구성 이후 PVC 재생성 시 스토리지 재연결 확인</li>
-</ul>
+<br>
 
-<p>
-이를 통해 Kubernetes 환경에서 데이터 영속성이 유지되는 구조임을 검증하였다.
-</p>
+<details>
+<summary><strong>Dynamic Provisioning (Helm)</strong></summary>
 
-<hr>
+nfs-subdir-external-provisioner를 Helm으로 배포해  
+PVC 요청 시 NFS 서버에 디렉토리를 자동 생성하고 PV를 자동 바인딩한다.
+```yaml
+- name: Install NFS dynamic provisioner
+  shell: >
+    helm upgrade --install nfs-provisioner
+    nfs-subdir-external-provisioner/nfs-subdir-external-provisioner
+    --set nfs.server=192.168.0.155
+    --set nfs.path=/nfs
+    --set storageClass.defaultClass=true
+```
 
-<h2>8️⃣ 자동화 및 재현성 보장</h2>
+**StorageClass 구성**
 
-<ul>
-<li>Ansible 기반 전체 스토리지 계층 자동 구축</li>
-<li>Idempotent 보장 (재실행 시 안정성 유지)</li>
-<li>클러스터 재구성 이후 동일 환경 재현 가능</li>
-</ul>
+| 항목 | 값 |
+|------|----|
+| 이름 | nfs-client |
+| Provisioner | nfs-subdir-external-provisioner |
+| ReclaimPolicy | Delete |
+| VolumeBindingMode | Immediate |
+| 기본값 | true (defaultClass) |
 
-<p>
-스토리지 계층 또한 PXE → Ansible → Kubernetes 자동화 흐름에 포함되어
-완전 자동화된 인프라 생명주기를 구성한다.
-</p>
+**실제 클러스터 상태**
+```
+NAME                   PROVISIONER                                                     RECLAIMPOLICY
+nfs-client (default)   cluster.local/nfs-provisioner-nfs-subdir-external-provisioner   Delete
+```
 
-<hr>
+**운영 관점**  
+`storageClass.defaultClass=true`로 설정해 storageClassName을 명시하지 않아도  
+자동으로 nfs-client StorageClass가 적용된다.  
+`helm upgrade --install` 방식으로 이미 설치된 경우 업그레이드로 처리되어 멱등성이 보장된다.
 
-<h2>🔄 전체 스토리지 동작 흐름 요약</h2>
+</details>
 
-<pre>
-Ansible Playbook 실행
-        │
-        ▼
-NFS 서버 자동 구성
-        │
-        ▼
-Worker Node NFS Client 준비
-        │
-        ▼
-StorageClass 생성
-        │
-        ▼
-PVC 생성
-        │
-        ▼
-PV 동적 생성
-        │
-        ▼
-Pod Volume Mount
-        │
-        ▼
-데이터 저장 및 유지
-</pre>
+<br>
 
-<hr>
+<details>
+<summary><strong>PVC 자동 검증</strong></summary>
 
-<h2>🔐 운영 관점 설계 특징</h2>
+Dynamic Provisioner 배포 후 실제 PVC / Pod을 생성해 스토리지 정상 동작을 자동 검증한다.
 
-<ul>
-<li>NFS 스토리지 서버 분리 구성</li>
-<li>Kubernetes Dynamic Provisioning 기반 스토리지 관리</li>
-<li>Ansible 기반 자동화 구성</li>
-<li>데이터 영속성 검증 완료</li>
-<li>운영 환경 적용 가능한 스토리지 구조</li>
-</ul>
+**test-pvc.yaml**
+```yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: auto-test-pvc
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: nfs-client
+  resources:
+    requests:
+      storage: 1Gi
+```
 
-<p>
-본 스토리지 아키텍처는 단순 실습 환경이 아니라
-운영형 Kubernetes 플랫폼의 스토리지 계층으로 설계되었다.
-</p>
+**test-pod.yaml**
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: auto-test-pod
+spec:
+  containers:
+  - name: test-container
+    image: busybox
+    command: ["sh", "-c", "sleep 3600"]
+    volumeMounts:
+    - mountPath: "/data"
+      name: nfs-volume
+  volumes:
+  - name: nfs-volume
+    persistentVolumeClaim:
+      claimName: auto-test-pvc
+```
+```
+PVC 생성 요청 (auto-test-pvc / 1Gi / ReadWriteMany)
+   │
+   ▼
+nfs-subdir-provisioner 감지
+   │  /nfs/{namespace}/{pvc-name} 디렉토리 자동 생성
+   ▼
+PV 자동 생성 → PVC Bound
+   │
+   ▼
+auto-test-pod 생성 → /data 마운트
+   │
+   ▼
+✅ 스토리지 정상 동작 검증 완료
+```
+
+**실제 클러스터 상태**
+```
+NAME                                       CAPACITY   ACCESS MODES   STATUS
+pvc-44b5d8a5-0dcc-49c8-a00e-51097cccc5a3   1Gi        RWX            Bound
+pvc-da14c9b4-1fad-4515-9709-ff6f846a0ea6   1Gi        RWX            Bound
+```
+
+**운영 관점**  
+Playbook 실행 시 스토리지 동작 검증까지 자동으로 완료된다.  
+PVC가 Bound 상태가 되지 않으면 즉시 확인 가능하다.
+
+</details>
+
+---
+
+## 5️⃣ 운영 활용
+
+- PVC 요청 시 별도 작업 없이 NFS 기반 PV 자동 생성
+- 클러스터 재구성 후 `07_storage_dynamic.yml` 재실행으로 Provisioner 자동 복원
+- NFS 서버가 클러스터 외부에 있어 클러스터 초기화 시에도 데이터 보존
+- ReadWriteMany 지원으로 여러 Pod에서 동일 볼륨 동시 접근 가능
+
+---
+
+## 6️⃣ 해결한 문제
+
+| 문제 | 기존 방식 | 도입 후 |
+|------|-----------|---------|
+| PV 수동 생성 | 매번 yaml 작성 후 apply | PVC 요청만으로 PV 자동 생성 |
+| 클러스터 재구성 시 데이터 손실 | 스토리지가 클러스터 내부에 있어 함께 삭제 | 외부 NFS 서버로 데이터 보존 |
+| 스토리지 동작 검증 | 수동 PVC / Pod 생성 후 확인 | Playbook 실행 시 자동 검증 |
+| 다수 Pod 동시 접근 | ReadWriteOnce 제한 | ReadWriteMany로 동시 마운트 가능 |
+
