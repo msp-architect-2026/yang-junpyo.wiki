@@ -351,6 +351,3 @@ Service CIDR Healthcheck 자동 실행
 | 장애 복구 | 수동 reset → 수동 조인 | Playbook 실행으로 자동 복구 |
 | 설정값 관리 | 코드에 하드코딩 | group_vars로 분리 관리 |
 
----
-
-> Kubernetes 클러스터 → [Kubernetes-Cluster-Architecture](Kubernetes-Cluster-Architecture)
