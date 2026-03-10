@@ -1,471 +1,183 @@
-<h1>기술 스택 선정 근거 (Tech Stack Decision)</h1>
-<p>
-본 프로젝트에서 사용된 핵심 기술 스택의 선정 이유를 대안 비교를 통해 설명한다.
-</p>
-<hr>
+# 기술 스택 선정 근거
 
-<h2>🖥 가상화 환경 - VMware 선정</h2>
-<table border="1" cellpadding="8" cellspacing="0">
-<tr>
-<th>항목</th>
-<th>VMware</th>
-<th>VirtualBox</th>
-<th>KVM</th>
-</tr>
-<tr>
-<td>멀티 NIC 구성</td>
-<td>✅ 유연한 네트워크 구성</td>
-<td>⚠️ 제한적</td>
-<td>✅ 가능하나 설정 복잡</td>
-</tr>
-<tr>
-<td>PXE 부팅 지원</td>
-<td>✅ 안정적 지원</td>
-<td>⚠️ 불안정</td>
-<td>✅ 지원</td>
-</tr>
-<tr>
-<td>스냅샷 및 복구</td>
-<td>✅ 직관적 UI 제공</td>
-<td>✅ 지원</td>
-<td>⚠️ CLI 기반</td>
-</tr>
-<tr>
-<td>멀티 노드 운영 안정성</td>
-<td>✅ 높음</td>
-<td>⚠️ 낮음</td>
-<td>✅ 높음</td>
-</tr>
-</table>
-<p>
-멀티 노드 클러스터 환경에서 PXE 부팅 및 네트워크 분리 구성이 안정적으로 지원되는
-VMware를 선정하였다.
-</p>
-<hr>
+> 각 기술은 "온프레미스 환경에서 자동화 가능한가"를 1순위 기준으로 선정했다.  
+> 대안 비교를 통해 선정 이유를 설명한다.
 
-<h2>🐧 운영체제 - Rocky Linux 9 선정</h2>
-<table border="1" cellpadding="8" cellspacing="0">
-<tr>
-<th>항목</th>
-<th>Rocky Linux 9</th>
-<th>Ubuntu 22.04</th>
-<th>CentOS 7</th>
-</tr>
-<tr>
-<td>RHEL 계열 호환성</td>
-<td>✅ 완전 호환</td>
-<td>❌ 계열 상이</td>
-<td>✅ 호환 (지원 종료)</td>
-</tr>
-<tr>
-<td>Kickstart 무인 설치</td>
-<td>✅ 완벽 지원</td>
-<td>⚠️ Preseed 방식 상이</td>
-<td>✅ 지원 (구버전)</td>
-</tr>
-<tr>
-<td>Kubernetes / CRI-O 호환성</td>
-<td>✅ 높음</td>
-<td>✅ 높음</td>
-<td>⚠️ 낮음</td>
-</tr>
-<tr>
-<td>장기 지원(LTS)</td>
-<td>✅ 2032년까지</td>
-<td>✅ 2027년까지</td>
-<td>❌ 2024년 지원 종료</td>
-</tr>
-</table>
-<p>
-CentOS 지원 종료 이후 엔터프라이즈 표준으로 자리잡은 Rocky Linux 9를 선정하였다.
+---
+
+## 📋 선정 요약
+
+| 영역 | 선정 기술 | 핵심 이유 |
+|------|-----------|-----------|
+| 가상화 | VMware | PXE 부팅 안정성, 멀티 NIC 구성 |
+| 운영체제 | Rocky Linux 9 | 엔터프라이즈 표준, Kickstart 완벽 지원 |
+| OS 프로비저닝 | PXE + Kickstart | 완전 무인 설치, 반복 재현성 |
+| 자동화 | Ansible | 에이전트리스, 멱등성, Role 모듈화 |
+| 컨테이너 런타임 | CRI-O | Kubernetes CRI 표준 전용 설계 |
+| CNI | Calico | 네트워크 정책 지원, 멀티 노드 안정성 |
+| 스토리지 | NFS | 독립 노드 분리, 낮은 복잡도 |
+| 모니터링 | Prometheus + Grafana | K8s 네이티브, 온프레미스 무료 운영 |
+| 형상관리 / CI·CD | GitLab | 자체 호스팅, CI/CD + 레지스트리 통합 |
+| GitOps | ArgoCD | Git 단일 소스, 자동 동기화 |
+| Ingress | Nginx Ingress Controller | Bare-metal 지원, 단순 구성 |
+
+---
+
+## 🖥️ 가상화 환경 — VMware 선정
+
+| 항목 | VMware | VirtualBox | KVM |
+|------|--------|------------|-----|
+| 멀티 NIC 구성 | ✅ 유연한 네트워크 구성 | ⚠️ 제한적 | ✅ 가능하나 설정 복잡 |
+| PXE 부팅 지원 | ✅ 안정적 지원 | ⚠️ 불안정 | ✅ 지원 |
+| 스냅샷 및 복구 | ✅ 직관적 UI 제공 | ✅ 지원 | ⚠️ CLI 기반 |
+| 멀티 노드 운영 안정성 | ✅ 높음 | ⚠️ 낮음 | ✅ 높음 |
+
+멀티 노드 클러스터 환경에서 PXE 부팅과 네트워크 분리 구성이 안정적으로 지원되는 VMware를 선정하였다.
+
+---
+
+## 🐧 운영체제 — Rocky Linux 9 선정
+
+| 항목 | Rocky Linux 9 | Ubuntu 22.04 | CentOS 7 |
+|------|---------------|--------------|----------|
+| RHEL 계열 호환성 | ✅ 완전 호환 | ❌ 계열 상이 | ✅ 호환 (지원 종료) |
+| Kickstart 무인 설치 | ✅ 완벽 지원 | ⚠️ Preseed 방식 상이 | ✅ 지원 (구버전) |
+| Kubernetes / CRI-O 호환성 | ✅ 높음 | ✅ 높음 | ⚠️ 낮음 |
+| 장기 지원 (LTS) | ✅ 2032년까지 | ✅ 2027년까지 | ❌ 2024년 지원 종료 |
+
+CentOS 지원 종료 이후 엔터프라이즈 표준으로 자리잡은 Rocky Linux 9를 선정하였다.  
 Kickstart 기반 무인 설치와 Kubernetes 호환성이 본 프로젝트에 최적화된 선택이었다.
-</p>
-<hr>
 
-<h2>🌐 OS 프로비저닝 - PXE 선정</h2>
-<table border="1" cellpadding="8" cellspacing="0">
-<tr>
-<th>항목</th>
-<th>PXE</th>
-<th>USB 수동 설치</th>
-<th>ISO 마운트</th>
-</tr>
-<tr>
-<td>무인 자동 설치</td>
-<td>✅ Kickstart 연동</td>
-<td>❌ 수동 입력 필요</td>
-<td>⚠️ 부분 자동화 가능</td>
-</tr>
-<tr>
-<td>다수 노드 동시 설치</td>
-<td>✅ 가능</td>
-<td>❌ 1대씩 수동</td>
-<td>❌ 1대씩 수동</td>
-</tr>
-<tr>
-<td>반복 재현성</td>
-<td>✅ 동일 결과 보장</td>
-<td>❌ 사람마다 다름</td>
-<td>⚠️ 제한적</td>
-</tr>
-<tr>
-<td>Ansible 연계 자동화</td>
-<td>✅ 설치 후 즉시 연계</td>
-<td>❌ 수동 개입 필요</td>
-<td>⚠️ 제한적</td>
-</tr>
-</table>
-<p>
-노드 재설치 및 클러스터 재구성이 반복되는 환경에서
-서버 전원 인가만으로 OS 설치부터 클러스터 구성까지 완전 자동화가 가능한
-PXE를 선정하였다.
-</p>
-<hr>
+---
 
-<h2>⚙️ 자동화 도구 - Ansible 선정</h2>
-<table border="1" cellpadding="8" cellspacing="0">
-<tr>
-<th>항목</th>
-<th>Ansible</th>
-<th>Shell Script</th>
-<th>Terraform</th>
-<th>Puppet</th>
-<th>Chef</th>
-</tr>
-<tr>
-<td>에이전트 설치 여부</td>
-<td>✅ 불필요 (SSH 기반)</td>
-<td>✅ 불필요</td>
-<td>✅ 불필요</td>
-<td>❌ 에이전트 필요</td>
-<td>❌ 에이전트 필요</td>
-</tr>
-<tr>
-<td>멱등성 보장</td>
-<td>✅ 기본 제공</td>
-<td>❌ 직접 구현 필요</td>
-<td>✅ 기본 제공</td>
-<td>✅ 기본 제공</td>
-<td>✅ 기본 제공</td>
-</tr>
-<tr>
-<td>Role 기반 모듈화</td>
-<td>✅ 구조적 분리 가능</td>
-<td>❌ 어려움</td>
-<td>⚠️ 모듈 단위</td>
-<td>✅ 가능</td>
-<td>✅ 가능</td>
-</tr>
-<tr>
-<td>Kubernetes 구성 자동화</td>
-<td>✅ 최적화</td>
-<td>⚠️ 가능하나 복잡</td>
-<td>⚠️ 인프라 프로비저닝 중심</td>
-<td>⚠️ 가능하나 복잡</td>
-<td>⚠️ 가능하나 복잡</td>
-</tr>
-<tr>
-<td>노드 확장 자동화</td>
-<td>✅ Inventory 추가만으로 가능</td>
-<td>❌ 스크립트 수정 필요</td>
-<td>⚠️ 제한적</td>
-<td>⚠️ 제한적</td>
-<td>⚠️ 제한적</td>
-</tr>
-<tr>
-<td>학습 난이도</td>
-<td>✅ 낮음 (YAML 기반)</td>
-<td>✅ 낮음</td>
-<td>⚠️ 중간</td>
-<td>❌ 높음 (Ruby DSL)</td>
-<td>❌ 높음 (Ruby DSL)</td>
-</tr>
-</table>
-<p>
-에이전트 없이 SSH 기반으로 동작하며, Role 기반 모듈화 구조로
-Kubernetes 클러스터 자동화 및 노드 확장에 최적화된 Ansible을 선정하였다.
-Shell Script 대비 멱등성이 보장되어 반복 실행 시 안정성을 확보할 수 있었다.
-</p>
-<hr>
+## 🌐 OS 프로비저닝 — PXE + Kickstart 선정
 
-<h2>📦 무인 OS 설치 방식 - Kickstart 선정</h2>
-<table border="1" cellpadding="8" cellspacing="0">
-<tr>
-<th>항목</th>
-<th>Kickstart</th>
-<th>Cloud-init</th>
-<th>Preseed</th>
-</tr>
-<tr>
-<td>지원 OS</td>
-<td>✅ RHEL 계열 완벽 지원</td>
-<td>⚠️ 클라우드 환경 중심</td>
-<td>⚠️ Debian 계열 중심</td>
-</tr>
-<tr>
-<td>PXE 연동</td>
-<td>✅ 네이티브 지원</td>
-<td>❌ PXE 연동 복잡</td>
-<td>⚠️ 가능하나 설정 복잡</td>
-</tr>
-<tr>
-<td>무인 설치 지원</td>
-<td>✅ 완전 무인 설치</td>
-<td>⚠️ 부팅 후 초기화 중심</td>
-<td>✅ 가능</td>
-</tr>
-<tr>
-<td>온프레미스 환경 적합성</td>
-<td>✅ 높음</td>
-<td>❌ 클라우드 최적화</td>
-<td>⚠️ 중간</td>
-</tr>
-</table>
-<p>
-Rocky Linux 9 기반 온프레미스 환경에서 PXE와 네이티브로 연동되며
-완전 무인 설치를 지원하는 Kickstart를 선정하였다.
-</p>
-<hr>
+| 항목 | PXE + Kickstart | USB 수동 설치 | ISO 마운트 |
+|------|-----------------|--------------|------------|
+| 무인 자동 설치 | ✅ 완전 무인 | ❌ 수동 입력 필요 | ⚠️ 부분 자동화 |
+| 다수 노드 동시 설치 | ✅ 가능 | ❌ 1대씩 수동 | ❌ 1대씩 수동 |
+| 반복 재현성 | ✅ 동일 결과 보장 | ❌ 매번 결과 다름 | ⚠️ 제한적 |
+| Ansible 연계 자동화 | ✅ 설치 후 즉시 연계 | ❌ 수동 개입 필요 | ⚠️ 제한적 |
 
-<h2>🔧 컨테이너 런타임 - CRI-O 선정</h2>
-<table border="1" cellpadding="8" cellspacing="0">
-<tr>
-<th>항목</th>
-<th>CRI-O</th>
-<th>Docker</th>
-<th>containerd</th>
-</tr>
-<tr>
-<td>Kubernetes CRI 표준 준수</td>
-<td>✅ CRI 전용 설계</td>
-<td>❌ dockershim 제거됨</td>
-<td>✅ 준수</td>
-</tr>
-<tr>
-<td>경량화</td>
-<td>✅ Kubernetes 전용 최적화</td>
-<td>❌ 불필요한 기능 포함</td>
-<td>✅ 경량</td>
-</tr>
-<tr>
-<td>Rocky Linux 호환성</td>
-<td>✅ 높음</td>
-<td>⚠️ 중간</td>
-<td>✅ 높음</td>
-</tr>
-<tr>
-<td>운영 복잡도</td>
-<td>✅ 낮음</td>
-<td>⚠️ 높음</td>
-<td>✅ 낮음</td>
-</tr>
-</table>
-<p>
-Kubernetes 1.24 이후 dockershim이 제거됨에 따라
+노드 재설치 및 클러스터 재구성이 반복되는 환경에서 VM 전원 인가만으로  
+OS 설치부터 클러스터 구성까지 완전 자동화가 가능한 PXE를 선정하였다.  
+RHEL 계열 네이티브 무인 설치 방식인 Kickstart와 조합하여 완전 자동화를 구현했다.
+
+---
+
+## ⚙️ 자동화 도구 — Ansible 선정
+
+| 항목 | Ansible | Shell Script | Terraform | Puppet / Chef |
+|------|---------|-------------|-----------|---------------|
+| 에이전트 설치 여부 | ✅ 불필요 (SSH 기반) | ✅ 불필요 | ✅ 불필요 | ❌ 에이전트 필요 |
+| 멱등성 보장 | ✅ 기본 제공 | ❌ 직접 구현 필요 | ✅ 기본 제공 | ✅ 기본 제공 |
+| Role 기반 모듈화 | ✅ 구조적 분리 가능 | ❌ 어려움 | ⚠️ 모듈 단위 | ✅ 가능 |
+| Kubernetes 구성 자동화 | ✅ 최적화 | ⚠️ 복잡 | ⚠️ 인프라 프로비저닝 중심 | ⚠️ 복잡 |
+| 노드 확장 자동화 | ✅ Inventory 추가만으로 가능 | ❌ 스크립트 수정 필요 | ⚠️ 제한적 | ⚠️ 제한적 |
+| 학습 난이도 | ✅ 낮음 (YAML 기반) | ✅ 낮음 | ⚠️ 중간 | ❌ 높음 (Ruby DSL) |
+
+에이전트 없이 SSH 기반으로 동작하며, Role 기반 모듈화로 Kubernetes 자동화 및 노드 확장에 최적화된 Ansible을 선정하였다.  
+Shell Script 대비 멱등성이 기본 보장되어 부분 실패 후 재실행 시에도 안정성을 확보할 수 있었다.
+
+---
+
+## 🔧 컨테이너 런타임 — CRI-O 선정
+
+| 항목 | CRI-O | Docker | containerd |
+|------|-------|--------|------------|
+| Kubernetes CRI 표준 준수 | ✅ CRI 전용 설계 | ❌ dockershim 제거됨 | ✅ 준수 |
+| 경량화 | ✅ Kubernetes 전용 최적화 | ❌ 불필요한 기능 포함 | ✅ 경량 |
+| Rocky Linux 호환성 | ✅ 높음 | ⚠️ 중간 | ✅ 높음 |
+| 운영 복잡도 | ✅ 낮음 | ⚠️ 높음 | ✅ 낮음 |
+
+Kubernetes 1.24 이후 dockershim이 제거됨에 따라  
 CRI 표준을 완벽히 준수하며 Kubernetes 전용으로 설계된 CRI-O를 선정하였다.
-</p>
-<hr>
 
-<h2>🌐 CNI 플러그인 - Calico 선정</h2>
-<table border="1" cellpadding="8" cellspacing="0">
-<tr>
-<th>항목</th>
-<th>Calico</th>
-<th>Flannel</th>
-<th>Weave</th>
-</tr>
-<tr>
-<td>네트워크 정책(Network Policy)</td>
-<td>✅ 완벽 지원</td>
-<td>❌ 미지원</td>
-<td>⚠️ 제한적</td>
-</tr>
-<tr>
-<td>멀티 노드 환경 안정성</td>
-<td>✅ 높음</td>
-<td>✅ 높음</td>
-<td>⚠️ 중간</td>
-</tr>
-<tr>
-<td>BGP 기반 라우팅</td>
-<td>✅ 지원</td>
-<td>❌ 미지원</td>
-<td>❌ 미지원</td>
-</tr>
-<tr>
-<td>온프레미스 환경 적합성</td>
-<td>✅ 높음</td>
-<td>⚠️ 중간</td>
-<td>⚠️ 중간</td>
-</tr>
-</table>
-<p>
-네트워크 정책 지원 및 온프레미스 멀티 노드 환경에서의 안정성이 검증된
-Calico를 선정하였다.
-</p>
-<hr>
+---
 
-<h2>💾 스토리지 - NFS 선정</h2>
-<table border="1" cellpadding="8" cellspacing="0">
-<tr>
-<th>항목</th>
-<th>NFS</th>
-<th>Ceph</th>
-<th>Longhorn</th>
-</tr>
-<tr>
-<td>구성 복잡도</td>
-<td>✅ 낮음</td>
-<td>❌ 높음</td>
-<td>⚠️ 중간</td>
-</tr>
-<tr>
-<td>온프레미스 환경 적합성</td>
-<td>✅ 높음</td>
-<td>✅ 높음</td>
-<td>✅ 높음</td>
-</tr>
-<tr>
-<td>PersistentVolume 연동</td>
-<td>✅ 지원</td>
-<td>✅ 지원</td>
-<td>✅ 지원</td>
-</tr>
-<tr>
-<td>별도 노드 분리 운영</td>
-<td>✅ 독립 노드 구성 가능</td>
-<td>⚠️ 다수 노드 필요</td>
-<td>⚠️ 클러스터 내부 구성</td>
-</tr>
-</table>
-<p>
-별도 스토리지 노드를 독립적으로 구성하여 클러스터와 분리 운영이 가능하고
-구성 복잡도가 낮은 NFS를 선정하였다.
-</p>
-<hr>
+## 🌐 CNI 플러그인 — Calico 선정
 
-<h2>📊 모니터링 - Prometheus + Grafana 선정</h2>
-<table border="1" cellpadding="8" cellspacing="0">
-<tr>
-<th>항목</th>
-<th>Prometheus + Grafana</th>
-<th>ELK Stack</th>
-<th>Datadog</th>
-</tr>
-<tr>
-<td>Kubernetes 네이티브 연동</td>
-<td>✅ 완벽 지원</td>
-<td>⚠️ 추가 설정 필요</td>
-<td>✅ 지원</td>
-</tr>
-<tr>
-<td>온프레미스 환경 적합성</td>
-<td>✅ 높음</td>
-<td>✅ 높음</td>
-<td>❌ SaaS 중심</td>
-</tr>
-<tr>
-<td>비용</td>
-<td>✅ 무료 오픈소스</td>
-<td>✅ 무료 오픈소스</td>
-<td>❌ 유료</td>
-</tr>
-<tr>
-<td>메트릭 수집 및 시각화</td>
-<td>✅ 최적화</td>
-<td>⚠️ 로그 중심</td>
-<td>✅ 지원</td>
-</tr>
-</table>
-<p>
-Kubernetes 네이티브 메트릭 수집에 최적화되어 있으며
-온프레미스 환경에서 무료로 운영 가능한 Prometheus + Grafana 조합을 선정하였다.
-</p>
-<hr>
+| 항목 | Calico | Flannel | Weave |
+|------|--------|---------|-------|
+| 네트워크 정책 (Network Policy) | ✅ 완벽 지원 | ❌ 미지원 | ⚠️ 제한적 |
+| 멀티 노드 환경 안정성 | ✅ 높음 | ✅ 높음 | ⚠️ 중간 |
+| BGP 기반 라우팅 | ✅ 지원 | ❌ 미지원 | ❌ 미지원 |
+| 온프레미스 환경 적합성 | ✅ 높음 | ⚠️ 중간 | ⚠️ 중간 |
 
-<h2>🔧 형상관리 / CI CD - GitLab 선정</h2>
-<table border="1" cellpadding="8" cellspacing="0">
-<tr>
-<th>항목</th>
-<th>GitLab</th>
-<th>GitHub</th>
-<th>Jenkins</th>
-</tr>
-<tr>
-<td>온프레미스 자체 호스팅</td>
-<td>✅ 지원</td>
-<td>❌ 클라우드 중심</td>
-<td>✅ 지원</td>
-</tr>
-<tr>
-<td>CI/CD 내장</td>
-<td>✅ 기본 내장</td>
-<td>⚠️ GitHub Actions</td>
-<td>✅ 전용 CI/CD</td>
-</tr>
-<tr>
-<td>컨테이너 레지스트리 내장</td>
-<td>✅ 기본 내장</td>
-<td>⚠️ GitHub Packages</td>
-<td>❌ 별도 구성 필요</td>
-</tr>
-<tr>
-<td>Kubernetes 연동</td>
-<td>✅ GitLab Runner 지원</td>
-<td>⚠️ 추가 설정 필요</td>
-<td>✅ 플러그인 지원</td>
-</tr>
-</table>
-<p>
-온프레미스 환경에서 형상관리, CI/CD, 컨테이너 레지스트리를 단일 플랫폼으로
-운영할 수 있는 GitLab을 선정하였다.
-</p>
-<hr>
+네트워크 정책 지원 및 온프레미스 멀티 노드 환경에서의 안정성이 검증된 Calico를 선정하였다.
 
-<h2>📊 기술 스택 선정 요약</h2>
-<table border="1" cellpadding="8" cellspacing="0">
-<tr>
-<th>기술</th>
-<th>선정 이유</th>
-</tr>
-<tr>
-<td>VMware</td>
-<td>멀티 NIC 및 PXE 부팅 지원, 멀티 노드 운영 안정성</td>
-</tr>
-<tr>
-<td>Rocky Linux 9</td>
-<td>엔터프라이즈 표준, Kickstart 무인 설치, Kubernetes 호환성</td>
-</tr>
-<tr>
-<td>PXE</td>
-<td>완전 무인 OS 프로비저닝, 다수 노드 동시 설치, 반복 재현성</td>
-</tr>
-<tr>
-<td>Kickstart</td>
-<td>RHEL 계열 완벽 지원, PXE 네이티브 연동, 온프레미스 최적화</td>
-</tr>
-<tr>
-<td>Ansible</td>
-<td>에이전트리스, 멱등성 보장, Role 기반 모듈화, 노드 확장 자동화</td>
-</tr>
-<tr>
-<td>CRI-O</td>
-<td>Kubernetes CRI 표준 준수, 경량화, Rocky Linux 호환성</td>
-</tr>
-<tr>
-<td>Calico</td>
-<td>네트워크 정책 지원, 온프레미스 멀티 노드 안정성</td>
-</tr>
-<tr>
-<td>NFS</td>
-<td>독립 스토리지 노드 구성, PersistentVolume 연동, 낮은 복잡도</td>
-</tr>
-<tr>
-<td>Prometheus + Grafana</td>
-<td>Kubernetes 네이티브 메트릭, 온프레미스 무료 운영</td>
-</tr>
-<tr>
-<td>GitLab</td>
-<td>온프레미스 자체 호스팅, CI/CD 및 컨테이너 레지스트리 통합</td>
-</tr>
-</table>
+---
+
+## 💾 스토리지 — NFS 선정
+
+| 항목 | NFS | Ceph | Longhorn |
+|------|-----|------|----------|
+| 구성 복잡도 | ✅ 낮음 | ❌ 높음 | ⚠️ 중간 |
+| 온프레미스 환경 적합성 | ✅ 높음 | ✅ 높음 | ✅ 높음 |
+| PersistentVolume 연동 | ✅ 지원 | ✅ 지원 | ✅ 지원 |
+| 별도 노드 분리 운영 | ✅ 독립 노드 구성 가능 | ⚠️ 다수 노드 필요 | ⚠️ 클러스터 내부 구성 |
+
+별도 스토리지 노드를 클러스터와 독립적으로 구성할 수 있고  
+구성 복잡도가 낮아 자동화 적용이 용이한 NFS를 선정하였다.
+
+---
+
+## 📊 모니터링 — Prometheus + Grafana 선정
+
+| 항목 | Prometheus + Grafana | ELK Stack | Datadog |
+|------|---------------------|-----------|---------|
+| Kubernetes 네이티브 연동 | ✅ 완벽 지원 | ⚠️ 추가 설정 필요 | ✅ 지원 |
+| 온프레미스 환경 적합성 | ✅ 높음 | ✅ 높음 | ❌ SaaS 중심 |
+| 비용 | ✅ 무료 오픈소스 | ✅ 무료 오픈소스 | ❌ 유료 |
+| 메트릭 수집 및 시각화 | ✅ 최적화 | ⚠️ 로그 중심 | ✅ 지원 |
+| Slack 알림 연동 | ✅ Alertmanager 기본 제공 | ⚠️ 추가 설정 필요 | ✅ 지원 |
+
+Kubernetes 네이티브 메트릭 수집에 최적화되어 있으며  
+온프레미스 환경에서 무료로 운영 가능한 Prometheus + Grafana 조합을 선정하였다.  
+Alertmanager를 통한 Slack 실시간 알림 연동으로 운영 관측 환경을 구축하였다.
+
+---
+
+## 🦊 형상관리 / CI·CD — GitLab 선정
+
+| 항목 | GitLab | GitHub | Jenkins |
+|------|--------|--------|---------|
+| 온프레미스 자체 호스팅 | ✅ 지원 | ❌ 클라우드 중심 | ✅ 지원 |
+| CI/CD 내장 | ✅ 기본 내장 | ⚠️ GitHub Actions | ✅ 전용 CI/CD |
+| 컨테이너 레지스트리 내장 | ✅ 기본 내장 | ⚠️ GitHub Packages | ❌ 별도 구성 필요 |
+| Kubernetes 연동 | ✅ GitLab Runner 지원 | ⚠️ 추가 설정 필요 | ✅ 플러그인 지원 |
+
+온프레미스 환경에서 형상관리, CI/CD, 컨테이너 레지스트리를  
+단일 플랫폼으로 운영할 수 있는 GitLab을 선정하였다.  
+외부 인터넷 없이 완결된 개발 → 빌드 → 배포 파이프라인을 구성할 수 있었다.
+
+---
+
+## 🔁 GitOps — ArgoCD 선정
+
+| 항목 | ArgoCD | Flux | Spinnaker |
+|------|--------|------|-----------|
+| Git 단일 소스 동기화 | ✅ 기본 설계 | ✅ 지원 | ⚠️ 제한적 |
+| Web UI 제공 | ✅ 직관적 UI | ❌ CLI 중심 | ✅ 지원 |
+| GitLab 연동 | ✅ 지원 | ✅ 지원 | ⚠️ 복잡 |
+| 설치 및 운영 복잡도 | ✅ 낮음 | ⚠️ 중간 | ❌ 높음 |
+| 온프레미스 적합성 | ✅ 높음 | ✅ 높음 | ⚠️ 중간 |
+
+Git 저장소를 단일 소스로 클러스터 상태를 자동 동기화하는 GitOps 패턴 구현에  
+설치 복잡도가 낮고 직관적인 Web UI를 제공하는 ArgoCD를 선정하였다.  
+GitLab 레포지토리와 연동하여 코드 변경 시 자동 배포 파이프라인을 완성하였다.
+
+---
+
+## 🌐 Ingress Controller — Nginx Ingress Controller 선정
+
+| 항목 | Nginx Ingress Controller | Traefik | HAProxy |
+|------|--------------------------|---------|---------|
+| Bare-metal 지원 | ✅ NodePort / hostNetwork 지원 | ✅ 지원 | ⚠️ 복잡 |
+| 설치 및 운영 복잡도 | ✅ 낮음 | ✅ 낮음 | ❌ 높음 |
+| Kubernetes 공식 지원 | ✅ 공식 프로젝트 | ⚠️ 서드파티 | ⚠️ 서드파티 |
+| 커뮤니티 및 레퍼런스 | ✅ 풍부 | ✅ 풍부 | ⚠️ 제한적 |
+| SSL Termination | ✅ 지원 | ✅ 지원 | ✅ 지원 |
+
+클라우드 로드밸런서 없이 Bare-metal 환경에서 NodePort 방식으로 동작하며  
+Kubernetes 공식 프로젝트로 레퍼런스가 풍부한 Nginx Ingress Controller를 선정하였다.
