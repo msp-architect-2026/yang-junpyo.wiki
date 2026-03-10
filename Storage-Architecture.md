@@ -1,59 +1,52 @@
-# 모니터링 및 관측
+# 스토리지 아키텍처
 
 ---
 
 ## 1️⃣ 개요
 
-이 프로젝트의 모니터링은 kube-prometheus-stack 기반으로 구성된다.  
-Prometheus / Grafana / Alertmanager / Node Exporter가 단일 Helm 차트로 배포되며  
-클러스터 상태를 실시간으로 관측하고 장애 발생 시 Slack으로 즉시 알림을 전송한다.
+이 프로젝트의 스토리지는 NFS 기반 외부 스토리지 서버로 구성된다.  
+Kubernetes 클러스터와 독립된 VM(192.168.0.155)에서 NFS 서버를 운영해  
+클러스터 장애 시에도 데이터가 보존된다.
 
-| 서비스 | 접속 주소 | 용도 |
-|--------|-----------|------|
-| Prometheus | http://192.168.0.120:30860 | 메트릭 수집 및 쿼리 |
-| Grafana | http://192.168.0.120:30300 | 대시보드 시각화 |
-| Alertmanager | http://192.168.0.120:31257 | 알림 규칙 관리 및 발송 |
+nfs-subdir-external-provisioner를 통해 Dynamic Provisioning을 지원하며  
+PVC 요청 시 PV가 자동 생성된다.
 
-> 장애 발생 시 사람이 직접 확인하기 전에 Slack으로 실시간 알림이 전송된다.  
-> 모니터링이 없으면 Pod가 죽어도, 노드가 NotReady가 돼도 아무도 모른다.
+> 스토리지를 클러스터 외부에 분리한 이유 —  
+> 클러스터를 재구성하거나 초기화해도 NFS 서버의 데이터는 영향을 받지 않는다.
 
 ---
 
 ## 2️⃣ 구성 요소
 
-| 구성 요소 | 역할 | 배포 방식 |
-|-----------|------|-----------|
-| Prometheus | 메트릭 수집 / 저장 / 쿼리 | kube-prometheus-stack Helm |
-| Grafana | 대시보드 시각화 | kube-prometheus-stack Helm |
-| Alertmanager | 알림 규칙 평가 / Slack 발송 | kube-prometheus-stack Helm |
-| Node Exporter | 노드 리소스 메트릭 수집 | DaemonSet |
-| kube-state-metrics | K8s 오브젝트 상태 메트릭 수집 | Deployment |
-| PrometheusRule | 커스텀 알림 규칙 정의 | kubectl apply |
+| 구성 요소 | 역할 | 위치 |
+|-----------|------|------|
+| NFS Server | 공유 스토리지 제공 | k8s-storage-1 (192.168.0.155) |
+| NFS Client | NFS 마운트를 위한 nfs-utils 설치 | k8s-control-1 / k8s-worker-1~4 |
+| nfs-subdir-external-provisioner | Dynamic PV 자동 생성 | 클러스터 내부 |
+| StorageClass (nfs-client) | PVC 요청 시 PV 자동 바인딩 | 클러스터 기본값 |
 
 ---
 
 ## 3️⃣ 동작 흐름
 ```
-[11_monitoring.yml]
-   │
-   ├─ monitoring-stack
-   │   ├─ Helm 설치
-   │   ├─ monitoring 네임스페이스 생성
-   │   ├─ values.yaml.j2 → /tmp/monitoring-values.yaml (Jinja2 렌더링)
-   │   │   slack_webhook_url 자동 주입
-   │   ├─ kube-prometheus-stack Helm 배포
-   │   └─ 모니터링 Pod 8개 이상 Running 검증
-   │
-   └─ monitoring-alerts
-       ├─ PrometheusRule 매니페스트 생성
-       └─ kubectl apply
+[05_storage_server.yml]
+   └─ nfs-server → /nfs 디렉토리 생성 / exports 설정 / nfs-server 시작
 
-[11-1_monitoring-alerts.yml]
-   └─ monitoring-alerts (알림 규칙 단독 재적용)
+[06_nfs_client.yml]
+   └─ nfs-client → Control Plane + Worker 노드 nfs-utils 설치
 
-메트릭 수집 흐름
-Node Exporter (DaemonSet) → Prometheus → Grafana 대시보드
-                                       → Alertmanager → Slack #qwe
+[07_storage_dynamic.yml]
+   └─ nfs-dynamic
+         │
+         ├─ Helm 설치
+         ├─ nfs-subdir-external-provisioner 배포
+         │   nfs.server=192.168.0.155
+         │   nfs.path=/nfs
+         │   storageClass.defaultClass=true
+         │
+         ├─ test PVC 생성 (auto-test-pvc / 1Gi / ReadWriteMany)
+         ├─ test Pod 생성 (auto-test-pod / busybox / /data 마운트)
+         └─ PVC Bound 상태 자동 검증 ✅
 ```
 
 ---
@@ -61,263 +54,179 @@ Node Exporter (DaemonSet) → Prometheus → Grafana 대시보드
 아래는 각 구성 요소의 상세 설정이다.
 
 <details>
-<summary><strong>kube-prometheus-stack 배포</strong></summary>
+<summary><strong>NFS 서버 구성</strong></summary>
 
-kube-prometheus-stack은 Prometheus / Grafana / Alertmanager / Node Exporter를  
-단일 Helm 차트로 배포하는 모니터링 통합 패키지다.
+NFS 서버는 Kubernetes 클러스터 외부 독립 VM(192.168.0.155)에서 운영된다.  
+클러스터와 분리된 구조로 클러스터 재구성 시에도 데이터가 보존된다.
 ```yaml
-- name: Deploy kube-prometheus-stack
-  shell: |
-    helm upgrade --install monitoring prometheus-community/kube-prometheus-stack \
-      --namespace monitoring \
-      --values /tmp/monitoring-values.yaml \
-      --wait \
-      --timeout 10m
+- name: Install nfs-utils package
+  dnf:
+    name: nfs-utils
+    state: present
+
+- name: Create NFS shared directory
+  file:
+    path: /nfs
+    state: directory
+    owner: nobody
+    group: nobody
+    mode: '0777'
+
+- name: Configure /etc/exports
+  lineinfile:
+    path: /etc/exports
+    line: "/nfs *(rw,sync,no_subtree_check,no_root_squash)"
+    create: yes
+
+- name: Apply NFS export configuration
+  command: exportfs -ra
 ```
 
-- `--wait` — 모든 Pod이 Ready 상태가 될 때까지 대기
-- `--timeout 10m` — 10분 내 배포 완료 강제
-- `helm upgrade --install` — 이미 배포된 경우 업그레이드, 멱등성 보장
+**exports 옵션 설명**
 
-**배포 후 자동 검증**
-```yaml
-- name: Verify monitoring pods
-  shell: kubectl get pods -n monitoring --field-selector=status.phase=Running | grep -v NAME | wc -l
-  register: pod_count
-
-- name: Assert monitoring pods are running
-  assert:
-    that: pod_count.stdout | int >= 8
-    msg: "모니터링 Pod가 정상 실행되지 않았습니다."
-```
+| 옵션 | 의미 |
+|------|------|
+| rw | 읽기/쓰기 허용 |
+| sync | 데이터 즉시 디스크 동기화 |
+| no_subtree_check | 하위 디렉토리 검사 생략 (성능 향상) |
+| no_root_squash | 클라이언트 root 권한 유지 |
 
 **운영 관점**  
-배포 후 Running 상태 Pod이 8개 미만이면 즉시 Playbook이 실패 처리된다.  
-모니터링이 정상 구성되지 않은 상태로 다음 단계로 넘어가는 것을 방지한다.
+NFS 서버가 클러스터 외부에 있어 클러스터를 완전히 초기화해도  
+`/nfs` 디렉토리의 데이터는 그대로 보존된다.  
+클러스터 재구성 후 Dynamic Provisioner만 재배포하면 기존 데이터에 바로 접근 가능하다.
 
 </details>
 
 <br>
 
 <details>
-<summary><strong>Prometheus 구성</strong></summary>
+<summary><strong>NFS 클라이언트 구성</strong></summary>
 
-Prometheus는 클러스터 전체 메트릭을 수집하고 저장한다.  
-Node Exporter / kube-state-metrics / etcd / kube-apiserver 등  
-클러스터 내 모든 컴포넌트의 메트릭을 자동으로 수집한다.
+Control Plane과 Worker 노드 전체에 nfs-utils를 설치해 NFS 마운트를 가능하게 한다.  
+Pod이 NFS PV를 마운트하려면 해당 노드에 nfs-utils가 설치되어 있어야 한다.
 ```yaml
-prometheus:
-  service:
-    type: NodePort
-    nodePort: 30860
-  prometheusSpec:
-    retention: 7d
-    resources:
-      requests:
-        memory: 256Mi
-        cpu: 100m
+- name: Install nfs-utils on worker nodes
+  dnf:
+    name: nfs-utils
+    state: present
 ```
 
-| 항목 | 값 | 의미 |
-|------|-----|------|
-| NodePort | 30860 | 외부 접속 포트 |
-| retention | 7d | 메트릭 7일 보존 |
-| memory request | 256Mi | 최소 메모리 보장 |
-| cpu request | 100m | 최소 CPU 보장 |
+**대상 노드:** k8s-control-1 / k8s-worker-1 / k8s-worker-2 / k8s-worker-3 / k8s-worker-4
 
 **운영 관점**  
-retention 7d로 설정해 7일치 메트릭을 보존한다.  
-장애 발생 후 소급해서 원인을 분석할 때 활용할 수 있다.
+신규 Worker 노드 투입 시 `06_nfs_client.yml`이 자동으로 nfs-utils를 설치한다.  
+수동으로 패키지를 설치할 필요 없이 Playbook 재실행으로 처리된다.
 
 </details>
 
 <br>
 
 <details>
-<summary><strong>Grafana 구성</strong></summary>
+<summary><strong>Dynamic Provisioning (Helm)</strong></summary>
 
-Grafana는 Prometheus 메트릭을 시각화하는 대시보드 도구다.  
-kube-prometheus-stack 배포 시 Prometheus가 기본 데이터소스로 자동 연결된다.
+nfs-subdir-external-provisioner를 Helm으로 배포해  
+PVC 요청 시 NFS 서버에 디렉토리를 자동 생성하고 PV를 자동 바인딩한다.
 ```yaml
-grafana:
-  adminPassword: "{{ grafana_admin_password | default('admin') }}"
-  service:
-    type: NodePort
-    nodePort: 30300
+- name: Install NFS dynamic provisioner
+  shell: >
+    helm upgrade --install nfs-provisioner
+    nfs-subdir-external-provisioner/nfs-subdir-external-provisioner
+    --set nfs.server=192.168.0.155
+    --set nfs.path=/nfs
+    --set storageClass.defaultClass=true
 ```
+
+**StorageClass 구성**
 
 | 항목 | 값 |
 |------|----|
-| NodePort | 30300 |
-| 초기 비밀번호 | admin (변경 권장) |
-
-**Grafana 비밀번호 자동 출력**
-```yaml
-- name: Get Grafana admin password
-  shell: kubectl get secret -n monitoring monitoring-grafana -o jsonpath='{.data.admin-password}' | base64 -d
-  register: grafana_password
-
-- name: Show Grafana admin password
-  debug:
-    msg: "Grafana 관리자 비밀번호: {{ grafana_password.stdout }}"
-```
-
-**운영 관점**  
-Playbook 실행 완료 후 Grafana 비밀번호가 자동으로 출력된다.  
-별도로 Secret을 조회할 필요 없이 바로 로그인 가능하다.
-
-</details>
-
-<br>
-
-<details>
-<summary><strong>Alertmanager + Slack 알림</strong></summary>
-
-Alertmanager는 Prometheus 알림 규칙을 평가하고  
-조건 충족 시 Slack #qwe 채널로 실시간 알림을 전송한다.
-
-**Slack Webhook 자동 주입 (Jinja2)**
-
-`group_vars/all.yml`의 `slack_webhook_url`이  
-`values.yaml.j2` 템플릿에 자동으로 주입된다.
-```yaml
-alertmanager:
-  service:
-    type: NodePort
-    nodePort: 31257
-  config:
-    global:
-      resolve_timeout: 1m
-    route:
-      group_by: ['alertname']
-      group_wait: 1m
-      group_interval: 1m
-      repeat_interval: 1m
-      receiver: 'slack-notifications'
-      routes:
-      - matchers:
-        - alertname = "Watchdog"
-        receiver: "null"
-    receivers:
-    - name: 'slack-notifications'
-      slack_configs:
-      - api_url: '{{ slack_webhook_url }}'
-        channel: '#qwe'
-        send_resolved: true
-```
-
-**Slack 알림 형식**
-```
-🔴 [장애 발생] NodeHighCPUUsage
-심각도: warning
-내용: High CPU usage detected
-상세: Node CPU usage is above 80% for more than 2 minutes.
-
-✅ [장애 해소] NodeHighCPUUsage
-```
-
-**운영 관점**  
-`send_resolved: true`로 설정해 장애 해소 시에도 알림이 전송된다.  
-Watchdog 알림은 `null` receiver로 라우팅해 불필요한 알림을 차단했다.  
-Slack Webhook URL이 변경될 경우 `group_vars/all.yml`만 수정하고  
-Playbook을 재실행하면 자동 반영된다.
-
-</details>
-
-<br>
-
-<details>
-<summary><strong>PrometheusRule (커스텀 알림 규칙)</strong></summary>
-
-PrometheusRule CRD로 커스텀 알림 규칙을 정의하고 Prometheus에 자동 적용한다.
-```yaml
-apiVersion: monitoring.coreos.com/v1
-kind: PrometheusRule
-metadata:
-  name: custom-node-alerts
-  namespace: monitoring
-  labels:
-    release: monitoring
-spec:
-  groups:
-  - name: node-alerts
-    rules:
-    - alert: NodeHighCPUUsage
-      expr: (100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[2m])) * 100)) > 80
-      for: 1m
-      labels:
-        severity: warning
-      annotations:
-        summary: "High CPU usage detected"
-        description: "Node CPU usage is above 80% for more than 2 minutes."
-
-    - alert: NodeHighMemoryUsage
-      expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 85
-      for: 1m
-      labels:
-        severity: warning
-      annotations:
-        summary: "High Memory usage detected"
-        description: "Node Memory usage is above 85% for more than 2 minutes."
-
-    - alert: PodCrashLooping
-      expr: rate(kube_pod_container_status_restarts_total[5m]) * 300 > 1
-      for: 1m
-      labels:
-        severity: critical
-      annotations:
-        summary: "Pod is crash looping"
-        description: "Pod {{ $labels.pod }} in namespace {{ $labels.namespace }} is crash looping."
-```
-
-**알림 규칙 요약**
-
-| 알림 | 조건 | 지속 시간 | 심각도 |
-|------|------|-----------|--------|
-| NodeHighCPUUsage | CPU > 80% | 1분 | warning |
-| NodeHighMemoryUsage | Memory > 85% | 1분 | warning |
-| PodCrashLooping | restart rate 초과 | 1분 | critical |
-
-**운영 관점**  
-`labels.release: monitoring`이 설정되어야 Prometheus Operator가  
-해당 PrometheusRule을 자동으로 감지하고 적용한다.  
-알림 규칙만 변경할 경우 `11-1_monitoring-alerts.yml`을 단독 실행하면 된다.
-
-</details>
-
-<br>
-
-<details>
-<summary><strong>Node Exporter</strong></summary>
-
-Node Exporter는 각 노드의 CPU / Memory / Disk / Network 메트릭을 수집한다.  
-DaemonSet으로 배포되어 모든 노드에 자동으로 실행된다.
-```yaml
-nodeExporter:
-  enabled: true
-```
-
-**수집 메트릭 예시**
-
-| 메트릭 | 설명 |
-|--------|------|
-| node_cpu_seconds_total | CPU 사용 시간 |
-| node_memory_MemAvailable_bytes | 사용 가능한 메모리 |
-| node_filesystem_avail_bytes | 디스크 여유 공간 |
-| node_network_receive_bytes_total | 네트워크 수신 바이트 |
+| 이름 | nfs-client |
+| Provisioner | nfs-subdir-external-provisioner |
+| ReclaimPolicy | Delete |
+| VolumeBindingMode | Immediate |
+| 기본값 | true (defaultClass) |
 
 **실제 클러스터 상태**
 ```
-monitoring   monitoring-prometheus-node-exporter-4f7sd   1/1   Running
-monitoring   monitoring-prometheus-node-exporter-tzjhx   1/1   Running
-monitoring   monitoring-prometheus-node-exporter-vx5bf   1/1   Running
-monitoring   monitoring-prometheus-node-exporter-wd294   1/1   Running
-monitoring   monitoring-prometheus-node-exporter-xvkp6   1/1   Running
+NAME                   PROVISIONER                                                     RECLAIMPOLICY
+nfs-client (default)   cluster.local/nfs-provisioner-nfs-subdir-external-provisioner   Delete
 ```
 
 **운영 관점**  
-신규 Worker 노드 투입 시 DaemonSet이 자동으로 해당 노드에 Node Exporter를 배포한다.  
-별도 설정 없이 새 노드의 메트릭이 자동으로 수집된다.
+`storageClass.defaultClass=true`로 설정해 storageClassName을 명시하지 않아도  
+자동으로 nfs-client StorageClass가 적용된다.  
+`helm upgrade --install` 방식으로 이미 설치된 경우 업그레이드로 처리되어 멱등성이 보장된다.
+
+</details>
+
+<br>
+
+<details>
+<summary><strong>PVC 자동 검증</strong></summary>
+
+Dynamic Provisioner 배포 후 실제 PVC / Pod을 생성해 스토리지 정상 동작을 자동 검증한다.
+
+**test-pvc.yaml**
+```yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: auto-test-pvc
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: nfs-client
+  resources:
+    requests:
+      storage: 1Gi
+```
+
+**test-pod.yaml**
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: auto-test-pod
+spec:
+  containers:
+  - name: test-container
+    image: busybox
+    command: ["sh", "-c", "sleep 3600"]
+    volumeMounts:
+    - mountPath: "/data"
+      name: nfs-volume
+  volumes:
+  - name: nfs-volume
+    persistentVolumeClaim:
+      claimName: auto-test-pvc
+```
+```
+PVC 생성 요청 (auto-test-pvc / 1Gi / ReadWriteMany)
+   │
+   ▼
+nfs-subdir-provisioner 감지
+   │  /nfs/{namespace}/{pvc-name} 디렉토리 자동 생성
+   ▼
+PV 자동 생성 → PVC Bound
+   │
+   ▼
+auto-test-pod 생성 → /data 마운트
+   │
+   ▼
+✅ 스토리지 정상 동작 검증 완료
+```
+
+**실제 클러스터 상태**
+```
+NAME                                       CAPACITY   ACCESS MODES   STATUS
+pvc-44b5d8a5-0dcc-49c8-a00e-51097cccc5a3   1Gi        RWX            Bound
+pvc-da14c9b4-1fad-4515-9709-ff6f846a0ea6   1Gi        RWX            Bound
+```
+
+**운영 관점**  
+Playbook 실행 시 스토리지 동작 검증까지 자동으로 완료된다.  
+PVC가 Bound 상태가 되지 않으면 즉시 확인 가능하다.
 
 </details>
 
@@ -325,11 +234,10 @@ monitoring   monitoring-prometheus-node-exporter-xvkp6   1/1   Running
 
 ## 5️⃣ 운영 활용
 
-- 노드 리소스 이상 감지 시 Slack #qwe 실시간 알림 수신
-- Grafana :30300 대시보드로 클러스터 전체 상태 실시간 확인
-- Prometheus :30860에서 직접 PromQL 쿼리로 메트릭 분석
-- 알림 규칙 변경 시 `11-1_monitoring-alerts.yml` 단독 실행으로 즉시 반영
-- 신규 노드 투입 시 Node Exporter 자동 배포로 메트릭 자동 수집
+- PVC 요청 시 별도 작업 없이 NFS 기반 PV 자동 생성
+- 클러스터 재구성 후 `07_storage_dynamic.yml` 재실행으로 Provisioner 자동 복원
+- NFS 서버가 클러스터 외부에 있어 클러스터 초기화 시에도 데이터 보존
+- ReadWriteMany 지원으로 여러 Pod에서 동일 볼륨 동시 접근 가능
 
 ---
 
@@ -337,9 +245,11 @@ monitoring   monitoring-prometheus-node-exporter-xvkp6   1/1   Running
 
 | 문제 | 기존 방식 | 도입 후 |
 |------|-----------|---------|
-| 장애 인지 지연 | 직접 확인 전까지 모름 | Slack 실시간 알림 |
-| 클러스터 상태 파악 | kubectl 직접 실행 | Grafana 대시보드 실시간 시각화 |
-| 알림 규칙 관리 | 없음 | PrometheusRule CRD로 코드 관리 |
-| 장애 해소 확인 | 수동 확인 | Slack 장애 해소 알림 자동 수신 |
-| 신규 노드 모니터링 | 수동 설정 필요 | DaemonSet 자동 배포 |
+| PV 수동 생성 | 매번 yaml 작성 후 apply | PVC 요청만으로 PV 자동 생성 |
+| 클러스터 재구성 시 데이터 손실 | 스토리지가 클러스터 내부에 있어 함께 삭제 | 외부 NFS 서버로 데이터 보존 |
+| 스토리지 동작 검증 | 수동 PVC / Pod 생성 후 확인 | Playbook 실행 시 자동 검증 |
+| 다수 Pod 동시 접근 | ReadWriteOnce 제한 | ReadWriteMany로 동시 마운트 가능 |
 
+---
+
+> 모니터링 및 관측 → [Monitoring-Architecture](Monitoring-Architecture)
