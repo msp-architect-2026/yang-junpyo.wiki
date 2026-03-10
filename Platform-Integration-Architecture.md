@@ -22,25 +22,18 @@
 ---
 
 ## 2️⃣ 플랫폼 통합 흐름
-
-**PROVISIONING FLOW**
 ```
+PROVISIONING FLOW
 Power ON → PXE 부팅 → Rocky Linux 자동 설치 → Ansible 자동 구성 → ✅ Platform Ready
-```
 
-**CI/CD + GitOps FLOW**
-```
+CI/CD + GitOps FLOW
 Git Push → GitLab CI → Kaniko 빌드 → Registry Push → ArgoCD 감지 → Helm 배포 → ✅ NodePort :30080
-```
 
-**MONITORING FLOW**
-```
+MONITORING FLOW
 노드 메트릭 수집 → Prometheus → Grafana 시각화
                              → Alertmanager → Slack #qwe 알림
-```
 
-**RECOVERY FLOW**
-```
+RECOVERY FLOW
 장애 감지 (CNI / Service CIDR / 노드 이탈) → Ansible 자동 복구 → ✅ 정상화
 ```
 
@@ -49,16 +42,16 @@ Git Push → GitLab CI → Kaniko 빌드 → Registry Push → ArgoCD 감지 →
 ## 3️⃣ 컴포넌트 연결 구조
 ```
 pxe-ansible (192.168.0.101)
-   ├─ PXE → k8s-control-1 / worker-1~5 / storage-1
+   ├─ PXE     → k8s-control-1 / worker-1~5 / storage-1
    └─ Ansible → 전체 노드 자동 구성
 
 k8s-control-1 (192.168.0.120)
    ├─ kubeadm Control Plane
    ├─ ArgoCD          :30499
-   ├─ Prometheus       :30860
-   ├─ Grafana          :30300
-   ├─ Alertmanager     :31257
-   └─ sample-app       :30080
+   ├─ Prometheus      :30860
+   ├─ Grafana         :30300
+   ├─ Alertmanager    :31257
+   └─ sample-app      :30080
 
 gitlab-server (192.168.0.112)
    ├─ GitLab CE HTTPS  :443
@@ -67,3 +60,9 @@ gitlab-server (192.168.0.112)
 k8s-storage-1 (192.168.0.155)
    └─ NFS → Worker 1~5 PVC 동적 프로비저닝
 ```
+
+---
+
+> PXE 자동 프로비저닝 → [PXE-Architecture](PXE-Architecture)  
+> Ansible 자동화 → [Automation-Architecture](Automation-Architecture)  
+> Kubernetes 클러스터 → [Kubernetes-Platform-Architecture](Kubernetes-Platform-Architecture)
