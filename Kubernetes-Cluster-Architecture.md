@@ -206,8 +206,8 @@ kubeadm init으로 Control Plane을 초기화하고
 kubectl 사용을 위한 admin.conf를 자동으로 배포한다.
 ```yaml
 - name: Initialize Kubernetes cluster
-  command: kubeadm init
-    --apiserver-advertise-address=192.168.0.120
+  command: kubeadm init 
+    --apiserver-advertise-address=192.168.0.120 
     --pod-network-cidr=10.244.0.0/16
   args:
     creates: /etc/kubernetes/admin.conf
