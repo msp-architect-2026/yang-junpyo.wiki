@@ -390,3 +390,7 @@ Ingress Controller가 Ready 상태가 될 때까지 자동으로 대기한다.
 ---
 
 > OS / 보안 정책 → [Security-Hardening](Security-Hardening)
+
+---
+# GitLab 형상 관리 페이지 맨 아래 추가
+> 📹 실제 동작 증빙 → [Verification - GitLab CI/CD 파이프라인](Verification#4️⃣-gitlab-cicd-파이프라인) · [ArgoCD GitOps 자동 배포](Verification#6️⃣-argocd-gitops-자동-배포) · [Ingress 기반 외부 서비스 접근](Verification#7️⃣-ingress-기반-외부-서비스-접근)
