@@ -353,5 +353,4 @@ Service CIDR Healthcheck 자동 실행
 
 ---
 
-# Ansible 자동화 페이지 맨 아래 추가
-> 📹 실제 동작 증빙 → [Verification - Ansible 기반 Kubernetes 클러스터 자동화](Verification#2️⃣-ansible-기반-kubernetes-클러스터-자동화)
+> 📹 실제 동작 증빙 → [Verification](Verification)
