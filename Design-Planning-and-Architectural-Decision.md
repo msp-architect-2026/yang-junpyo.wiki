@@ -237,7 +237,3 @@ Worker Node   → ansible_default_ipv4.address 기준 IP 고정
 - 복구를 코드로 — 장애 대응도 자동화 범위에 포함
 - 관측 가능성 — 시스템 상태 + 변경 이력 동시 추적
 
----
-
-> 기술 스택 선정 근거 → [Tech-Stack-Decision](Tech-Stack-Decision)  
-> 시스템 전체 흐름 → [System-Flow](System-Flow)
