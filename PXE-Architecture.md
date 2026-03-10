@@ -105,7 +105,7 @@ pxe-ansible 서버(192.168.0.101)에 DHCP / TFTP / FTP가 통합 구성되어 �
 단일 서버만 정상이면 전체 노드 자동 설치가 가능한 구조다.
 
 </details>
-
+<br>
 <details>
 <summary><strong>TFTP 서버 구성</strong></summary>
 
