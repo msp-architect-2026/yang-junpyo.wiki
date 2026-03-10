@@ -143,7 +143,7 @@ LABEL Rocky9_4gl_PXE
 노드별로 다른 설정이 필요한 경우 MAC 주소 기반으로 개별 파일을 분리할 수도 있다.
 
 </details>
-
+<br>
 <details>
 <summary><strong>Kickstart 자동 설치</strong></summary>
 
@@ -184,7 +184,7 @@ Ansible이 SSH 키 기반으로 바로 접속 가능한 상태가 된다.
 PXE 설치 완료 → Ansible 실행으로 바로 이어지는 완전 자동화 흐름이 완성된다.
 
 </details>
-
+<br>
 <details>
 <summary><strong>Rocky Linux Repository</strong></summary>
 
