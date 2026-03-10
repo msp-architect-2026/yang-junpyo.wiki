@@ -32,7 +32,7 @@
 <br>
 
 <details>
-<summary><strong>Playbook 구조</strong></summary>
+<summary><strong>Playbook 구조 (17개 실행 순서)</strong></summary>
 
 내용
 
@@ -42,6 +42,15 @@
 
 <details>
 <summary><strong>Role 구조</strong></summary>
+
+내용
+
+</details>
+
+<br>
+
+<details>
+<summary><strong>group_vars 변수 관리</strong></summary>
 
 내용
 
