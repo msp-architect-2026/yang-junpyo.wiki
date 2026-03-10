@@ -460,5 +460,4 @@ Playbook 실행 시 자동으로 타임스탬프 기반 스냅샷이 생성되�
 | CNI 장애 | CrashLoop 수동 확인 후 재시작 | 자동 감지 및 DaemonSet 자동 복구 |
 
 ---
-# Kubernetes 클러스터 페이지 맨 아래 추가
-> 📹 실제 동작 증빙 → [Verification - Ansible 기반 Kubernetes 클러스터 자동화](Verification#2️⃣-ansible-기반-kubernetes-클러스터-자동화) · [Self-Healing 장애 복구](Verification#8️⃣-self-healing-장애-복구)
+> 📹 실제 동작 증빙 → [Verification](Verification)
