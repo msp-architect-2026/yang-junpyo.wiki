@@ -1,7 +1,7 @@
 # 🏗️ Platform Integration Architecture
 
 <p align="center">
-<img width="700" alt="Architecture" src="https://github.com/user-attachments/assets/50c09f7f-9906-4579-994e-3d2e26f37262" />
+<img width="1000" alt="Architecture" src="https://github.com/user-attachments/assets/50c09f7f-9906-4579-994e-3d2e26f37262" />
 </p>
 
 본 페이지는 **PXE 자동 부팅부터 Kubernetes 클러스터 운영까지** — 인프라 프로비저닝, CI/CD, GitOps, 모니터링, 스토리지, 자동 복구를 포함한 온프레미스 플랫폼 통합 아키텍처를 설명한다.
