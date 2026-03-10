@@ -7,7 +7,7 @@ PXE + Ansible 자동화 이후 단계로, 클러스터 내부 컴포넌트 / 리
 
 ## 📐 클러스터 구성도
 
-<img width="1693" height="1090" alt="Kubernetes Platform Architecture" src="https://github.com/user-attachments/assets/be7f90d0-457d-46bc-9411-8f2132f4e1fb" />
+<img width="700" alt="Kubernetes Platform Architecture" src="https://github.com/user-attachments/assets/be7f90d0-457d-46bc-9411-8f2132f4e1fb" />
 
 ---
 
