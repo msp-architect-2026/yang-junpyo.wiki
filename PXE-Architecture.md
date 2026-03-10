@@ -18,7 +18,7 @@ ISO 마운트나 설치 화면 조작 없이 Rocky Linux 9.3이 완전 자동으
 
 ## 2️⃣ 아키텍처
 
-<img src="https://github.com/user-attachments/assets/52106ea1-1379-4e1c-bede-a03743ec8246" width="700" />
+<p align="center"><img width="700" src="https://github.com/user-attachments/assets/52106ea1-1379-4e1c-bede-a03743ec8246" /></p>
 
 ---
 
@@ -29,7 +29,7 @@ ISO 마운트나 설치 화면 조작 없이 Rocky Linux 9.3이 완전 자동으
 | DHCP Server | PXE 클라이언트에 IP + 부팅 정보 전달 | next-server / pxelinux.0 전달 |
 | TFTP Server | 부팅에 필요한 커널 및 initrd 전송 | pxelinux.0 / vmlinuz / initrd.img |
 | Kickstart | OS 설치 과정 완전 자동화 | 파티션 / 네트워크 / 패키지 / 계정 설정 |
-| FTP Repository | Rocky Linux 패키지 저장소 제공 | BaseOS / AppStream |
+| FTP Repository | Rocky Linux 패키지 저장소 제공 | BaseOS / AppStream / Kickstart 파일 |
 
 ---
 
@@ -39,7 +39,8 @@ VM 전원 ON
    │  DHCP Broadcast
    ▼
 DHCP Server (192.168.0.101)
-   │  IP 할당 + next-server / pxelinux.0 전달
+   │  IP 할당 (192.168.0.105~220)
+   │  next-server / pxelinux.0 전달
    ▼
 TFTP Server (192.168.0.101)
    │  pxelinux.0 / vmlinuz / initrd.img 전송
@@ -58,6 +59,8 @@ SSH 접속 가능 ✅ → Ansible 단계로 진입
 
 ---
 
+아래는 각 구성 요소의 상세 설정이다.
+
 <details>
 <summary><strong>DHCP 서버 구성</strong></summary>
 
@@ -73,13 +76,28 @@ DHCP 서버가 응답하지 않으면 PXE 부팅 자체가 시작되지 않는�
 | 항목 | 값 | 의미 |
 |------|----|------|
 | PXE 네트워크 | 192.168.0.0/24 | PXE 부팅 대상 네트워크 |
+| IP 할당 범위 | 192.168.0.105 ~ 220 | PXE 클라이언트 IP 범위 |
 | next-server | 192.168.0.101 | TFTP 서버 위치 |
 | filename | pxelinux.0 | 클라이언트가 받아올 Bootloader |
+| DNS | 8.8.8.8 | 외부 DNS |
+| routers | 미설정 | PXE망은 게이트웨이 불필요 |
 ```bash
 # /etc/dhcp/dhcpd.conf
-next-server 192.168.0.101;
-filename "pxelinux.0";
+default-lease-time 600;
+max-lease-time 7200;
+authoritative;
+
+subnet 192.168.0.0 netmask 255.255.255.0 {
+    range 192.168.0.105 192.168.0.220;
+    option subnet-mask 255.255.255.0;
+    option domain-name-servers 8.8.8.8;
+    next-server 192.168.0.101;
+    filename "pxelinux.0";
+}
 ```
+
+> `option routers`를 의도적으로 제거했다.  
+> PXE 내부망에서 게이트웨이를 지정하면 외부 트래픽이 PXE 서버로 향해 통신 오류가 발생한다.
 
 **운영 관점**  
 DHCP 서버가 다운되면 신규 노드 PXE 부팅이 불가능하다.  
@@ -179,6 +197,10 @@ Kickstart의 `url --url=ftp://192.168.0.101/pub` 옵션으로 참조되며
 /var/ftp/pub
  ├── BaseOS       ← 핵심 패키지 (커널, systemd 등)
  ├── AppStream    ← 추가 패키지 (개발 도구, 런타임 등)
+ ├── EFI          ← EFI 부팅 관련 파일
+ ├── images       ← 설치 이미지
+ ├── isolinux     ← 부팅 관련 파일
+ ├── media.repo   ← 저장소 메타데이터
  └── rockypxe.ks  ← Kickstart 파일
 ```
 
@@ -212,3 +234,5 @@ Rocky Linux 버전을 변경해야 할 경우 FTP 저장소만 교체하면
 | 노드 복구 시간 | OS 재설치부터 수작업 반복 | VM 전원 ON → 자동 복구 |
 
 ---
+
+> Ansible 자동화 → [Automation-Architecture](Automation-Architecture)
