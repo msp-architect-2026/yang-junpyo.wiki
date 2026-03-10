@@ -105,14 +105,36 @@ Playbook을 재실행할 때 이미 클러스터에 조인된 노드에 kubeadm 
 - 부분 실패 후 전체 재실행 가능
 - 신규 노드만 선택적으로 조인
 ```yaml
-# 이미 Ready면 skip
-- name: Check if node already joined
-  shell: kubectl get node {{ inventory_hostname }}
-  register: node_status
+- name: Check node Ready status (from control-plane)
+  shell: kubectl get node {{ inventory_hostname }} -o jsonpath='{.status.conditions[?(@.type=="Ready")].status}' 2>/dev/null || echo "NotJoined"
   delegate_to: k8s-control-1
+  register: node_ready_status
+  changed_when: false
 
-- meta: end_host
-  when: "'Ready' in node_status.stdout"
+# 이미 Ready면 skip
+- name: Skip join if node already Ready
+  meta: end_host
+  when: node_ready_status.stdout == "True"
+
+# Ready 아니면 reset → CNI 정리 → CRI-O/kubelet 재시작 → join
+- name: Generate join command on control-plane
+  command: kubeadm token create --print-join-command
+  delegate_to: k8s-control-1
+  run_once: true
+  register: join_cmd
+
+- name: Join cluster (with CRI-O socket enforced)
+  command: "{{ join_cmd.stdout }} --cri-socket=unix:///var/run/crio/crio.sock"
+  become: yes
+
+# Node Ready 대기
+- name: Wait until node becomes Ready
+  shell: kubectl get node {{ inventory_hostname }} -o jsonpath='{.status.conditions[?(@.type=="Ready")].status}'
+  delegate_to: k8s-control-1
+  register: ready_check
+  retries: 20
+  delay: 10
+  until: ready_check.stdout == "True"
 ```
 
 </details>
