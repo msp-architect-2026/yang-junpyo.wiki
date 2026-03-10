@@ -344,6 +344,3 @@ monitoring   monitoring-prometheus-node-exporter-xvkp6   1/1   Running
 | 장애 해소 확인 | 수동 확인 | Slack 장애 해소 알림 자동 수신 |
 | 신규 노드 모니터링 | 수동 설정 필요 | DaemonSet 자동 배포 |
 
----
-
-> GitLab 형상 관리 → [GitLab-Configuration](GitLab-Configuration)
