@@ -255,5 +255,4 @@ PVC가 Bound 상태가 되지 않으면 즉시 확인 가능하다.
 > 모니터링 및 관측 → [Monitoring-Architecture](Monitoring-Architecture)
 
 ---
-# 스토리지 아키텍처 페이지 맨 아래 추가
-> 📹 실제 동작 증빙 → [Verification - NFS 스토리지 자동 구성](Verification#3️⃣-nfs-스토리지-자동-구성)
+> 📹 실제 동작 증빙 → [Verification](Verification)
