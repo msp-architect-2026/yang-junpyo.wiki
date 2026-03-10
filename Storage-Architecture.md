@@ -19,13 +19,7 @@ Prometheus / Grafana / Alertmanager / Node Exporter가 단일 Helm 차트로 배
 
 ---
 
-## 2️⃣ 아키텍처
-
-<p align="center"><img width="700" src="https://github.com/user-attachments/assets/be7f90d0-457d-46bc-9411-8f2132f4e1fb" /></p>
-
----
-
-## 3️⃣ 구성 요소
+## 2️⃣ 구성 요소
 
 | 구성 요소 | 역할 | 배포 방식 |
 |-----------|------|-----------|
@@ -38,7 +32,7 @@ Prometheus / Grafana / Alertmanager / Node Exporter가 단일 Helm 차트로 배
 
 ---
 
-## 4️⃣ 동작 흐름
+## 3️⃣ 동작 흐름
 ```
 [11_monitoring.yml]
    │
@@ -112,7 +106,6 @@ Prometheus는 클러스터 전체 메트릭을 수집하고 저장한다.
 Node Exporter / kube-state-metrics / etcd / kube-apiserver 등  
 클러스터 내 모든 컴포넌트의 메트릭을 자동으로 수집한다.
 ```yaml
-# values.yaml.j2
 prometheus:
   service:
     type: NodePort
@@ -146,7 +139,6 @@ retention 7d로 설정해 7일치 메트릭을 보존한다.
 Grafana는 Prometheus 메트릭을 시각화하는 대시보드 도구다.  
 kube-prometheus-stack 배포 시 Prometheus가 기본 데이터소스로 자동 연결된다.
 ```yaml
-# values.yaml.j2
 grafana:
   adminPassword: "{{ grafana_admin_password | default('admin') }}"
   service:
@@ -189,7 +181,6 @@ Alertmanager는 Prometheus 알림 규칙을 평가하고
 `group_vars/all.yml`의 `slack_webhook_url`이  
 `values.yaml.j2` 템플릿에 자동으로 주입된다.
 ```yaml
-# values.yaml.j2
 alertmanager:
   service:
     type: NodePort
@@ -302,7 +293,6 @@ spec:
 Node Exporter는 각 노드의 CPU / Memory / Disk / Network 메트릭을 수집한다.  
 DaemonSet으로 배포되어 모든 노드에 자동으로 실행된다.
 ```yaml
-# values.yaml.j2
 nodeExporter:
   enabled: true
 ```
