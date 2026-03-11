@@ -40,6 +40,7 @@
 <ul>
 <li><a href="Sprint-Retrospective">스프린트 회고</a></li>
 <li><a href="Improvement-Roadmap">한계점 및 개선 계획</a></li>
+<li><a href="Meeting-Notes">회의록</a></li>
 </ul>
 
 <h2>🎬 6. 검증</h2>
