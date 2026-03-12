@@ -108,5 +108,3 @@
 | sample-app | http://192.168.0.120:30080 | — |
 
 ---
-
-> 검증 → [Verification](Verification)
