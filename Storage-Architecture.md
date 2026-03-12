@@ -250,9 +250,8 @@ PVC가 Bound 상태가 되지 않으면 즉시 확인 가능하다.
 | 스토리지 동작 검증 | 수동 PVC / Pod 생성 후 확인 | Playbook 실행 시 자동 검증 |
 | 다수 Pod 동시 접근 | ReadWriteOnce 제한 | ReadWriteMany로 동시 마운트 가능 |
 
----
 
-> 모니터링 및 관측 → [Monitoring-Architecture](Monitoring-Architecture)
+
 
 ---
 > 📹 실제 동작 증빙 → [Verification](Verification)
