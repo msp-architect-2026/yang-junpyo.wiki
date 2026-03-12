@@ -16,7 +16,6 @@
 | GitOps | ArgoCD |
 | 모니터링 | Prometheus + Grafana + Alertmanager (Slack 연동) |
 | 스토리지 | NFS Dynamic Provisioning |
-| 가상화 | VMware ESXi |
 
 ---
 
