@@ -33,7 +33,7 @@ ansible-playbook ~/ansible-k8s/install-platform.yml
 |------|-----------|-----------|
 | OS 설치 | 노드마다 수동 ISO 부팅 | PXE 부팅 → 자동 설치 |
 | 클러스터 구성 | kubeadm 명령어 직접 입력 | Ansible Playbook 자동 실행 |
-| 노드 재구성 시간 | 2~3시간 | 20분 내외 |
+| 노드 재구성 시간 | 2~3시간 | 30분 내외 |
 | 환경 재현성 | 수작업마다 결과가 달라짐 | 코드로 정의 → 항상 동일 |
 | 장애 복구 | 수동 확인 후 재조인 | Self-Healing 자동 복구 |
 | 배포 | kubectl apply 직접 실행 | Git Push → 자동 배포 |
