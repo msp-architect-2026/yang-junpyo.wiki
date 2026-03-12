@@ -100,11 +100,11 @@
 
 | 서비스 | 접속 주소 | 계정 |
 |--------|-----------|------|
-| GitLab | https://192.168.0.112 | root |
-| ArgoCD | http://192.168.0.120:30499 | admin / password |
-| Prometheus | http://192.168.0.120:30860 | — |
-| Grafana | http://192.168.0.120:30300 | admin / admin |
-| Alertmanager | http://192.168.0.120:31257 | — |
-| sample-app | http://192.168.0.120:30080 | — |
+| GitLab | `https://192.168.0.112` | root |
+| ArgoCD | `http://192.168.0.120:30499` | admin / password |
+| Prometheus | `http://192.168.0.120:30860` | — |
+| Grafana | `http://192.168.0.120:30300` | admin / admin |
+| Alertmanager | `http://192.168.0.120:31257` | — |
+| sample-app | `http://192.168.0.120:30080` | — |
 
 ---
