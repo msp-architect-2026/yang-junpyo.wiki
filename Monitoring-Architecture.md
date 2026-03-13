@@ -345,3 +345,5 @@ monitoring   monitoring-prometheus-node-exporter-xvkp6   1/1   Running
 
 ---
 > 📹 실제 동작 증빙 → [Verification](Verification)
+---
+[◀ 이전 스토리지 아키텍처](Storage-Architecture) | 모니터링 및 관측 | [다음 ▶ GitLab 형상 관리](GitLab-Configuration)
