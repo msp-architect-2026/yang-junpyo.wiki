@@ -461,6 +461,6 @@ helm upgrade --install monitoring prometheus-community/kube-prometheus-stack \
 | 9 | Alertmanager route에서 참조하는 모든 receiver는 반드시 정의하라 |
 | 10 | Ansible 템플릿에서 Prometheus 변수는 `{% raw %}` 태그로 보호하라 |
 
----
 
-> 한계점 및 개선 계획 → [Improvement-Roadmap](Improvement-Roadmap)
+---
+[◀ 이전 OS / 보안 정책](Security-Hardening) | 트러블슈팅 기록 | [다음 ▶ 장애 대응 절차서](Incident-Response)
