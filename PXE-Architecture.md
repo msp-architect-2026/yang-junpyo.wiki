@@ -236,3 +236,6 @@ Rocky Linux 버전을 변경해야 할 경우 FTP 저장소만 교체하면
 ---
 
 > 📹 실제 동작 증빙 → [Verification](Verification)
+
+---
+[◀ 이전 운영 시나리오](Operation-Scenario) | PXE 기반 자동 프로비저닝 | [다음 ▶ Ansible 자동화](Automation-Architecture)
