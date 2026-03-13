@@ -285,3 +285,5 @@ firewalld를 비활성화하고 Calico / kube-proxy가 iptables를 직접 관리
 | 재부팅 후 설정 초기화 | 임시 설정만 적용 | 설정 파일 기반 영구 적용 |
 | Ansible sudo 패스워드 프롬프트 | 수동 입력 필요 | NOPASSWD sudoers로 자동화 |
 
+---
+[◀ 이전 GitLab 형상 관리](GitLab-Configuration) | OS / 보안 정책 | [다음 ▶ 트러블슈팅 기록](Troubleshooting-Log)
