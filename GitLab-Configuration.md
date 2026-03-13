@@ -392,3 +392,5 @@ Ingress Controller가 Ready 상태가 될 때까지 자동으로 대기한다.
 
 ---
 > 📹 실제 동작 증빙 → [Verification](Verification)
+---
+[◀ 이전 모니터링 및 관측](Monitoring-Architecture) | GitLab 형상 관리 | [다음 ▶ OS / 보안 정책](Security-Hardening)
