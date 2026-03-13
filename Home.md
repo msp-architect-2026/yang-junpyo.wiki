@@ -42,4 +42,4 @@ ansible-playbook ~/ansible-k8s/install-platform.yml
 > 명령어 하나로 K8s 클러스터 + GitLab + NFS + ArgoCD + Monitoring 전체 구성 완료
 
 ---
-[다음 ▶](Project-Overview)
+[다음 ▶ 프로젝트 소개](Project-Overview)
