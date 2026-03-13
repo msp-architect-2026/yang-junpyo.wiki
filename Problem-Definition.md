@@ -101,3 +101,6 @@ ansible-playbook ~/ansible-k8s/install-platform.yml
 ---
 
 > 설계 기획 및 아키텍처 의사결정 → [Design-Planning-and-Architectural-Decision](Design-Planning-and-Architectural-Decision)
+
+---
+[◀ 이전 전체 아키텍처](Overall-Architecture) | 문제 정의 | [다음 ▶ 설계 기획 및 아키텍처 의사결정](Design-Planning-and-Architectural-Decision)
