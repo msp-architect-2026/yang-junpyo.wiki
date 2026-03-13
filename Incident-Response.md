@@ -285,3 +285,5 @@ ansible-playbook ~/ansible-k8s/install-platform.yml
 | 토큰 만료 | 24시간마다 토큰 재생성 필요 | 운영 고정 토큰으로 즉각 재조인 |
 | 전체 재구성 시간 | 수작업 12단계 반복 | Playbook 한 번으로 자동 완료 |
 
+---
+[◀ 이전 트러블슈팅 기록](Troubleshooting-Log) | 장애 대응 절차서 | [다음 ▶ 백업 및 복구 전략](Backup-and-Recovery)
