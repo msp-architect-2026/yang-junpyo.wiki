@@ -108,3 +108,4 @@
 | sample-app | `http://192.168.0.120:30080` | — |
 
 ---
+[◀ 이전 운영 정책](Operational-Policy) | 릴리즈 기록 | [다음 ▶ 스프린트 회고](Sprint-Retrospective)
