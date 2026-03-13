@@ -208,3 +208,5 @@ inst.repo=https://192.168.0.101/pub
 | 8 | Ansible AWX 도입 | 높음 | 운영 효율 향상 |
 | 9 | Control Plane HA 구성 | 높음 | 고가용성 확보 |
 
+---
+[◀ 이전 스프린트 회고](Sprint-Retrospective) | 한계점 및 개선 계획 | [다음 ▶ 회의록](Meeting-Notes)
