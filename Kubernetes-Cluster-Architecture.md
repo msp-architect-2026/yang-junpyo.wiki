@@ -461,3 +461,6 @@ Playbook 실행 시 자동으로 타임스탬프 기반 스냅샷이 생성되�
 
 ---
 > 📹 실제 동작 증빙 → [Verification](Verification)
+
+---
+[◀ 이전 Ansible 자동화](Automation-Architecture) | Kubernetes 클러스터 | [다음 ▶ 스토리지 아키텍처](Storage-Architecture)
