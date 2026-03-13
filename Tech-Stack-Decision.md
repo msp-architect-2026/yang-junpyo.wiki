@@ -194,3 +194,6 @@ GitLab 레포지토리와 연동하여 코드 변경 시 자동 배포 파이프
 
 클라우드 로드밸런서 없이 Bare-metal 환경에서 NodePort 방식으로 동작하며  
 Kubernetes 공식 프로젝트로 레퍼런스가 풍부한 Nginx Ingress Controller를 선정하였다.
+
+---
+[◀ 이전 프로젝트 소개](Project-Overview) | 기술 스택 선정 근거 | [다음 ▶ 요구사항 및 제약](Requirements)
