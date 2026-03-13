@@ -255,3 +255,5 @@ PVC가 Bound 상태가 되지 않으면 즉시 확인 가능하다.
 
 ---
 > 📹 실제 동작 증빙 → [Verification](Verification)
+---
+[◀ 이전 Kubernetes 클러스터](Kubernetes-Cluster-Architecture) | 스토리지 아키텍처 | [다음 ▶ 모니터링 및 관측](Monitoring-Architecture)
