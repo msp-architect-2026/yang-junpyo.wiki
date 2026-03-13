@@ -110,3 +110,5 @@
   → HA 미구성 → etcd 자동 백업으로 보완
 ```
 
+---
+[◀ 이전 기술 스택 선정 근거](Tech-Stack-Decision) | 요구사항 및 제약 | [다음 ▶ 전체 아키텍처](Overall-Architecture)
