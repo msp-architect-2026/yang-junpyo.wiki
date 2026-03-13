@@ -134,3 +134,5 @@ ansible-playbook ~/ansible-k8s/playbooks/10_etcd_backup.yml
 
 > 자동 복구가 2회 실패할 경우 Slack 알림 확인 후 운영자가 직접 Playbook을 실행한다.
 
+---
+[◀ 이전 백업 및 복구 전략](Backup-and-Recovery) | 운영 정책 | [다음 ▶ 릴리즈 기록](Release-Log)
