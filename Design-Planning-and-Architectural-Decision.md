@@ -237,3 +237,5 @@ Worker Node   → ansible_default_ipv4.address 기준 IP 고정
 - 복구를 코드로 — 장애 대응도 자동화 범위에 포함
 - 관측 가능성 — 시스템 상태 + 변경 이력 동시 추적
 
+---
+[◀ 이전 문제 정의](Problem-Definition) | 설계 기획 및 아키텍처 의사결정 | [다음 ▶ 시스템 전체 흐름](System-Flow)
