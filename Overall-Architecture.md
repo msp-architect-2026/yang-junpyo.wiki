@@ -35,3 +35,6 @@
 <p>
 <strong>PXE(설치)</strong> → <strong>Ansible(구성)</strong> → <strong>Kubernetes(클러스터)</strong> → <strong>Overall(운영)</strong>
 </p> 이게 안에 내용이야
+
+---
+[◀ 이전 요구사항 및 제약](Requirements) | 전체 아키텍처 | [다음 ▶ 문제 정의](Problem-Definition)
