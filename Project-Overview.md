@@ -59,3 +59,5 @@ ansible-playbook ~/ansible-k8s/install-platform.yml
 - **가시성** — Grafana 대시보드 + Slack 실시간 알림으로 운영 상태 상시 파악
 - **추적 가능성** — 모든 인프라 변경이 Git 커밋으로 기록됨
 
+---
+[◀ 이전 Home](Home) | [다음 ▶ 기술 스택 선정 근거](Tech-Stack-Decision)
