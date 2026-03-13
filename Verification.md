@@ -13,3 +13,6 @@
 - [7️⃣ Ingress 기반 외부 서비스 접근](Ingress)
 - [8️⃣ Self-Healing 장애 복구](Self-Healing)
 - [9️⃣ 플랫폼 기능 시연 영상](Videos)
+
+---
+[◀ 이전 회의록](Meeting-Notes) | 플랫폼 기능 시연 및 증빙
