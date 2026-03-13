@@ -202,3 +202,5 @@ NFS 서버가 클러스터 외부에 있어 전체 재구성 시에도 기존 PV
 | Worker 노드 복구 시간 | 수동 reset → 수동 join | Playbook 한 번으로 자동 복구 |
 | 전체 재구성 시간 | 수작업 12단계 반복 | Playbook 한 번으로 자동 완료 |
 
+---
+[◀ 이전 장애 대응 절차서](Incident-Response) | 백업 및 복구 전략 | [다음 ▶ 운영 정책](Operational-Policy)
