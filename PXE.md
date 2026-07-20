@@ -135,6 +135,7 @@ Rocky Linux 9.3 설치부터 초기 운영 환경 구성까지 수동 입력 없
 
 
 
+
 <br><br>
 
 - **방화벽 비활성화 확인** (`systemctl status firewalld`)
