@@ -131,9 +131,9 @@ Rocky Linux 9.3 설치부터 초기 운영 환경 구성까지 수동 입력 없
 <br><br>
 
 - **SSH 공개키 자동 등록 확인** (`cat /home/yangpyo/.ssh/authorized_keys`)
-  > `pxe-ansible` 서버의 ED25519 공개키가 자동 주입된 결과 확인
+  > `pxe-ansible` 서버의 ED25519 공개키가 자동 주입된 결과 확인(보안상 이미지X)
 
-<img width="600" alt="image" src="https://github.com/user-attachments/assets/08ddf806-b6ff-4848-8c73-63e944471785" />
+
 
 <br><br>
 
