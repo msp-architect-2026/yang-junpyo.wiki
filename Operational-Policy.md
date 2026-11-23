@@ -102,7 +102,7 @@ gitlab_token: "glpat-..."
 | Worker 노드 접속 | yangpyo@pxe-ansible 키만 허용 |
 | sudo 권한 | yangpyo NOPASSWD:ALL (Ansible 자동화 필수) |
 | GitLab 접속 | https://192.168.0.112 (Self-signed 인증서) |
-| ArgoCD 접속 | http://192.168.0.120:30499 (admin / password) |
+| ArgoCD 접속 | http://192.168.0.120:30499 (admin / Ansible Vault로 관리) |
 
 ---
 
