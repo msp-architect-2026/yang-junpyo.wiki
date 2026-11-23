@@ -1,10 +1,10 @@
 # 설치 가이드
-
+ 
 본 가이드는 VMware 환경에서 PXE 부팅부터 전체 플랫폼 구성 완료까지  
 처음부터 따라할 수 있도록 작성되었다.
-
+ 
 ---
-
+ 
 ## 전체 설치 흐름
 ```
 Step 1. 사전 요구사항 확인
@@ -24,14 +24,14 @@ Step 5. 전체 플랫폼 설치 실행
    ▼
 Step 6. 설치 검증
 ```
-
+ 
 ---
-
+ 
 ## Step 1 — 사전 요구사항 확인
-
+ 
 <details>
 <summary><strong>VM 구성</strong></summary>
-
+ 
 | 호스트명 | IP | 역할 | 최소 사양 |
 |----------|----|------|-----------|
 | pxe-ansible | 192.168.0.101 | PXE + Ansible 제어 노드 | 2 vCPU / 4GB RAM / 100GB |
@@ -39,43 +39,43 @@ Step 6. 설치 검증
 | k8s-worker-1~5 | 192.168.0.118 / 181 / 166 / 156 / 180 | Worker Node | 2 vCPU / 4GB RAM / 50GB |
 | k8s-storage-1 | 192.168.0.155 | NFS Storage | 2 vCPU / 2GB RAM / 100GB |
 | gitlab-server | 192.168.0.112 | GitLab CE | 4 vCPU / 8GB RAM / 100GB |
-
+ 
 </details>
-
+ 
 <details>
 <summary><strong>네트워크 요구사항</strong></summary>
-
+ 
 - 모든 VM이 동일 네트워크 대역 `192.168.0.0/24` 에 있어야 함
 - pxe-ansible 서버는 인터넷 연결 필요 (패키지 다운로드)
 - VMware 네트워크 어댑터 — Bridged 또는 Host-only 설정
-
+ 
 </details>
-
+ 
 <details>
 <summary><strong>pxe-ansible 서버 사전 준비</strong></summary>
 ```bash
 # root 계정으로 진행
 sudo su -
-
+ 
 # Ansible 설치 확인
 ansible --version
-
+ 
 # 프로젝트 디렉토리 확인
 ls ~/ansible-k8s/
 ```
-
+ 
 </details>
-
+ 
 ---
-
+ 
 ## Step 2 — PXE 서버 구성 확인
-
+ 
 <details>
 <summary><strong>DHCP 서버 확인</strong></summary>
 ```bash
 cat /etc/dhcp/dhcpd.conf
 ```
-
+ 
 아래 항목이 포함되어 있어야 한다.
 ```
 next-server 192.168.0.101;
@@ -84,9 +84,9 @@ filename "pxelinux.0";
 ```bash
 systemctl status dhcpd
 ```
-
+ 
 </details>
-
+ 
 <details>
 <summary><strong>TFTP 서버 확인</strong></summary>
 ```bash
@@ -103,9 +103,9 @@ ls /var/lib/tftpboot/
 ```bash
 systemctl status tftp
 ```
-
+ 
 </details>
-
+ 
 <details>
 <summary><strong>FTP Repository 확인</strong></summary>
 ```bash
@@ -120,24 +120,24 @@ ls /var/ftp/pub/
 ```bash
 systemctl status vsftpd
 ```
-
+ 
 </details>
-
+ 
 ---
-
+ 
 ## Step 3 — VM PXE 부팅
-
+ 
 > Control Plane → Worker 1~5 → Storage → GitLab 순서로 진행
-
+ 
 <details>
 <summary><strong>VMware 부팅 설정</strong></summary>
-
+ 
 1. VMware에서 VM 선택 → Settings → Boot Options
 2. Boot Order에서 **Network** 를 첫 번째로 설정
 3. VM 전원 ON
-
+ 
 </details>
-
+ 
 <details>
 <summary><strong>PXE 부팅 진행 확인</strong></summary>
 ```
@@ -148,11 +148,11 @@ systemctl status vsftpd
 4. Rocky Linux 9.3 무인 설치 진행
 5. 설치 완료 → 자동 재부팅
 ```
-
+ 
 > 노드 1대당 설치 시간: 약 5~10분
-
+ 
 </details>
-
+ 
 <details>
 <summary><strong>설치 완료 후 SSH 접속 확인</strong></summary>
 ```bash
@@ -161,27 +161,27 @@ ssh root@192.168.0.118   # k8s-worker-1
 ssh root@192.168.0.155   # k8s-storage-1
 ssh root@192.168.0.112   # gitlab-server
 ```
-
+ 
 </details>
-
+ 
 ---
-
+ 
 ## Step 4 — Ansible SSH 연결 확인
 ```bash
 # inventory 확인
 cat ~/ansible-k8s/inventory/inventory.ini
-
+ 
 # 전체 노드 SSH 연결 테스트
 ansible all -i ~/ansible-k8s/inventory/inventory.ini -m ping
 ```
-
+ 
 모든 노드에서 아래와 같이 응답이 와야 한다.
 ```
 k8s-control-1 | SUCCESS => { "ping": "pong" }
 k8s-worker-1  | SUCCESS => { "ping": "pong" }
 ...
 ```
-
+ 
 <details>
 <summary><strong>ping 실패 시</strong></summary>
 ```bash
@@ -190,19 +190,19 @@ ssh-copy-id root@192.168.0.120
 ssh-copy-id root@192.168.0.118
 # 나머지 노드 동일하게 진행
 ```
-
+ 
 </details>
-
+ 
 ---
-
+ 
 ## Step 5 — 전체 플랫폼 설치 실행
 ```bash
 ansible-playbook ~/ansible-k8s/install-platform.yml
 ```
-
+ 
 <details>
 <summary><strong>Playbook 실행 순서</strong></summary>
-
+ 
 | 순서 | Playbook | 내용 |
 |------|----------|------|
 | 01 | prepare | 전체 노드 공통 환경 구성 (SELinux / swap / kernel) |
@@ -218,24 +218,24 @@ ansible-playbook ~/ansible-k8s/install-platform.yml
 | 13 | ingress_nginx | Nginx Ingress Controller 설치 |
 | 14~15 | gitlab_https | GitLab CA 인증서 배포 + HTTPS 설정 |
 | 16 | gitlab_runner | GitLab Runner K8s Executor 구성 |
-
+ 
 </details>
-
+ 
 <details>
 <summary><strong>예상 소요 시간</strong></summary>
-
+ 
 | 단계 | 예상 시간 |
 |------|-----------|
 | PXE OS 설치 (전체 노드) | 30~50분 |
 | Ansible Playbook 전체 실행 | 20~30분 |
 | **총 소요 시간** | **약 1시간 내외** |
-
+ 
 </details>
-
+ 
 ---
-
+ 
 ## Step 6 — 설치 검증
-
+ 
 **클러스터 노드 상태 확인**
 ```bash
 kubectl get nodes
@@ -249,23 +249,23 @@ k8s-worker-3    Ready    <none>          Xm
 k8s-worker-4    Ready    <none>          Xm
 k8s-worker-5    Ready    <none>          Xm
 ```
-
+ 
 **전체 Pod 상태 확인**
 ```bash
 kubectl get pods -A
 ```
-
+ 
 **서비스 접속 확인**
-
+ 
 | 서비스 | URL | 계정 |
 |--------|-----|------|
-| ArgoCD | http://192.168.0.120:30499 | admin / password |
+| ArgoCD | http://192.168.0.120:30499 | admin / (Ansible Vault로 관리) |
 | Prometheus | http://192.168.0.120:30860 | — |
-| Grafana | http://192.168.0.120:30300 | admin / admin |
+| Grafana | http://192.168.0.120:30300 | admin / (설치 시 플레이북이 출력) |
 | Alertmanager | http://192.168.0.120:31257 | — |
 | sample-app | http://192.168.0.120:30080 | — |
 | GitLab | https://192.168.0.112 | root |
-
+ 
 **NFS 동적 프로비저닝 확인**
 ```bash
 kubectl get storageclass
