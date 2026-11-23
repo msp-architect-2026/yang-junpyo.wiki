@@ -20,7 +20,7 @@ GitLab 레포를 ArgoCD에 등록해두면 코드 변경을 자동 감지하여 
 
 | 확인 항목 | 내용 |
 |---|---|
-| ArgoCD UI 접속 | `http://192.168.0.120:30499` admin / password 로그인 확인 |
+| ArgoCD UI 접속 | `http://192.168.0.120:30499` admin 계정 로그인 확인 |
 | GitLab 레포 연동 | Settings → Repositories → `infra-test` 레포 등록 상태 확인 |
 | 애플리케이션 상태 | Applications → sample-app Healthy / Synced 상태 확인 |
 
