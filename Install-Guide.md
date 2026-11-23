@@ -53,6 +53,7 @@ Step 6. 설치 검증
  
 <details>
 <summary><strong>pxe-ansible 서버 사전 준비</strong></summary>
+ 
 ```bash
 # root 계정으로 진행
 sudo su -
@@ -72,6 +73,7 @@ ls ~/ansible-k8s/
  
 <details>
 <summary><strong>DHCP 서버 확인</strong></summary>
+ 
 ```bash
 cat /etc/dhcp/dhcpd.conf
 ```
@@ -89,6 +91,7 @@ systemctl status dhcpd
  
 <details>
 <summary><strong>TFTP 서버 확인</strong></summary>
+ 
 ```bash
 ls /var/lib/tftpboot/
 ```
@@ -108,6 +111,7 @@ systemctl status tftp
  
 <details>
 <summary><strong>FTP Repository 확인</strong></summary>
+ 
 ```bash
 ls /var/ftp/pub/
 ```
@@ -140,6 +144,7 @@ systemctl status vsftpd
  
 <details>
 <summary><strong>PXE 부팅 진행 확인</strong></summary>
+ 
 ```
 1. DHCP 응답 수신 → IP 할당
 2. TFTP에서 pxelinux.0 / vmlinuz / initrd.img 로드
@@ -155,6 +160,7 @@ systemctl status vsftpd
  
 <details>
 <summary><strong>설치 완료 후 SSH 접속 확인</strong></summary>
+ 
 ```bash
 ssh root@192.168.0.120   # k8s-control-1
 ssh root@192.168.0.118   # k8s-worker-1
@@ -184,6 +190,7 @@ k8s-worker-1  | SUCCESS => { "ping": "pong" }
  
 <details>
 <summary><strong>ping 실패 시</strong></summary>
+ 
 ```bash
 # SSH 키 등록
 ssh-copy-id root@192.168.0.120
