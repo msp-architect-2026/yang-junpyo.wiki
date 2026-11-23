@@ -101,9 +101,9 @@
 | 서비스 | 접속 주소 | 계정 |
 |--------|-----------|------|
 | GitLab | `https://192.168.0.112` | root |
-| ArgoCD | `http://192.168.0.120:30499` | admin / password |
+| ArgoCD | `http://192.168.0.120:30499` | admin / (Ansible Vault로 관리) |
 | Prometheus | `http://192.168.0.120:30860` | — |
-| Grafana | `http://192.168.0.120:30300` | admin / admin |
+| Grafana | `http://192.168.0.120:30300` | admin / (설치 시 플레이북이 출력) |
 | Alertmanager | `http://192.168.0.120:31257` | — |
 | sample-app | `http://192.168.0.120:30080` | — |
 
